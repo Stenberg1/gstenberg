@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}</style>
+<title>George Stenberg</title>
+<meta name="description" content="George Stenberg: economics student at Grinnell College (Statistics concentration). Research, projects, experience, and resume.">
+<link rel="canonical" href="https://gstenberg.org/">
+<meta name="theme-color" content="#f6f7f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121519" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gstenberg.org/">
+<meta property="og:site_name" content="George Stenberg">
+<meta property="og:title" content="George Stenberg">
+<meta property="og:description" content="Economics, Concentration in Statistics · Grinnell College, Class of 2029. Research, projects, and resume.">
+<meta property="og:image" content="https://gstenberg.org/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="George Stenberg, Economics at Grinnell College">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gstenberg.org/og-image.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one narrow reading column, like a well-kept CV; a lane-line rule marks each section. */
+:root{
+  --bg:#f6f7f8; --surface:#ffffff; --fg:#1b1f24; --muted:#5b6470; --line:#d9dde2; --accent:#2b4c8c;
+  --display:"Instrument Serif", Georgia, "Times New Roman", serif;
+  --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121519;--surface:#191d22;--fg:#e7e9ec;--muted:#9aa3ad;--line:#2b3138;--accent:#8fb0ec;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121519;--surface:#191d22;--fg:#e7e9ec;--muted:#9aa3ad;--line:#2b3138;--accent:#8fb0ec;color-scheme:dark}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.65;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wrap{max-width:42rem;margin:0 auto;padding-block:3.5rem 3rem}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--accent) 35%, transparent)}
+a:hover{border-bottom-color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+nav.top{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;font-family:var(--mono);font-size:.8rem;letter-spacing:.02em;margin-bottom:2.5rem}
+nav.top a{color:var(--muted);border:0}
+nav.top a:hover{color:var(--accent)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.8rem, 9vw, 4.2rem);line-height:1;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--muted);margin:.7rem 0 0;font-size:1.02rem;text-wrap:balance}
+p,li,dd,figcaption{text-wrap:pretty}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 9rem;gap:1.5rem;align-items:end}
+.hero img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:6px;border:1px solid var(--line);display:block}
+@media (max-width:520px){.hero{grid-template-columns:minmax(0,1fr) 6.5rem;gap:1rem}}
+.splits{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:1.4rem 0 0;padding:.75rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.splits b{color:var(--fg);font-weight:500}
+.intro{margin-top:1.6rem;display:grid;gap:.9rem}
+.intro p{margin:0}
+.contact{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin-top:1.5rem;font-size:.95rem;align-items:center}
+.email{font-family:var(--mono);font-size:.88rem;color:var(--fg);user-select:all}
+.copy{font:500 .75rem var(--mono);color:var(--accent);background:transparent;border:1px solid var(--line);border-radius:4px;padding:.15rem .5rem;cursor:pointer}
+.copy:hover{border-color:var(--accent)}
+section{margin-top:3.4rem;scroll-margin-top:1.5rem}
+h2{font-family:var(--display);font-weight:400;font-size:1.9rem;margin:0 0 1.2rem;padding-bottom:.4rem;
+  background:linear-gradient(var(--accent),var(--accent)) left bottom/2.5rem 2px no-repeat, linear-gradient(var(--line),var(--line)) left bottom/100% 1px no-repeat}
+.entry{display:grid;gap:.3rem;padding-block:1.1rem;border-bottom:1px dashed var(--line)}
+.entry:last-child{border-bottom:0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;align-items:baseline}
+.title{font-weight:600;font-size:1.05rem;line-height:1.4;margin:0}
+.when{font-family:var(--mono);font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (min-width:521px){.head{flex-wrap:nowrap}}
+.org{color:var(--muted);font-size:.95rem}
+.tags{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.entry p{margin:.2rem 0 0}
+.entry ul{margin:.3rem 0 0;padding-left:1.1rem;display:grid;gap:.25rem}
+.more{font-size:.92rem;margin-top:.35rem}
+figure.chart{margin:.8rem 0 .2rem;display:grid;gap:.45rem}
+figure.chart img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:6px;padding:.6rem}
+figure.chart img.tint{background:#fcfcfb}
+figure.chart figcaption{font-size:.85rem;font-style:italic;color:var(--muted)}
+dl.skills{display:grid;grid-template-columns:9rem 1fr;gap:.6rem 1.2rem;margin:0}
+dl.skills dt{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding-top:.2rem}
+dl.skills dd{margin:0;min-width:0}
+@media (max-width:520px){dl.skills{grid-template-columns:1fr;gap:.15rem}dl.skills dd{margin-bottom:.7rem}}
+footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem;font-size:.85rem;color:var(--muted)}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<div class="wrap" id="top">
+  <nav class="top" aria-label="Sections">
+    <a href="#research">Research</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#leadership">Leadership &amp; Athletics</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="George_Stenberg_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  </nav>
+
+  <header>
+    <div class="hero">
+      <div>
+        <h1>George Stenberg</h1>
+        <p class="sub">Economics, Concentration in Statistics<br>Grinnell College, Class&nbsp;of&nbsp;2029</p>
+      </div>
+      <img src="george-presenting.jpg" alt="George Stenberg presenting Pioneer Passport at Pioneer Weekend 2026" width="560" height="700">
+    </div>
+    <div class="splits" role="group" aria-label="Data behind the projects">
+      <span><b>61,368</b> hours of grid data</span>
+      <span><b>4,234</b> earnings announcements</span>
+      <span><b>3,011</b> U.S. counties</span>
+    </div>
+    <div class="intro">
+      <p>I’m an economics student at Grinnell College, and I’m looking for a Summer 2027 internship in economic research, data analysis, or finance.</p>
+      <p>My projects ask why things differ. Why are people in counties with large American Indian and Alaska Native populations in worse health? Why does Medicare spend more per person in some counties than others? What has solar done to the Texas power grid? Does a stock move because a company beat its forecast by a penny? I work on these in R, Stata, Python, and SQL, and I try to be plain about where my answers fall short. ERCOT, for example, still forecasts Texas demand better than my model does.</p>
+      <p>I grew up in Fredericksburg, Texas, where I ran the city pool as Head Lifeguard for four summers. At Grinnell I sprint for the NCAA track and field team.</p>
+    </div>
+    <div class="contact">
+      <span class="email" id="email">george@gstenberg.org</span>
+      <button class="copy" id="copy-email" type="button">Copy email</button>
+      <a href="https://www.linkedin.com/in/george-stenberg-654740331" target="_blank" rel="noopener">LinkedIn →</a>
+      <a href="George_Stenberg_Resume.pdf" target="_blank" rel="noopener">Resume (PDF) →</a>
+      <a href="https://trackgraphics.app" target="_blank" rel="noopener">Track Graphics →</a>
+    </div>
+  </header>
+
+  <section id="research">
+    <h2>Research</h2>
+    <article class="entry">
+      <div class="head"><h3 class="title">How Much Does a Penny Matter? Stock Returns at the Zero Earnings-Surprise Threshold</h3><span class="when">Fall 2026</span></div>
+      <div class="org">Applied Econometrics, Grinnell College · with Kirsten E. Kelly</div>
+      <div class="tags">Regression discontinuity · Fixed effects · Stata · Bloomberg</div>
+      <p>Does the market reward a company for beating its earnings forecast by a penny? Two companies can report almost the same quarter, but one beat and the other missed. We compared companies on either side of that line, using 4,234 earnings announcements from the S&amp;P 100 between 2015 and 2025.</p>
+      <p>The ones that barely beat earned <strong>1.6 percentage points more</strong> than the ones that barely missed, relative to the market, over the three trading days around the announcement (p = 0.023). We wouldn’t credit all of that to the beat. Far more reports land just above the forecast than just below it, so some companies may be managing their way over the line. And when we only count reports within five cents of the forecast, the gap shrinks to 0.5 points and isn’t significant.</p>
+      <figure class="chart">
+        <img src="earnings-surprise.png" alt="At zero earnings surprise, fitted three-day returns jump from about −1.1% for misses to +0.6% for beats." width="1894" height="1138" loading="lazy">
+        <figcaption>Figure 2. Each dot is the average three-day return, relative to the market, for a one-cent range of earnings surprises. The dashed line is the forecast. The lines show the raw gap. Our main estimate also accounts for the firm, the year, and whether earnings came out after the market closed.</figcaption>
+      </figure>
+      <div class="more"><a href="Kelly_Stenberg_Earnings_Surprises.pdf" target="_blank" rel="noopener">Read the paper (PDF) →</a></div>
+    </article>
+    <article class="entry">
+      <div class="head"><h3 class="title">Geography as a Healthcare Barrier: How Isolation and Underfunding Drive Health Inequality</h3><span class="when">Spring 2026</span></div>
+      <div class="org">Health Economics, Grinnell College · with Jess Christensen · supervised by Prof. Hall</div>
+      <div class="tags">Regression analysis · R · ggplot2</div>
+      <p>Why do Native Americans living on reservations have worse health outcomes? We compared 37 counties, some with large Native populations and some without, and looked at three possible reasons: geographic isolation, an underfunded Indian Health Service, and poverty.</p>
+      <p>Isolation is in our title, but the numbers pointed somewhere else. On its own, the American Indian and Alaska Native share of a county’s population explains about 79% of the variation in health scores. Those counties are also much poorer, and once poverty and population share are in the model, how rural a county is adds almost nothing.</p>
+      <p>This is 37 counties at one point in time, so it shows a pattern and can’t prove a cause. We also had no direct measure of Indian Health Service funding or of how far people travel for care.</p>
+      <figure class="chart">
+        <img src="aian-health-figure.png" alt="Scatter plot of 35 counties showing population health z-score rising with AI/AN population share, with a fitted regression line" width="1064" height="605" loading="lazy">
+        <figcaption>Each point is a county (35 of the 37 have complete data). Higher z-scores mean worse health outcomes. The line is the OLS fit with a 95% confidence band; slope 0.040 per percentage point, R² = 0.79.</figcaption>
+      </figure>
+      <div class="more"><a href="Christensen_Stenberg_Geography_Healthcare_Barrier.pdf" target="_blank" rel="noopener">Read the paper (PDF) →</a> &nbsp;·&nbsp; <a href="Stenberg_AIAN_Health_Figures.pdf" target="_blank" rel="noopener">Figures and R output (PDF) →</a></div>
+    </article>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <article class="entry">
+      <div class="head"><h3 class="title">Texas Grid Load Analysis</h3><span class="when">Fall 2026</span></div>
+      <div class="org">Independent project</div>
+      <div class="tags">SQL (DuckDB) · Python · scikit-learn · statsmodels · Plotly</div>
+      <p>What has solar done to the Texas power grid? It cut what other plants have to supply at midday and left a much steeper climb in the evening, when the sun goes down and people come home. That average evening ramp went from 3.1 GW in 2019 to 13.8 GW in 2025, about 4.5 times bigger. Demand also grew 26% at identical weather, so hot summers aren’t the explanation. I worked this out from seven years of hourly data (61,368 hours) in SQL and Python, combining demand, fuel mix, gas prices, and weather from eight Texas cities.</p>
+      <p>I also built a day-ahead forecast and gave it only what was known at 9:30 am the day before, when ERCOT, the grid operator, posts its own. ERCOT’s is better. Its average error on 2024 to 2025 was 2.38% and mine was 3.05%. Just reusing the same hour from last week gives 8.53%.</p>
+      <figure class="chart">
+        <a href="/texas-grid/" style="border:0"><img class="tint" src="texas-grid-duck-curve.png" alt="Line chart of average spring-day net load by hour in 2019, 2022 and 2025, showing a deepening midday trough and a higher evening peak in 2025" width="2200" height="1240" loading="lazy"></a>
+        <figcaption>The duck curve: average spring-day net load (demand minus wind and solar) by hour. The middle of the day keeps sinking and the evening keeps getting steeper.</figcaption>
+      </figure>
+      <div class="more"><a href="/texas-grid/">Read the write-up with interactive charts →</a> &nbsp;·&nbsp; <a href="https://github.com/Stenberg1/texas-grid-load-analysis" target="_blank" rel="noopener">Code on GitHub →</a></div>
+    </article>
+    <article class="entry">
+      <div class="head"><h3 class="title">Medicare Spending Across U.S. Counties</h3><span class="when">Fall 2026</span></div>
+      <div class="org">Independent project</div>
+      <div class="tags">SQL (DuckDB) · Python · statsmodels · Plotly</div>
+      <p>Why does Medicare spend more per person in some counties than others? You might guess it’s the richer ones, and it isn’t. Poverty predicts spending and income doesn’t: each extra point of poverty goes with about $89 more per person. Rural counties spend about $620 less than similar metro counties. I can’t tell from this data whether people there are healthier or just have a harder time getting care.</p>
+      <p>I joined Medicare, Census, and USDA records in SQL and Python to cover 3,011 counties from 2014 to 2024, which comes to 32,699 county-years. The model explains about 42% of the differences between them, so more than half is still open. The strangest case is Miller County, Georgia, which spent more than twice the national average in 2024.</p>
+      <figure class="chart">
+        <a href="/medicare/" style="border:0"><img class="tint" src="county-spending-map-2024.jpg" alt="Map of standardized Medicare spending per beneficiary by U.S. county in 2024, highest in Florida, Oklahoma, and the Gulf South" width="1620" height="830" loading="lazy"></a>
+        <figcaption>Standardized Medicare spending per beneficiary by county, 2024. Darker counties spend more.</figcaption>
+      </figure>
+      <div class="more"><a href="/medicare/">Read the write-up with interactive charts →</a></div>
+    </article>
+    <article class="entry">
+      <div class="head"><h3 class="title">Pioneer Passport</h3><span class="when">Pioneer Weekend 2026</span></div>
+      <div class="org">Grinnell College · with Ramy Elagha, Boris Khesin, and Beckett Pilling</div>
+      <div class="tags">Pitch competition · Student research · Program design</div>
+      <p>When Grinnell paused Curricular Practical Training (CPT) in August 2026, international students lost the main way they could intern in the US. Our team of four had one weekend to do something about it. We interviewed 25 international students: 23 said the pause hit them directly, and 15 of those had no plan for the summer.</p>
+      <p>Grinnell already has alumni in more than 70 countries. What’s missing is a way for a student to see where their passport lets them intern and which alumni there can help. That’s Pioneer Passport. We pitched a Summer 2027 pilot for 15 students at about $26,100. It’s a mock-up for now, not a working tool. I presented the solution and walked the judges through it.</p>
+      <figure class="chart">
+        <img src="pioneer-passport-mockup.jpg" alt="Mock-up of the Pioneer Passport check showing where a Vietnamese F-1 student can intern in summer 2027" width="1467" height="825" loading="lazy">
+        <figcaption>The passport-check mock-up for a sample student: countries sorted by whether they can intern now, need a permit, or face real barriers.</figcaption>
+      </figure>
+      <div class="more"><a href="Pioneer_Passport_Pitch.pdf" target="_blank" rel="noopener">View the pitch deck (PDF) →</a></div>
+    </article>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <article class="entry">
+      <div class="head"><h3 class="title">Founder, Track Graphics</h3><span class="when">2026–Present</span></div>
+      <div class="org">Independent startup · <a href="https://trackgraphics.app" target="_blank" rel="noopener">trackgraphics.app</a></div>
+      <div class="tags">Product · Web development · Sales outreach</div>
+      <ul>
+        <li>Built and run a browser-based editor that track and field teams, clubs, and meet hosts use to make recap and podium graphics for social media.</li>
+        <li>Handle the whole business myself, from the product to outreach to clubs, creators, and timing companies.</li>
+      </ul>
+      <div class="more"><a href="https://trackgraphics.app" target="_blank" rel="noopener">Visit Track Graphics →</a></div>
+    </article>
+    <article class="entry">
+      <div class="head"><h3 class="title">Head Lifeguard</h3><span class="when">Summers 2023–2026</span></div>
+      <div class="org">City of Fredericksburg · Fredericksburg, TX</div>
+      <div class="tags">Operations · Training · Supervision</div>
+      <ul>
+        <li>Ran the city pool day to day and led shifts of up to eight lifeguards.</li>
+        <li>Planned and taught the staff training: rescues, certification standards, and what to do in an emergency.</li>
+        <li>Handled safety incidents as they happened, often with no supervisor on site.</li>
+      </ul>
+    </article>
+    <article class="entry">
+      <div class="head"><h3 class="title">Shift Lead and Swim Instructor</h3><span class="when">2022–2026</span></div>
+      <div class="org">Steven’s Wellness Center · Fredericksburg, TX</div>
+      <div class="tags">Customer service · Operations · Teaching</div>
+      <ul>
+        <li>Opened and closed the gym, coordinated staff, and fixed members’ problems on the spot.</li>
+        <li>Taught one-on-one swim lessons to everyone from young children to adults, with a focus on being safe and confident in the water.</li>
+      </ul>
+    </article>
+    <article class="entry">
+      <div class="head"><h3 class="title">EMT-Basic Training: Coursework and Clinical Rotations</h3><span class="when">Completed Nov 2025</span></div>
+      <div class="org">Cordial Fire EMS · Fredericksburg, TX</div>
+      <div class="tags">Emergency medicine · ~100 clinical hours</div>
+      <p>Finished the EMT-Basic coursework and about 100 hours on an ambulance, helping assess and care for patients on emergency calls under paramedic supervision.</p>
+    </article>
+    <article class="entry">
+      <div class="head"><h3 class="title">Lifeguard</h3><span class="when">Current</span></div>
+      <div class="org">Grinnell College Pool · Grinnell, IA</div>
+    </article>
+  </section>
+
+  <section id="leadership">
+    <h2>Leadership &amp; Athletics</h2>
+    <article class="entry">
+      <div class="head"><h3 class="title">NCAA Track and Field Athlete</h3><span class="when">2025–Present</span></div>
+      <div class="org">Grinnell College</div>
+      <div class="tags">Sprints · 100m PR 10.52</div>
+      <p>I sprint, and I hold Grinnell records in three events.</p>
+    </article>
+    <article class="entry">
+      <div class="head"><h3 class="title">Texas UIL State Champion, 100m</h3><span class="when">2025</span></div>
+      <div class="org">Fredericksburg High School · Team Captain</div>
+      <p>I also hold school records in three events. As captain I ran daily practices with teammates and was the go-between for athletes and coaches.</p>
+    </article>
+    <article class="entry">
+      <div class="head"><h3 class="title">Student Athletes Leading Social Change</h3><span class="when">Current</span></div>
+      <div class="org">Grinnell College · also Student Community Outreach</div>
+      <p>I volunteer on community service projects run by both groups.</p>
+    </article>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Statistics</dt><dd>Regression analysis, fixed-effects panel models, regression discontinuity, hypothesis testing, forecasting</dd>
+      <dt>Tools</dt><dd>Python (pandas, statsmodels, scikit-learn, Plotly), SQL (DuckDB), R (tidyverse, ggplot2), Stata, Excel, Bloomberg Terminal</dd>
+      <dt>Research</dt><dd>Data cleaning, public health datasets, research writing, presenting findings</dd>
+      <dt>Leadership</dt><dd>Staff training and supervision, shift operations, incident management</dd>
+    </dl>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <article class="entry">
+      <div class="head"><h3 class="title">Grinnell College</h3><span class="when">Expected May 2029</span></div>
+      <div class="org">B.A. in Economics, Concentration in Statistics · Grinnell, IA</div>
+      <p>Coursework: Applied Econometrics, Statistics, Health Economics, Calculus, Functional Problem Solving (Computer Science)</p>
+    </article>
+  </section>
+
+  <footer>
+    <span>© 2026 George Stenberg</span>
+    <span><a href="George_Stenberg_Resume.pdf" target="_blank" rel="noopener">Resume</a> · <a href="#top">Back to top ↑</a></span>
+  </footer>
+</div>
+
+<script>
+document.getElementById('copy-email').addEventListener('click', function () {
+  var btn = this, text = document.getElementById('email').textContent;
+  function done(msg){ btn.textContent = msg; setTimeout(function(){ btn.textContent = 'Copy email'; }, 1600); }
+  try {
+    navigator.clipboard.writeText(text).then(function(){ done('Copied'); }, function(){ selectIt(); });
+  } catch (e) { selectIt(); }
+  function selectIt(){ var r = document.createRange(); r.selectNodeContents(document.getElementById('email')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); done('Selected, press Copy'); }
+});
+
+</script>
+</body>
+</html>
