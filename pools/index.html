@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pool Crowds and Lifeguard Schedules | George Stenberg</title>
+<meta name="description" content="Ten summers of attendance and three summers of lifeguard schedules at two city pools in Fredericksburg, Texas, and a two-week planner built from them.">
+<link rel="canonical" href="https://gstenberg.org/pools/">
+<meta name="theme-color" content="#f6f7f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121519" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gstenberg.org/pools/">
+<meta property="og:site_name" content="George Stenberg">
+<meta property="og:title" content="Do the city pools schedule more lifeguards on busy days?">
+<meta property="og:description" content="Ten summers of attendance and three summers of lifeguard schedules at two city pools in Fredericksburg, Texas, and a two-week planner built from them.">
+<meta property="og:image" content="https://gstenberg.org/pools/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Line chart. Visits climb steeply from the quietest days to the busiest at both pools, while the number of scheduled guards stays flat.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gstenberg.org/pools/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Colors, fonts, column and links are the homepage's. Only this page uses this file. */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f6f7f8; --surface:#ffffff; --fg:#1b1f24; --muted:#5b6470; --line:#d9dde2; --accent:#2b4c8c; --park:#3b62b0; --town:#c8601f;
+  --display:"Instrument Serif", Georgia, "Times New Roman", serif;
+  --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121519;--surface:#191d22;--fg:#e7e9ec;--muted:#9aa3ad;--line:#2b3138;--accent:#8fb0ec;--park:#5f8ae0;--town:#d9742f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121519;--surface:#191d22;--fg:#e7e9ec;--muted:#9aa3ad;--line:#2b3138;--accent:#8fb0ec;--park:#5f8ae0;--town:#d9742f;color-scheme:dark}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.65;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wrap{max-width:42rem;margin:0 auto;padding-block:3.5rem 3rem}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--accent) 35%, transparent)}
+a:hover{border-bottom-color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+nav.top{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;font-family:var(--mono);font-size:.8rem;letter-spacing:.02em;margin-bottom:2.5rem}
+nav.top a{color:var(--muted);border:0}
+nav.top a:hover{color:var(--accent)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.4rem, 7.5vw, 3.5rem);line-height:1.04;margin:0 0 1.3rem;letter-spacing:-.01em;text-wrap:balance}
+h2{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.25;margin:0 0 1.2rem;padding-bottom:.4rem;
+  background:linear-gradient(var(--accent),var(--accent)) left bottom/2.5rem 2px no-repeat, linear-gradient(var(--line),var(--line)) left bottom/100% 1px no-repeat}
+h3{font-size:1.05rem;font-weight:600;line-height:1.4;margin:1.9rem 0 .4rem}
+p,li,figcaption{text-wrap:pretty}
+p{margin:0 0 .9rem}
+section{margin-top:3.4rem;scroll-margin-top:1.5rem}
+ul{margin:0 0 .9rem;padding-left:1.1rem;display:grid;gap:.45rem}
+figure{margin:1.6rem 0 1.4rem}
+figcaption{font-size:.85rem;font-style:italic;color:var(--muted);margin-top:.6rem}
+
+.plot{position:relative}
+.plot svg{display:block;width:100%;height:auto;font-family:var(--body)}
+.plot .narrow{display:none}
+@media (max-width:560px){.plot .wide{display:none}.plot .narrow{display:block}}
+.plot .head{font-size:14px;font-weight:600;fill:var(--fg)}
+.plot .tick{font-size:12.5px;fill:var(--muted);font-variant-numeric:tabular-nums}
+.plot .val{font-size:14px;fill:var(--fg);font-variant-numeric:tabular-nums}
+.plot .name{font-weight:600}
+.plot .grid{stroke:var(--line);stroke-width:1}
+.plot polyline{fill:none;stroke-width:2.25;stroke-linejoin:round}
+.plot polyline.park{stroke:var(--park)}.plot polyline.town{stroke:var(--town)}
+.plot circle{stroke:var(--bg);stroke-width:2}
+.plot circle.park{fill:var(--park)}.plot circle.town{fill:var(--town)}
+.cross{position:absolute;top:6%;bottom:6%;width:1px;background:var(--muted);opacity:.5;pointer-events:none}
+.tip{position:absolute;top:0;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:.45rem .65rem;font-size:.85rem;line-height:1.45;pointer-events:none;white-space:nowrap}
+.tip b{font-weight:600}
+.cross[hidden],.tip[hidden]{display:none}
+
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:1.2rem 0}
+th,td{text-align:right;padding:.55rem 0 .55rem .8rem;border-bottom:1px dashed var(--line);vertical-align:top}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font-weight:400;font-size:.88rem;line-height:1.35;color:var(--muted);vertical-align:bottom;border-bottom:1px solid var(--line)}
+tbody th{font-weight:400}
+tr.here th,tr.here td{font-weight:600}
+details{margin:.4rem 0 1.4rem;font-size:.95rem}
+summary{cursor:pointer;color:var(--accent);padding:.4rem 0}
+
+.open{display:inline-block;border:1px solid var(--accent);border-radius:4px;padding:.6rem 1.05rem;font-weight:500;margin:.3rem 0 .2rem}
+.open:hover{background:var(--accent);color:var(--bg)}
+.shot{border:0;display:block}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted);display:grid;gap:.5rem}
+footer p{margin:0}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+  <nav class="top" aria-label="Site">
+    <a href="/">George Stenberg</a><a href="planner/">Planner</a><a href="#methods">Data and methods</a>
+  </nav>
+
+  <header>
+    <h1>Do the city pools schedule more lifeguards on busy days?</h1>
+    <p>Mostly, no. I was Head Lifeguard for the City of Fredericksburg, Texas, for four summers, and this comes from the city’s own records: ten summers of attendance and three summers of guard schedules. On its busiest days Park Pool gets 3.1 times the crowd of its quietest days, with nearly the same crew. Town Pool gets 3.6 times the crowd, and its crew hardly changes either.</p>
+  </header>
+
+  <figure>
+    <div class="plot" id="plot">
+    <p id="chart-says" hidden>Two line charts with the same five groups of days. Visits climb from 82 to 251 a day at Park and from 41 to 147 at Town. Scheduled guards go from 6.4 to 6.7 at Park and from 4.6 to 4.8 at Town.</p>
+    <svg class="wide" viewBox="0 0 672 416" role="img" aria-labelledby="chart-says" data-x="0.0714,0.2671,0.4628,0.6585,0.8542"><text class="head" x="0" y="14">People a day</text><text class="head" x="0" y="270">Guards scheduled</text><line class="grid" x1="34" x2="594" y1="224.0" y2="224.0"/><text class="tick" x="26" y="228.0" text-anchor="end">0</text><line class="grid" x1="34" x2="594" y1="150.9" y2="150.9"/><text class="tick" x="26" y="154.9" text-anchor="end">100</text><line class="grid" x1="34" x2="594" y1="77.8" y2="77.8"/><text class="tick" x="26" y="81.8" text-anchor="end">200</text><line class="grid" x1="34" x2="594" y1="378.0" y2="378.0"/><text class="tick" x="26" y="382.0" text-anchor="end">0</text><line class="grid" x1="34" x2="594" y1="334.0" y2="334.0"/><text class="tick" x="26" y="338.0" text-anchor="end">4</text><line class="grid" x1="34" x2="594" y1="290.0" y2="290.0"/><text class="tick" x="26" y="294.0" text-anchor="end">8</text><polyline class="park" points="48.0,164.1 179.5,119.5 311.0,100.5 442.5,81.5 574.0,40.6"/><circle class="park" cx="48.0" cy="164.1" r="4.5"/><circle class="park" cx="179.5" cy="119.5" r="4.5"/><circle class="park" cx="311.0" cy="100.5" r="4.5"/><circle class="park" cx="442.5" cy="81.5" r="4.5"/><circle class="park" cx="574.0" cy="40.6" r="4.5"/><text class="val" x="48.0" y="152.1" text-anchor="middle">82</text><text class="val" x="586.0" y="45.6"><tspan class="name">Park</tspan> 251</text><polyline class="park" points="48.0,307.6 179.5,304.3 311.0,305.4 442.5,302.1 574.0,304.3"/><circle class="park" cx="48.0" cy="307.6" r="4.5"/><circle class="park" cx="179.5" cy="304.3" r="4.5"/><circle class="park" cx="311.0" cy="305.4" r="4.5"/><circle class="park" cx="442.5" cy="302.1" r="4.5"/><circle class="park" cx="574.0" cy="304.3" r="4.5"/><text class="val" x="48.0" y="295.6" text-anchor="middle">6.4</text><text class="val" x="586.0" y="309.3"><tspan class="name">Park</tspan> 6.7</text><polyline class="town" points="48.0,194.0 179.5,173.6 311.0,161.2 442.5,145.8 574.0,116.6"/><circle class="town" cx="48.0" cy="194.0" r="4.5"/><circle class="town" cx="179.5" cy="173.6" r="4.5"/><circle class="town" cx="311.0" cy="161.2" r="4.5"/><circle class="town" cx="442.5" cy="145.8" r="4.5"/><circle class="town" cx="574.0" cy="116.6" r="4.5"/><text class="val" x="48.0" y="214.0" text-anchor="middle">41</text><text class="val" x="586.0" y="121.6"><tspan class="name">Town</tspan> 147</text><polyline class="town" points="48.0,327.4 179.5,325.2 311.0,325.2 442.5,327.4 574.0,325.2"/><circle class="town" cx="48.0" cy="327.4" r="4.5"/><circle class="town" cx="179.5" cy="325.2" r="4.5"/><circle class="town" cx="311.0" cy="325.2" r="4.5"/><circle class="town" cx="442.5" cy="327.4" r="4.5"/><circle class="town" cx="574.0" cy="325.2" r="4.5"/><text class="val" x="48.0" y="347.4" text-anchor="middle">4.6</text><text class="val" x="586.0" y="330.2"><tspan class="name">Town</tspan> 4.8</text><text class="tick" x="34.0" y="404" text-anchor="start">Quietest days</text><text class="tick" x="311.0" y="404" text-anchor="middle">Middle days</text><text class="tick" x="574.0" y="404" text-anchor="middle">Busiest days</text></svg>
+    <svg class="narrow" viewBox="0 0 358 416" role="img" aria-labelledby="chart-says" data-x="0.1341,0.2905,0.4469,0.6034,0.7598"><text class="head" x="0" y="14">People a day</text><text class="head" x="0" y="270">Guards scheduled</text><line class="grid" x1="34" x2="292" y1="224.0" y2="224.0"/><text class="tick" x="26" y="228.0" text-anchor="end">0</text><line class="grid" x1="34" x2="292" y1="150.9" y2="150.9"/><text class="tick" x="26" y="154.9" text-anchor="end">100</text><line class="grid" x1="34" x2="292" y1="77.8" y2="77.8"/><text class="tick" x="26" y="81.8" text-anchor="end">200</text><line class="grid" x1="34" x2="292" y1="378.0" y2="378.0"/><text class="tick" x="26" y="382.0" text-anchor="end">0</text><line class="grid" x1="34" x2="292" y1="334.0" y2="334.0"/><text class="tick" x="26" y="338.0" text-anchor="end">4</text><line class="grid" x1="34" x2="292" y1="290.0" y2="290.0"/><text class="tick" x="26" y="294.0" text-anchor="end">8</text><polyline class="park" points="48.0,164.1 104.0,119.5 160.0,100.5 216.0,81.5 272.0,40.6"/><circle class="park" cx="48.0" cy="164.1" r="4.5"/><circle class="park" cx="104.0" cy="119.5" r="4.5"/><circle class="park" cx="160.0" cy="100.5" r="4.5"/><circle class="park" cx="216.0" cy="81.5" r="4.5"/><circle class="park" cx="272.0" cy="40.6" r="4.5"/><text class="val" x="48.0" y="152.1" text-anchor="middle">82</text><text class="val" x="284.0" y="45.6"><tspan class="name">Park</tspan> 251</text><polyline class="park" points="48.0,307.6 104.0,304.3 160.0,305.4 216.0,302.1 272.0,304.3"/><circle class="park" cx="48.0" cy="307.6" r="4.5"/><circle class="park" cx="104.0" cy="304.3" r="4.5"/><circle class="park" cx="160.0" cy="305.4" r="4.5"/><circle class="park" cx="216.0" cy="302.1" r="4.5"/><circle class="park" cx="272.0" cy="304.3" r="4.5"/><text class="val" x="48.0" y="295.6" text-anchor="middle">6.4</text><text class="val" x="284.0" y="309.3"><tspan class="name">Park</tspan> 6.7</text><polyline class="town" points="48.0,194.0 104.0,173.6 160.0,161.2 216.0,145.8 272.0,116.6"/><circle class="town" cx="48.0" cy="194.0" r="4.5"/><circle class="town" cx="104.0" cy="173.6" r="4.5"/><circle class="town" cx="160.0" cy="161.2" r="4.5"/><circle class="town" cx="216.0" cy="145.8" r="4.5"/><circle class="town" cx="272.0" cy="116.6" r="4.5"/><text class="val" x="48.0" y="214.0" text-anchor="middle">41</text><text class="val" x="284.0" y="121.6"><tspan class="name">Town</tspan> 147</text><polyline class="town" points="48.0,327.4 104.0,325.2 160.0,325.2 216.0,327.4 272.0,325.2"/><circle class="town" cx="48.0" cy="327.4" r="4.5"/><circle class="town" cx="104.0" cy="325.2" r="4.5"/><circle class="town" cx="160.0" cy="325.2" r="4.5"/><circle class="town" cx="216.0" cy="327.4" r="4.5"/><circle class="town" cx="272.0" cy="325.2" r="4.5"/><text class="val" x="48.0" y="347.4" text-anchor="middle">4.6</text><text class="val" x="284.0" y="330.2"><tspan class="name">Town</tspan> 4.8</text><text class="tick" x="34.0" y="404" text-anchor="start">Quietest days</text><text class="tick" x="272.0" y="404" text-anchor="middle">Busiest days</text></svg>
+    </div>
+    <figcaption>Open days from 2024 to 2026: 188 at Park and 204 at Town. Each pool’s days are sorted by crowd within each summer and split into five equal groups. Guards are counted from the afternoon schedule, not from hours worked. Park’s morning-only Tuesdays are left out.</figcaption>
+  </figure>
+  <details>
+    <summary>See the numbers in this chart</summary>
+    <table>
+      <thead><tr><th scope="col">Days</th><th scope="col">Park people</th><th scope="col">Park guards</th><th scope="col">Town people</th><th scope="col">Town guards</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Quietest fifth</th><td>82</td><td>6.4</td><td>41</td><td>4.6</td></tr>
+        <tr><th scope="row">Second</th><td>143</td><td>6.7</td><td>69</td><td>4.8</td></tr>
+        <tr><th scope="row">Middle</th><td>169</td><td>6.6</td><td>86</td><td>4.8</td></tr>
+        <tr><th scope="row">Fourth</th><td>195</td><td>6.9</td><td>107</td><td>4.6</td></tr>
+        <tr><th scope="row">Busiest fifth</th><td>251</td><td>6.7</td><td>147</td><td>4.8</td></tr>
+      </tbody>
+    </table>
+  </details>
+
+  <p>Some of that is expected. A pool needs a minimum crew to open at all, and the schedule is usually made about two weeks ahead, before there’s a weather forecast. So I built a planner that works two weeks ahead too.</p>
+
+  <section id="planner">
+    <h2>The planner</h2>
+    <p>Pick a start date and it suggests an afternoon crew for each pool, day by day, with the chance that the pool fills up. Tap a day to change the crew, mark a pool closed, or add the forecast once there is one. It hasn’t been used on a real schedule yet.</p>
+    <a class="open" href="planner/">Open the planner →</a>
+    <figure>
+      <a class="shot" href="planner/"><picture><source media="(max-width:560px)" srcset="planner-phone.png" width="780" height="1720"><img src="planner.png" alt="The planner for the week of June 7, 2027. Each row is a day, with a suggested crew, the chance of filling and the expected crowd at Town and Park" width="1440" height="1446" loading="lazy"></picture></a>
+      <figcaption>The week of June 7, 2027, with the usual crews. Blue marks a day that is more likely than usual to fill. It works on a phone, and what you type stays on your device.</figcaption>
+    </figure>
+  </section>
+
+  <section id="tuesdays">
+    <h2>Town Pool on Tuesdays</h2>
+    <p>Tuesday was Town’s busiest day in all three summers. The pool filled on 10 of 31 Tuesdays, with 4.9 guards scheduled on average. Other days had 4.5 to 4.8.</p>
+    <table>
+      <thead><tr><th scope="col">Town Pool, 2024 to 2026</th><th scope="col">People a day</th><th scope="col">Guards</th><th scope="col">Days it filled</th></tr></thead>
+      <tbody>
+        <tr class="here"><th scope="row">Tuesday</th><td>128</td><td>4.9</td><td>10 of 31</td></tr>
+        <tr><th scope="row">Wednesday</th><td>93</td><td>4.7</td><td>2 of 31</td></tr>
+        <tr><th scope="row">Thursday</th><td>83</td><td>4.5</td><td>2 of 31</td></tr>
+        <tr><th scope="row">Friday</th><td>93</td><td>4.6</td><td>5 of 31</td></tr>
+        <tr><th scope="row">Saturday</th><td>74</td><td>4.7</td><td>4 of 40</td></tr>
+        <tr><th scope="row">Sunday</th><td>76</td><td>4.8</td><td>9 of 40</td></tr>
+      </tbody>
+    </table>
+    <p>The likely reason is Park. Since 2024 it has only been open in the mornings on Tuesdays, so by the afternoon Town is the one city pool open. Town is also closed on Mondays, and some people may just wait a day. The records can’t separate the two.</p>
+    <p>There is one other clue. On 6 weekend days since 2017, Park was closed and Town was open, for reasons other than weather. Town drew 145 people on average when my model expected 73. That’s only 6 days, all on weekends, but Town was busier than expected on every one. If Park has to close, I’d plan extra guards at Town.</p>
+  </section>
+
+  <section id="crews">
+    <h2>Would different crews have covered more?</h2>
+    <p>On paper, yes. An extra guard doesn’t always let more people in. The limits I remember are 75 people with 4 guards, still 75 with 5, 100 with 6, and 125 with 7 or 8. Town had 5 guards on 104 of its 135 open days in 2025 and 2026, and the fifth guard bought more rest but no more room.</p>
+    <p>Besides the usual crews, the planner has three settings for how careful to be. I ran each one on 2025 and 2026, using only what was known two weeks before each day. A pool filled on 67 days, counting each pool on its own. A full day counts as covered if the crew was big enough for the higher limit: 6 guards at Town or 7 at Park.</p>
+    <table>
+      <thead><tr><th scope="col">Crews</th><th scope="col">Guard shifts</th><th scope="col">Full days covered, of 67</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The real schedule</th><td>1,550</td><td>36</td></tr>
+        <tr><th scope="row">Always 4 at Town and 7 at Park</th><td>1,401</td><td>45</td></tr>
+        <tr><th scope="row">Planner, Save guards</th><td>1,411</td><td>44</td></tr>
+        <tr class="here"><th scope="row">Planner, Balanced</th><td>1,481</td><td>54</td></tr>
+        <tr><th scope="row">Planner, Extra cover</th><td>1,583</td><td>64</td></tr>
+        <tr><th scope="row">Always 6 at Town and 7 at Park</th><td>1,671</td><td>67</td></tr>
+      </tbody>
+    </table>
+    <p>Balanced used 69 fewer shifts than the real schedule and covered more of the full days. It comes with some big conditions.</p>
+    <ul>
+      <li>The limits are from my memory, and the city hasn’t confirmed them. The one to check first is Town with 5 guards. If 5 really allow more than 75, Balanced gives Town less room on 10 of its 22 full days.</li>
+      <li>Covered means a higher limit on paper. I can’t show that fewer people would have been turned away.</li>
+      <li>Most of the gain comes from crew sizes, not from guessing the right day. At Park, Balanced is just 7 guards every day. At Town it picked 40 days for a bigger crew and caught 9 of the 22 full ones. Picking 40 days at random would catch about 6.5, so that could be luck.</li>
+    </ul>
+  </section>
+
+  <section id="forecast">
+    <h2>Two weeks out, my model barely beats an average</h2>
+    <p>I predicted all 258 open days of 2025 and 2026 using only what was known at the time. This is how many people each method was off by.</p>
+    <table>
+      <thead><tr><th scope="col">People off per day, on average</th><th scope="col">All days</th><th scope="col">Busiest 15% of days</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Usual count for that weekday</th><td>32.9</td><td>67.1</td></tr>
+        <tr><th scope="row">My model, two weeks ahead</th><td>32.3</td><td>51.9</td></tr>
+        <tr><th scope="row">My model, the day before</th><td>26.8</td><td>49.9</td></tr>
+      </tbody>
+    </table>
+    <p>Over all days, the two-week gain is small enough to be luck. The model is more useful on busy days, and again the day before, once the National Weather Service forecast is in. Even then it guesses about 45 people too low on the busiest days, so the planner also shows a higher “if busy” number for each day.</p>
+    <h3>My first scores were too kind</h3>
+    <p>I had picked the model’s settings on 2021 to 2025 and then reported 2025 as a test. The chance of filling also used the size of the group that showed up, which nobody has two weeks ahead. I rebuilt the test so each day only sees what came before it. The day-before miss for 2026 went from 25.4 to 26.2, and those stricter scores are the ones on this page.</p>
+    <h3>Looking for what I missed</h3>
+    <p>I checked 28 other things against the model’s misses, including paydays, hot streaks, the county fair, and whether school was in session. I added the likeliest ones to the model, and none took more than 0.3 people a day off the miss in the years I used to choose. Both pools do tend to miss in the same direction on the same day, so part of what’s missing is probably something the whole town shares.</p>
+    <p>What I’d want next is a headcount every hour. The records only have a total for the day, so I can’t see how many people are inside at once. In December 2026 I saved predictions for every day of summer 2027, and I’ll score them once the season is over.</p>
+  </section>
+
+  <section id="methods">
+    <h2>Data and methods</h2>
+    <ul>
+      <li><strong>Attendance:</strong> the city’s daily sheets for 2017 to 2026, with 1,239 open days across the two pools and 151,982 visits. Notes like “rain” and “reached capacity” were typed by hand, so I sorted them into categories.</li>
+      <li><strong>Schedules:</strong> weekly grids for 2024 to 2026. Which pool a guard worked was stored only as the color of the cell, so Python reads the colors. 2026 came as a PDF of images and was read the same way.</li>
+      <li><strong>Weather:</strong> National Weather Service forecasts for the Fredericksburg airport as they were written at the time, from the <a href="https://mesonet.agron.iastate.edu/" target="_blank" rel="noopener">Iowa Environmental Mesonet</a>, and past weather from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>.</li>
+      <li><strong>SQL:</strong> DuckDB cleans and joins everything into one row per pool per day, and the counts and scores on this page come from its queries. The raw files are never edited. All 121 corrections are in a log.</li>
+      <li><strong>Models:</strong> a Poisson regression for each pool’s crowd and a logistic regression for the chance of filling, in scikit-learn. The model is fit again for each test day on everything known by then.</li>
+    </ul>
+    <h3>What the records can’t tell you</h3>
+    <ul>
+      <li>On a full day some people may have been turned away, so the count understates how many wanted in.</li>
+      <li>The schedules show who was scheduled, not who worked. There are none before 2024.</li>
+      <li>The reason a pool closed is often blank. It’s blank for 5 of the 6 Park closings above.</li>
+      <li>These are patterns, not proof of cause.</li>
+    </ul>
+    <p>The schedules also had private notes about staff. I dropped those, and I don’t share the raw files.</p>
+  </section>
+
+  <footer>
+    <p>This is my own project, not an official city page. Sources: City of Fredericksburg; National Weather Service; Iowa Environmental Mesonet; Open-Meteo.</p>
+    <p>© 2026 George Stenberg · <a href="/">gstenberg.org</a> · <a href="#top">Back to top ↑</a></p>
+  </footer>
+</div>
+
+<script>
+// Show each group's numbers when you point at or tap the chart. The same numbers are in the table below it.
+(function () {
+  var plot = document.getElementById('plot'), rows = document.querySelectorAll('details tbody tr');
+  var cross = plot.appendChild(document.createElement('div')), tip = plot.appendChild(document.createElement('div'));
+  cross.className = 'cross'; tip.className = 'tip'; cross.hidden = tip.hidden = true;
+  function show(e) {
+    var svg = e.target.closest('svg'); if (!svg) return;
+    var box = svg.getBoundingClientRect(), at = (e.clientX - box.left) / box.width, xs = svg.dataset.x.split(',').map(Number), i = 0;
+    xs.forEach(function (x, k) { if (Math.abs(x - at) < Math.abs(xs[i] - at)) i = k; });
+    var c = rows[i].children, name = c[0].textContent.replace(/^(Second|Fourth|Middle)$/, '$1 fifth');
+    tip.innerHTML = '<b>' + name + '</b><br>Park: ' + c[1].textContent + ' people, ' + c[2].textContent + ' guards<br>Town: ' + c[3].textContent + ' people, ' + c[4].textContent + ' guards';
+    cross.hidden = tip.hidden = false;
+    var x = xs[i] * box.width;
+    cross.style.left = x + 'px';
+    tip.style.left = Math.max(0, Math.min(x < box.width / 2 ? x + 12 : x - tip.offsetWidth - 12, box.width - tip.offsetWidth)) + 'px';
+  }
+  plot.addEventListener('pointermove', show);
+  plot.addEventListener('pointerdown', show);
+  function hide() { cross.hidden = tip.hidden = true; }
+  plot.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hide(); });
+  document.addEventListener('pointerdown', function (e) { if (!plot.contains(e.target)) hide(); });
+})();
+</script>
+</body>
+</html>
