@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Texas Grid Load Analysis | George Stenberg</title>
 <meta name="description" content="How solar reshaped the Texas power grid from 2019 to 2025, what happened in Winter Storm Uri, and how well a model can forecast ERCOT demand a day ahead.">
 <link rel="canonical" href="https://gstenberg.org/texas-grid/">
@@ -19,317 +19,281 @@
 <meta name="twitter:title" content="How solar reshaped the Texas power grid, and how well its demand can be forecast">
 <meta name="twitter:description" content="How solar reshaped the Texas power grid from 2019 to 2025, what happened in Winter Storm Uri, and how well a model can forecast ERCOT demand a day ahead.">
 <meta name="twitter:image" content="https://gstenberg.org/texas-grid/og-image.png">
+<meta name="theme-color" content="#f6f7f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121519" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-  :root {
-    color-scheme: light;
-    --surface: #fcfcfb;
-    --plane: #f4f3ef;
-    --ink: #0b0b0b;
-    --ink-2: #52514e;
-    --muted: #6f6d68;
-    --rule: #e1e0d9;
-    --accent: #2a78d6;
-    --accent-ink: #1c5cab;
-    --warm: #eb6834;
-  }
-  * { box-sizing: border-box; }
-  html { background: var(--surface); }
-  body {
-    margin: 0;
-    padding: 0 20px;
-    background: var(--surface);
-    color: var(--ink-2);
-    font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-  }
-  main { max-width: 760px; margin: 0 auto; padding-block: 56px 72px; }
-  a { color: var(--accent-ink); text-underline-offset: 2px; }
-  a:hover { color: var(--accent); }
-
-  .eyebrow { margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-  h1 { margin: 0 0 16px; font-size: clamp(30px, 5vw, 42px); line-height: 1.15; letter-spacing: -.02em; color: var(--ink); text-wrap: balance; }
-  .dek { margin: 0 0 20px; font-size: 20px; line-height: 1.5; color: var(--ink-2); }
-  .byline { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 40px; font-size: 15px; color: var(--muted); }
-  .byline a { font-weight: 600; }
-
-  .findings { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 48px; padding: 0; list-style: none; }
-  .findings li { flex: 1 1 200px; padding: 18px 18px 16px; background: var(--plane); border-radius: 10px; }
-  .findings .num { display: block; margin-bottom: 6px; font-size: 32px; font-weight: 650; line-height: 1.1; letter-spacing: -.02em; color: var(--ink); }
-  .findings .what { display: block; font-size: 15px; line-height: 1.45; }
-
-  h2 { margin: 56px 0 10px; font-size: 24px; line-height: 1.3; letter-spacing: -.01em; color: var(--ink); }
-  h3 { margin: 28px 0 6px; font-size: 18px; color: var(--ink); }
-  p { margin: 0 0 16px; }
-
-  figure { margin: 24px 0 8px; }
-  .chart { display: block; width: 100%; border: 0; background: var(--surface); height: 480px; }
-  .chart.tall { height: 540px; }
-  .chart.short { height: 420px; }
-  figure img { display: block; width: 100%; height: auto; }
-  figcaption { margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--muted); }
-  figcaption strong { color: var(--ink-2); font-weight: 600; }
-  .open { margin: 6px 0 0; font-size: 14px; }
-
-  .table-wrap { overflow-x: auto; margin: 16px 0 8px; }
-  table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
-  th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--rule); white-space: nowrap; }
-  th:first-child, td:first-child { text-align: left; }
-  td.left, th.left { text-align: left; white-space: normal; }
-  thead th { font-weight: 600; color: var(--ink); border-bottom-color: #c3c2b7; }
-  td.label { color: var(--ink-2); }
-  tr.hl td { font-weight: 650; color: var(--ink); }
-  .note { font-size: 14px; color: var(--muted); }
-
-  ul.plain { margin: 0 0 16px; padding-left: 20px; }
-  ul.plain li { margin-bottom: 6px; }
-
-  .callout { margin: 28px 0 0; padding: 4px 24px 8px; border-left: 3px solid var(--warm); background: var(--plane); border-radius: 0 10px 10px 0; }
-  .callout h2 { margin-top: 20px; }
-
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 0; }
-  .cta a { display: inline-block; padding: 10px 16px; border: 1px solid var(--rule); border-radius: 8px; font-weight: 600; text-decoration: none; background: #fff; }
-  .cta a:hover { border-color: var(--accent); }
-
-  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
-
-  @media (max-width: 560px) {
-    body { font-size: 16px; padding: 0 16px; }
-    main { padding-block: 32px 56px; }
-    .dek { font-size: 18px; }
-    .chart { height: 360px; }
-    .chart.tall { height: 500px; }
-    .chart.short { height: 340px; }
-    .callout { padding: 4px 16px 8px; }
-  }
+*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}
+/* Same type, colors and reading column as the homepage. Only this page uses this block. */
+:root{
+  --bg:#f6f7f8; --surface:#ffffff; --fg:#1b1f24; --muted:#5b6470; --line:#d9dde2; --accent:#2b4c8c; --chart:#fcfcfb;
+  --display:"Instrument Serif", Georgia, "Times New Roman", serif;
+  --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root{--bg:#121519;--surface:#191d22;--fg:#e7e9ec;--muted:#9aa3ad;--line:#2b3138;--accent:#8fb0ec;color-scheme:dark}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.65;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wrap{max-width:42rem;margin:0 auto;padding-block:3.5rem 3rem}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--accent) 35%, transparent)}
+a:hover{border-bottom-color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+nav.top{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;font-family:var(--mono);font-size:.8rem;letter-spacing:.02em;margin-bottom:2.5rem}
+nav.top a{color:var(--muted);border:0}
+nav.top a:hover{color:var(--accent)}
+nav.top a.home{color:var(--fg)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.5rem, 7.5vw, 3.5rem);line-height:1.04;margin:0;letter-spacing:-.01em;text-wrap:balance}
+p,li,dd,figcaption{text-wrap:pretty}
+p{margin:0 0 .9rem}
+section{margin-top:3.4rem;scroll-margin-top:1.5rem}
+h2{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.2;margin:0 0 1.2rem;padding-bottom:.4rem;
+  background:linear-gradient(var(--accent),var(--accent)) left bottom/2.5rem 2px no-repeat, linear-gradient(var(--line),var(--line)) left bottom/100% 1px no-repeat}
+h3{font-weight:600;font-size:1.05rem;line-height:1.4;margin:2.2rem 0 .4rem}
+ul{margin:0 0 .9rem;padding-left:1.1rem;display:grid;gap:.4rem}
+figure{margin:1.4rem 0 1.5rem;display:grid;grid-template-columns:minmax(0,1fr);gap:.45rem}
+figure iframe,figure img{display:block;width:100%;background:var(--chart);border:1px solid var(--line);border-radius:6px;padding:.6rem}
+figure iframe{height:var(--h,26rem)}
+figure img{height:auto}
+figure a:has(img){border:0}
+figcaption{font-size:.85rem;font-style:italic;color:var(--muted)}
+figcaption a{font-style:normal;white-space:nowrap}
+.wide{width:min(60rem, 100vw - 2rem);margin-left:50%;transform:translateX(-50%)}
+.wide figcaption{max-width:42rem;width:100%;margin-inline:auto}
+.table-wrap{overflow-x:auto;margin:1.2rem 0 .6rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.45;font-variant-numeric:tabular-nums}
+th,td{padding:.5rem 0 .5rem .9rem;text-align:right;vertical-align:baseline;font-weight:400;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font-weight:600;vertical-align:bottom}
+tr.mine th,tr.mine td{font-weight:600}
+th.text,td.text{text-align:left}
+.nowrap{white-space:nowrap}
+.note{font-size:.85rem;color:var(--muted)}
+dl{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:.6rem 1.2rem;margin:0 0 .9rem}
+dt{font-weight:500;color:var(--muted)}
+dd{margin:0}
+footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem}
+footer a{color:var(--muted)}
+@media (max-width:520px){dl{grid-template-columns:1fr;gap:.1rem}dd{margin-bottom:.7rem}table{font-size:.88rem}figure iframe,figure img{padding:.3rem}}
+.opening{color:var(--muted);margin:.8rem 0 0;font-size:1.02rem}
+figure.lead{margin-top:1.6rem;--h:30rem}
+.findings{margin:0;gap:.8rem;font-size:1.05rem}
+.growth{--h:26rem} .misses th[scope=row]{white-space:nowrap}
+.prices,.seasons{--h:23rem} .gas{--h:26rem} .uri{--h:32rem} .inputs{--h:31rem}
+@media (max-width:560px){figure{--h:22rem}figure.lead{--h:23rem}.uri{--h:33rem}.inputs{--h:31rem}}
 </style>
 </head>
 <body>
+
+<div class="wrap" id="top">
+  <nav class="top" aria-label="Sections">
+    <a class="home" href="/">George Stenberg</a><a href="#duck-curve">Duck curve</a><a href="#demand">Demand growth</a><a href="#forecast">Forecast</a><a href="#uri">Winter Storm Uri</a><a href="#gas">Gas prices</a><a href="#methods">Methods</a><a href="https://github.com/Stenberg1/texas-grid-load-analysis">Code on GitHub</a>
+  </nav>
+
 <main>
+  <header>
+    <h1>How solar reshaped the Texas power grid</h1>
+    <p class="opening">I took seven years of hourly data from ERCOT, the Texas grid operator, and used SQL (DuckDB) and Python to see what solar has changed.</p>
+  </header>
 
-<header>
-  <p class="eyebrow">Portfolio project &middot; Energy economics</p>
-  <h1>How solar reshaped the Texas power grid, and how well its demand can be forecast</h1>
-  <p class="dek">I took seven years of hourly data from ERCOT, the Texas grid operator, and used SQL (DuckDB) and Python to see what solar has changed. Then I tried to forecast demand a day ahead on the same terms ERCOT does. ERCOT still beats me.</p>
-  <p class="byline">
-    <a href="/">George Stenberg</a>
-    <a href="https://github.com/Stenberg1/texas-grid-load-analysis">Code on GitHub</a>
-    <a href="#methods">Methods</a>
-  </p>
-</header>
-
-<ul class="findings" aria-label="Key findings">
-  <li><span class="num">4.5&times;</span><span class="what">growth in the average evening ramp in net load (demand minus wind and solar), from 3.1 GW in 2019 to 13.8 GW in 2025</span></li>
-  <li><span class="num">26%</span><span class="what">growth in ERCOT load from 2019 to 2025 at identical weather, about 3.9% a year</span></li>
-  <li><span class="num">3.05%</span><span class="what">average error of my day-ahead forecast on 2024 to 2025, using only what was known at 9:30 am the day before. ERCOT's own was 2.38%. Reusing the same hour from last week gives 8.53%</span></li>
-  <li><span class="num">$36</span><span class="what">spring evening price premium over midday in 2025, per MWh, up from $2.50 in 2019</span></li>
-  <li><span class="num">&minus;1.6 pts</span><span class="what">change in gas's share of fossil generation when the gas price doubles (95% confidence interval 0.5 to 2.6), a link that looks weaker than in 2019</span></li>
-</ul>
-
-<section>
-  <h2>Electricity demand follows temperature</h2>
-  <p>Texans use the least power when it's around 16 &deg;C outside and nobody needs much heating or cooling. Load climbs in both directions from there, and fastest in summer heat. The hours below &minus;9 &deg;C on the left of the chart are Winter Storm Uri. Those points look like low demand, but people wanted the power and couldn't get it, because of rolling outages.</p>
-  <figure>
-    <a href="img/load_vs_temperature.png" target="_blank" rel="noopener"><img src="img/load_vs_temperature.png" alt="Scatter plot of ERCOT hourly load against temperature, 2019 to 2025: load is U-shaped, lowest near 16 degrees Celsius and highest in summer heat" width="2200" height="1240" loading="lazy"></a>
-    <p class="open"><a href="charts/load_vs_temperature.html" target="_blank" rel="noopener">Open the interactive version &rarr;</a> (large, about 1.4 MB)</p>
-    <figcaption><strong>ERCOT hourly load vs. temperature, 2019 to 2025.</strong> Temperature is a load-weighted average of eight Texas cities.</figcaption>
-  </figure>
-</section>
-
-<section>
-  <h2>Demand is growing, and weather isn't the reason</h2>
-  <p>ERCOT's annual peak rose about 15% from 2019 to 2023 and then held nearly flat, with 2024's 85.5 GW only just above 2023. That could be real growth, or it could just be hotter summers. To tell them apart, I fit log hourly load on temperature (separately for each hour of the day), the calendar, and a year effect. The year effect is the change in load at identical weather.</p>
-  <figure>
-    <iframe class="chart" src="charts/weather_adjusted_growth.html" title="Chart of ERCOT load growth since 2019, actual and adjusted for weather" loading="lazy"></iframe>
-    <p class="open"><a href="charts/weather_adjusted_growth.html" target="_blank" rel="noopener">Open full size &rarr;</a></p>
-    <figcaption><strong>Load growth relative to 2019, actual and weather-adjusted.</strong> Uri and the Hurricane Beryl outage period are excluded.</figcaption>
-  </figure>
-  <ul class="plain">
-    <li><strong>The growth is real.</strong> At identical weather, load in 2025 was 26% higher than in 2019, almost exactly the raw 27%.</li>
-    <li><strong>Milder summers hid it.</strong> Summer-afternoon load at identical weather grew 18%, more than the raw peak (+12% by 2025), because the summers of 2024 and 2025 were milder than 2023.</li>
-    <li><strong>The fastest growth is in West Texas.</strong> From 2020 to 2023 the Far West zone (the Permian Basin oil field) grew 58% and the North zone 46%, against about 10 to 11% for the Dallas and Houston zones. That fits oil fields switching to electricity and big new users like crypto mines and data centers, but I can't separate them with this data.</li>
-  </ul>
-</section>
-
-<section>
-  <h2>The duck curve has arrived in Texas</h2>
-  <p>Solar is strongest at midday and falls away just as people come home. So net load (demand minus wind and solar) sinks in the middle of the day, and then other plants have to ramp up fast to cover the evening. Spring midday net load sank to about 21 GW in 2025, and the average daily maximum three-hour evening ramp grew from 3.1 GW in 2019 to 13.8 GW in 2025. The single steepest ramp rose from 13.4 GW to 30.1 GW. Solar's share of midday generation (11 am to 3 pm) went from 2.5% to 32.9%.</p>
-  <figure>
-    <iframe class="chart" src="charts/duck_curve.html" title="Line chart of average spring-day net load by hour in 2019, 2022 and 2025" loading="lazy"></iframe>
-    <p class="open"><a href="charts/duck_curve.html" target="_blank" rel="noopener">Open full size &rarr;</a></p>
-    <figcaption><strong>Average spring-day net load by hour ending (Central time).</strong> Midday net load has sunk as solar grew, and the evening ramp has steepened.</figcaption>
-  </figure>
-  <p>Over the same period total generation grew 27% (383 to 488 TWh). Coal fell from 20.4% to 13.0% of annual generation, gas stayed the largest source (41 to 47%), and wind plateaued near 24%.</p>
-</section>
-
-<section>
-  <h2>Winter Storm Uri</h2>
-  <p>The numbers here take some care, because EIA reports the power people got, not the power they wanted. Served demand peaked at 69.2 GW in the hour ending 8 pm on February 14, 2021. Over the next 54 hours generation fell 38.7% (68.0 to 41.7 GW): gas down 15.6 GW, wind 4.8 GW, coal 4.6 GW, and nuclear 1.4 GW. Served demand fell with it, to about 43 GW.</p>
-  <p>ERCOT's own day-ahead forecast ran up to 28.9 GW above served demand, peaking at 76.8 GW, and 1,568 GWh above it over February 15 to 18. That gap is the most that could have been cut off. The real number is probably lower, because the gap also includes forecast error and people choosing to use less.</p>
-  <figure>
-    <iframe class="chart tall" src="charts/uri_week.html" title="Stacked area chart of ERCOT generation by fuel against demand during Winter Storm Uri, February 11 to 21, 2021" loading="lazy"></iframe>
-    <p class="open"><a href="charts/uri_week.html" target="_blank" rel="noopener">Open full size &rarr;</a></p>
-    <figcaption><strong>ERCOT generation by fuel vs. served demand and ERCOT's forecast, February 11 to 21, 2021.</strong> The shaded period marks rolling outages, when served demand was capped by supply.</figcaption>
-  </figure>
-</section>
-
-<section>
-  <h2>Does the gas price move the generation mix?</h2>
-  <p>Gas and coal compete for whatever is left after wind, solar, and nuclear, so I measure the gas share of fossil generation (gas divided by gas plus coal) by day. I left Uri out. Prices spiked that week, but plants were running or not running because of the storm, not because of the price.</p>
-  <p>Controlling for net load, month, and year, doubling the Henry Hub price cuts gas's share of fossil generation by 1.6 points (95% confidence interval 0.5 to 2.6, from a 72% average). Adding weather controls, a coal capacity proxy, or limiting the sample to mild days gives 1.6 to 2.1 points.</p>
-  <p>The link looks weaker than it was: 8.7 points per doubling in 2019 and 0.9 to 2.9 points since 2022, although the 2023 and 2024 estimates are each too noisy to tell from zero.</p>
-  <figure>
-    <iframe class="chart short" src="charts/gas_price_switching.html" title="Bar chart of the change in gas share of fossil generation when gas prices double, by year" loading="lazy"></iframe>
-    <p class="open"><a href="charts/gas_price_switching.html" target="_blank" rel="noopener">Open full size &rarr;</a></p>
-    <figcaption><strong>Change in gas share of fossil generation per doubling of the gas price, by year.</strong> Bars show 95% confidence intervals, which are wide in several years.</figcaption>
-  </figure>
-  <h3>Why it faded: what this data can and can't say</h3>
-  <p>The easy story is that coal plants retired, so there was less room to switch. I tested it with two proxies built from earlier days' coal output, and it only partly holds up:</p>
-  <ul class="plain">
-    <li><strong>Lost capacity doesn't explain it.</strong> Peak coal output fell from about 12.6 GW to 10.3 GW, but price sensitivity doesn't vary with that measure (p = 0.62).</li>
-    <li><strong>Spare coal matters, but it hasn't trended down.</strong> Each extra GW of recent spare coal output adds about 2.0 points of switching per doubling (p &lt; 0.001). Spare output was 3.6 GW in 2019 and 3.0 GW in 2025, with 4.1 GW in 2024.</li>
-    <li><strong>The fade survives both controls.</strong> Sensitivity still weakens by about 0.85 points per doubling each year (p = 0.005).</li>
-  </ul>
-  <p>So I'd call this a description, not a cause. Cold snaps and heat waves move gas prices, demand, and plant availability together, and Henry Hub is a national price, not what Texas plants pay. A Texas hub price and actual plant availability would be the next step, but I couldn't find a free daily series for either.</p>
-</section>
-
-<section>
-  <h2>Forecasting demand a day ahead</h2>
-  <p>ERCOT posts its forecast at 9:30 am the day before delivery, so I held mine to the same rule. Load is known only through hour ending 9 am the day before, and weather comes from archived forecasts, using the newest model run already published at 9:30 am. My first version had an unfair advantage: it used actual temperatures and the previous day's full load, which nobody has at 9:30 am. It scored 2.52%. I keep it in the table only as a reference.</p>
-  <p>The model is gradient boosting that predicts the ratio of load to a baseline, the average of the same hour over the last 14 fully known non-holiday days. Its inputs are the calendar, forecast temperature, the previous morning's load, and recent weather. I trained on 2019 to 2023 and tested on 2024 to 2025. Inputs were compared by cross-validation across 2022 and 2023, and settings were tuned on 2023, which cut cross-validated error from 3.17% to 2.99%.</p>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr><th>Forecast</th><th>RMSE (MWh)</th><th>MAPE (%)</th></tr>
-      </thead>
-      <tbody>
-        <tr><td class="label">Baseline: same hour last week</td><td>6,482</td><td>8.53</td></tr>
-        <tr class="hl"><td class="label">Mine, 9:30 am information only</td><td>2,238</td><td>3.05</td></tr>
-        <tr><td class="label"><em>ERCOT 9:30 am posting</em></td><td><em>1,810</em></td><td><em>2.38</em></td></tr>
-        <tr><td class="label">Reference: mine with hindsight on weather and load</td><td>1,971</td><td>2.52</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="note">Test set: 17,489 hours scored by every forecast. ERCOT's forecast as filed with EIA scored 2.31% on the same hours; I compare against the API posting because its 9:30 am timing is documented.</p>
-
-  <h3>How it compares with ERCOT</h3>
-  <p>ERCOT wins clearly. My forecast beat its posting on 30% of days, and trailed in both years (3.14% vs. 2.24% in 2024, 2.95% vs. 2.53% in 2025) and in every season. What I can fairly claim is that mine removes about two-thirds of the baseline's error. Hindsight was worth about half a point: the same project scored 2.52% with it and 3.05% without.</p>
-  <p>The two forecasts also lean opposite ways. Mine under-forecasts by about 300 MWh on average, and ERCOT's over-forecasts by about 410 MWh.</p>
-  <figure>
-    <iframe class="chart short" src="charts/model_error_by_season.html" title="Bar chart of forecast error by season for the baseline, my 9:30 am forecast, and ERCOT's 9:30 am posting" loading="lazy"></iframe>
-    <p class="open"><a href="charts/model_error_by_season.html" target="_blank" rel="noopener">Open full size &rarr;</a></p>
-    <figcaption><strong>Forecast error by season, test set 2024 to 2025.</strong> Winter is the hardest season for all three.</figcaption>
+  <figure class="wide lead">
+    <iframe src="charts/duck_curve.html" title="Line chart of average spring-day net load by hour in 2019, 2022 and 2025"></iframe>
+    <figcaption>Average spring-day net load (demand minus wind and solar) by hour ending, Central time. The middle of the day has sunk as solar grew, and the evening climb has steepened. <a href="charts/duck_curve.html" target="_blank" rel="noopener">Open full size →</a></figcaption>
   </figure>
 
-  <h3>Peak hours</h3>
-  <p>Grid operators care more about the summer peak than about 3 am, so I scored those hours separately. ERCOT is better there too.</p>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr><th>Measure</th><th>Mine</th><th>ERCOT</th></tr>
-      </thead>
-      <tbody>
-        <tr><td class="label">Error, summer 4 to 8 pm</td><td>3.05%</td><td>2.39%</td></tr>
-        <tr><td class="label">Error on the size of each day's peak</td><td>2.98%</td><td>2.46%</td></tr>
-        <tr><td class="label">Days the peak hour was called exactly</td><td>37%</td><td>59%</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h3>What drives the model</h3>
-  <p>I shuffled each group of inputs on the test set to see how much accuracy falls.</p>
-  <figure>
-    <iframe class="chart tall" src="charts/feature_importance.html" title="Bar chart of how much forecast error rises when each input is shuffled" loading="lazy"></iframe>
-    <p class="open"><a href="charts/feature_importance.html" target="_blank" rel="noopener">Open full size &rarr;</a></p>
-    <figcaption><strong>Rise in forecast error (percentage points of MAPE) when each group of inputs is shuffled.</strong></figcaption>
-  </figure>
-  <ul class="plain">
-    <li><strong>Weather dominates.</strong> Statewide forecast temperature (2.27 points) and recent weather (1.90) matter most, then the temperature over the baseline days (1.20), which tells the model what the baseline already reflects.</li>
-    <li><strong>The previous morning's load is the best load signal</strong> (1.14), ahead of day of week (0.79).</li>
-    <li><strong>Correlated inputs split the credit,</strong> so a low score for a city means it adds little beyond the others, not that it is irrelevant.</li>
-  </ul>
-  <p>Recent weather is in the model because buildings hold heat and cold, so a hot night raises the next day's load. The evidence is uneven. Adding rolling temperature and the overnight low cut 2022 validation error from 3.65% to 3.34%, and left 2023 about the same (3.15% to 3.17%).</p>
-
-  <h3>Holidays: my fix didn't work</h3>
-  <p>My model's first version anchored on yesterday's load, so the day after a holiday anchored on holiday-level demand. The baseline now skips holidays, but that did not help: error on holidays stayed at about 4.0%, and error in the two days after them was 3.47% with the fix against 3.39% without it. ERCOT scored 2.9% on both. A simpler fix, anchoring on a single day a week earlier, made holiday-period error worse in validation. With only about ten holidays a year to learn from, this is still the model's clearest weak spot.</p>
-
-  <h3>The ten biggest misses</h3>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr><th class="left">Date</th><th>Mine</th><th>ERCOT</th><th class="left">Context</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>2024-07-08</td><td>19.3%</td><td>16.3%</td><td class="left">Hurricane Beryl landfall near Houston; about 2.2 million customers lost power</td></tr>
-        <tr><td>2024-01-15</td><td>14.1%</td><td>4.8%</td><td class="left">MLK Day, freezing; temperature forecast ran 6.8 &deg;C warm</td></tr>
-        <tr><td>2024-05-17</td><td>10.2%</td><td>10.2%</td><td class="left">Day after the Houston derecho</td></tr>
-        <tr><td>2024-01-14</td><td>9.8%</td><td>6.0%</td><td class="left">Freezing; temperature forecast ran 7.0 &deg;C warm</td></tr>
-        <tr><td>2024-05-28</td><td>9.7%</td><td>9.0%</td><td class="left">Day after Memorial Day</td></tr>
-        <tr><td>2024-07-09</td><td>9.1%</td><td>9.7%</td><td class="left">Beryl outages continuing</td></tr>
-        <tr><td>2024-01-29</td><td>9.1%</td><td>1.2%</td><td class="left">No clear driver in the data</td></tr>
-        <tr><td>2024-05-16</td><td>8.2%</td><td>5.6%</td><td class="left">Houston derecho</td></tr>
-        <tr><td>2024-11-01</td><td>8.0%</td><td>2.9%</td><td class="left">No clear driver in the data</td></tr>
-        <tr><td>2024-06-05</td><td>7.9%</td><td>8.7%</td><td class="left">No clear driver in the data; ERCOT missed too</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="note">Mean absolute percentage error for the day. Temperature misses come from the data; Beryl and the derecho are labeled by hand. January 14 and 15 fall in the three weeks where the weather forecast comes from a backup model.</p>
-  <ul class="plain">
-    <li><strong>Storms hit both forecasts.</strong> When people lose power, load drops, and a model that turns weather into demand has no way to see that coming. ERCOT missed those days too.</li>
-    <li><strong>Cold snaps are where a weather forecast error costs most.</strong> On January 14 and 15, 2024, the temperature forecast was about 7 &deg;C too warm and the model under-forecast by 6 to 10 GW.</li>
+  <ul class="findings">
+    <li>The average evening ramp in net load went from 3.1 GW in 2019 to 13.8 GW in 2025, about <strong>4.5 times</strong> bigger.</li>
+    <li>ERCOT load grew <strong>26%</strong> from 2019 to 2025 at identical weather, about 3.9% a year.</li>
+    <li>I also tried to forecast demand a day ahead on the same terms ERCOT does. <strong>ERCOT still beats me.</strong> Its average error on 2024 to 2025 was 2.38% and mine was 3.05%, using only what was known at 9:30 am the day before. Reusing the same hour from last week gives 8.53%.</li>
   </ul>
 
-  <h3>Two bugs I found and fixed</h3>
-  <p><strong>Load levels as inputs.</strong> My first version also took yesterday's and last week's load levels as inputs. In 2019 to 2023 the model learned that unusually high-load days tend to be followed by drops. In 2024 and 2025, load is high every day because of growth, so it kept predicting drops that never came and under-forecast by about 1,000 MWh. Removing those inputs cut test error from 2.94% to 2.52%. I chose the change on the 2023 validation year, not the test set. I found it by being wrong about something else. I thought people getting home and switching on the heat or AC explained the errors at 6 pm. It didn't, and correcting for it made 6 pm slightly worse.</p>
-  <p><strong>Row order in the gas regression.</strong> Newey-West standard errors assume the rows are in time order, and I hadn't made sure they were. Sorting by date widened the confidence interval from 0.8 to 2.3 points to 0.5 to 2.6.</p>
-</section>
+  <section id="duck-curve">
+    <h2>The duck curve has arrived in Texas</h2>
+    <p>Solar is strongest at midday and falls away just as people come home. So net load sinks in the middle of the day, and then other plants have to ramp up fast to cover the evening. Spring midday net load sank to about 21 GW in 2025. Solar’s share of midday generation (11 am to 3&nbsp;pm) went from 2.5% to 32.9%.</p>
+    <p>The evening ramp in the list above is each day’s steepest three-hour climb, averaged. The single steepest one rose from 13.4 GW in 2019 to 30.1 GW in 2025.</p>
+    <p>Over the same period total generation grew 27% (383 to 488 TWh). Coal fell from 20.4% to 13.0% of annual generation, gas stayed the largest source (41 to 47%), and wind plateaued near 24%.</p>
 
-<section>
-  <h2>What it's worth in dollars</h2>
-  <p>ERCOT publishes its day-ahead prices, so I could put a dollar figure on the changes above.</p>
-  <figure>
-    <iframe class="chart short" src="charts/evening_premium.html" title="Line chart of median spring day-ahead prices at midday and in the evening, 2019 to 2025" loading="lazy"></iframe>
-    <p class="open"><a href="charts/evening_premium.html" target="_blank" rel="noopener">Open full size &rarr;</a></p>
-    <figcaption><strong>Median spring day-ahead price, midday and evening, 2019 to 2025.</strong> The 2022 spike reflects high gas prices.</figcaption>
-  </figure>
-  <ul class="plain">
-    <li><strong>Evening flexibility is worth more.</strong> The spring evening premium over midday rose from $2.50 per MWh in 2019 to $35.70 in 2025. Across all seasons, the median gap between each day's two highest and two lowest hours rose from $28 to $46, a rough gross margin for a two-hour battery before losses. That favors batteries and fast-ramping gas, though more batteries would likely narrow the gap.</li>
-    <li><strong>West Texas has become a transmission question.</strong> The West hub averaged $1 to $5 per MWh below the North hub through 2022, and has run slightly above it since. West was at least $5 above North in 0.2% of hours in 2019 and 28.2% in 2025. That fits load growing faster than the wires serving it, the same region where zonal load grew 58%, though prices alone can't prove the cause.</li>
-    <li><strong>Six days of Uri were worth more than all of 2019.</strong> From February 14 to 19, 2021, day-ahead prices averaged about $6,500 per MWh of served demand, against $22 in the three weeks before. That values six days at $47 billion, more than 2.5 times all of 2019 ($18 billion). That's market value, not what customers paid. Hedges, real-time settlement, and later financing all change the final bill.</li>
-  </ul>
-</section>
+    <h3>What the evening is worth</h3>
+    <p>ERCOT publishes its day-ahead prices, so I could put a dollar figure on this. The spring evening premium over midday rose from $2.50 per MWh in 2019 to $35.70 in 2025.</p>
+    <figure class="prices">
+      <iframe src="charts/evening_premium.html" title="Line chart of median spring day-ahead prices at midday and in the evening, 2019 to 2025" loading="lazy"></iframe>
+      <figcaption>Median spring day-ahead price, midday and evening, 2019 to 2025. The 2022 spike reflects high gas prices. <a href="charts/evening_premium.html" target="_blank" rel="noopener">Open full size →</a></figcaption>
+    </figure>
+    <p>Across all seasons, the median gap between each day’s two highest and two lowest hours rose from $28 to $46, a rough gross margin for a two-hour battery before losses. That favors batteries and fast-ramping gas, though more batteries would likely narrow the gap.</p>
+  </section>
 
-<section id="methods">
-  <h2>Data and methods</h2>
-  <h3>Data</h3>
-  <ul class="plain">
-    <li><strong>Demand, generation, and forecast:</strong> EIA Open Data API (hourly ERCOT demand, ERCOT's own day-ahead forecast as filed on Form EIA-930, generation by fuel, and load by weather zone), 2019 to 2025: 61,368 hours.</li>
-    <li><strong>ERCOT's forecast, direct:</strong> ERCOT public API, 7-day load forecast by model and weather zone, 2024 to 2025, keeping the 9:30 am posting the day before each delivery day.</li>
-    <li><strong>Gas price:</strong> daily Henry Hub spot price from EIA.</li>
-    <li><strong>Weather:</strong> hourly temperature for eight Texas cities (Dallas, Houston, Midland, San Antonio, Austin, Corpus Christi, Tyler, Lubbock) from Open-Meteo, weighted by each city's weather zone's share of 2019 to 2023 load.</li>
-    <li><strong>Weather forecasts:</strong> archived GFS forecasts from Open-Meteo's Previous Runs API, from March 2021. Each delivery hour uses the 24-hour-old value if that run was out by 9:30 am, otherwise the 48-hour-old value.</li>
-    <li><strong>Prices:</strong> hourly day-ahead settlement prices at ERCOT's hubs, 2019 to 2025 (ERCOT report NP4-180-ER).</li>
-  </ul>
-  <h3>Pipeline</h3>
-  <p>SQL files in DuckDB build a star schema (calendar and fuel dimensions, fact tables for load, generation, weather, forecast, and gas price) and a wide hourly modeling table with window-function features: a 7-day rolling average, hourly ramps, and lags. Python (pandas, scikit-learn, statsmodels) runs the models, regressions, and charts in Plotly. All timestamps are stored in UTC and converted to Central time only for calendar fields; EIA hourly values are hour-ending.</p>
-  <h3>Data quality</h3>
-  <p>The quality checks found one missing demand hour (the daylight-saving fall-back hour in 2021, interpolated and flagged), 122 hours on five days in 2019 to 2020 where gas generation was misfiled as "Other" (added back to gas and flagged), and no duplicate or negative values. The full table is in the repository README.</p>
-  <h3>Limitations</h3>
-  <ul class="plain">
-    <li><strong>Weather forecast gaps:</strong> GFS's archive is missing December 30, 2023 to January 19, 2024, so those weeks use JMA, a less accurate model. Before March 2021, training rows use observed temperature plus a fixed offset.</li>
-    <li><strong>Timing assumptions:</strong> load through 9 am is treated as available by 9:30 am, and a model run as available four hours after it starts.</li>
-    <li><strong>No humidity:</strong> the archive has no dew point or humidity forecasts. Observed dew point would have cut validation error by about 0.15 points, but using it would be hindsight again.</li>
-    <li><strong>Test set handling:</strong> notebook runs scored the test set before the last changes (adding recent weather, turning off early stopping), but I did not read those results until the design was final.</li>
-    <li><strong>ERCOT-wide demand only:</strong> eight cities stand in for statewide weather, and the North zone has no city.</li>
-    <li><strong>Served demand:</strong> during load shed, EIA demand understates true demand, so Uri is left out of model training.</li>
-  </ul>
-  <div class="cta">
-    <a href="https://github.com/Stenberg1/texas-grid-load-analysis">View the code on GitHub</a>
-  </div>
-</section>
+  <section id="demand">
+    <h2>Demand is growing, and weather isn’t the reason</h2>
+    <p>ERCOT’s annual peak rose about 15% from 2019 to 2023 and then held nearly flat, with 2024’s 85.5 GW only just above 2023. That could be real growth, or it could just be hotter summers. To tell them apart, I fit log hourly load on temperature (separately for each hour of the day), the calendar, and a year effect. The year effect is the change in load at identical weather.</p>
+    <figure class="growth">
+      <iframe src="charts/weather_adjusted_growth.html" title="Chart of ERCOT load growth since 2019, actual and adjusted for weather" loading="lazy"></iframe>
+      <figcaption>Load growth relative to 2019, actual and weather-adjusted. Uri and the Hurricane Beryl outage period are excluded. <a href="charts/weather_adjusted_growth.html" target="_blank" rel="noopener">Open full size →</a></figcaption>
+    </figure>
+    <p>The growth is real. The 26% at identical weather is almost exactly the raw 27%. Milder summers hid it at the peak: summer-afternoon load at identical weather grew 18%, more than the raw peak (+12% by 2025), because the summers of 2024 and 2025 were milder than 2023.</p>
 
-<footer>
-  <p>Sources: U.S. Energy Information Administration; Electric Reliability Council of Texas (ERCOT); Open-Meteo.</p>
-  <p><a href="/">gstenberg.org</a></p>
-</footer>
+    <h3>The fastest growth is in West Texas</h3>
+    <p>From 2020 to 2023 the Far West zone (the Permian Basin oil field) grew 58% and the North zone 46%, against about 10 to 11% for the Dallas and Houston zones. That fits oil fields switching to electricity and big new users like crypto mines and data centers, but I can’t separate them with this data.</p>
+    <p>Prices there have moved too. The West hub averaged $1 to $5 per MWh below the North hub through 2022, and has run slightly above it since. West was at least $5 above North in 0.2% of hours in 2019 and 28.2% in 2025. That fits load growing faster than the wires serving it, though prices alone can’t prove the cause.</p>
+
+    <h3>How demand follows temperature</h3>
+    <p>Texans use the least power when it’s around 16&nbsp;°C outside and nobody needs much heating or cooling. Load climbs in both directions from there, and fastest in summer heat. The hours below −9&nbsp;°C on the left of the chart are Winter Storm Uri. Those points look like low demand, but people wanted the power and couldn’t get it, because of rolling outages.</p>
+    <figure>
+      <a href="img/load_vs_temperature.png" target="_blank" rel="noopener"><picture><source media="(max-width:560px)" srcset="img/load_vs_temperature_phone.png" width="1038" height="1020"><img src="img/load_vs_temperature.png" alt="Scatter plot of ERCOT hourly load against temperature, 2019 to 2025: load is U-shaped, lowest near 16 degrees Celsius and highest in summer heat" width="2200" height="1240" loading="lazy"></picture></a>
+      <figcaption>ERCOT hourly load vs. temperature, 2019 to 2025. Temperature is a load-weighted average of eight Texas cities. <a href="charts/load_vs_temperature.html" target="_blank" rel="noopener">Open the interactive version →</a> (large, about 1.4 MB)</figcaption>
+    </figure>
+  </section>
+
+  <section id="forecast">
+    <h2>Forecasting demand a day ahead</h2>
+    <p>ERCOT posts its forecast at 9:30 am the day before delivery, so I held mine to the same rule. Load is known only through hour ending 9 am the day before, and weather comes from archived forecasts, using the newest model run already published at 9:30 am.</p>
+    <p>My first version had an unfair advantage: it used actual temperatures and the previous day’s full load, which nobody has at 9:30 am. It scored 2.52%. Without it the same project scores 3.05%, so hindsight was worth about half a point. I keep the old score in the last row of the table only as a reference.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Forecast</th><th scope="col">RMSE (MWh)</th><th scope="col">MAPE (%)</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Baseline: same hour last week</th><td>6,482</td><td>8.53</td></tr>
+          <tr class="mine"><th scope="row">Mine, 9:30 am information only</th><td>2,238</td><td>3.05</td></tr>
+          <tr><th scope="row">ERCOT 9:30 am posting</th><td>1,810</td><td>2.38</td></tr>
+          <tr><th scope="row">Reference: mine with hindsight on weather and load</th><td>1,971</td><td>2.52</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Test set: 17,489 hours scored by every forecast. ERCOT’s forecast as filed with EIA scored 2.31% on the same hours; I compare against the API posting because its 9:30 am timing is documented.</p>
+    <p>ERCOT wins clearly. My forecast beat its posting on 30% of days, and trailed in both years (3.14% vs. 2.24% in 2024, 2.95% vs. 2.53% in 2025) and in every season. What I can fairly claim is that mine removes about two-thirds of the baseline’s error.</p>
+    <p>The two forecasts also lean opposite ways. Mine under-forecasts by about 300 MWh on average, and ERCOT’s over-forecasts by about 410 MWh.</p>
+    <figure class="seasons">
+      <iframe src="charts/model_error_by_season.html" title="Bar chart of forecast error by season for the baseline, my 9:30 am forecast, and ERCOT's 9:30 am posting" loading="lazy"></iframe>
+      <figcaption>Forecast error by season, test set 2024 to 2025. Winter is the hardest season for all three. <a href="charts/model_error_by_season.html" target="_blank" rel="noopener">Open full size →</a></figcaption>
+    </figure>
+
+    <h3>Peak hours</h3>
+    <p>Grid operators care more about the summer peak than about 3 am, so I scored those hours separately. ERCOT is better there too.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Measure</th><th scope="col">Mine</th><th scope="col">ERCOT</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Error, summer 4 to 8 pm</th><td>3.05%</td><td>2.39%</td></tr>
+          <tr><th scope="row">Error on the size of each day’s peak</th><td>2.98%</td><td>2.46%</td></tr>
+          <tr><th scope="row">Days the peak hour was called exactly</th><td>37%</td><td>59%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>What drives the model</h3>
+    <p>The model is gradient boosting that predicts the ratio of load to a baseline, the average of the same hour over the last 14 fully known non-holiday days. Its inputs are the calendar, forecast temperature, the previous morning’s load, and recent weather. I trained on 2019 to 2023 and tested on 2024 to 2025. Inputs were compared by cross-validation across 2022 and 2023, and settings were tuned on 2023, which cut cross-validated error from 3.17% to 2.99%.</p>
+    <p>Then I shuffled each group of inputs on the test set to see how much accuracy falls.</p>
+    <figure class="inputs">
+      <iframe src="charts/feature_importance.html" title="Bar chart of how much forecast error rises when each input is shuffled" loading="lazy"></iframe>
+      <figcaption>Rise in forecast error (percentage points of MAPE) when each group of inputs is shuffled. <a href="charts/feature_importance.html" target="_blank" rel="noopener">Open full size →</a></figcaption>
+    </figure>
+    <p>Weather dominates. Statewide forecast temperature (2.27 points) and recent weather (1.90) matter most, then the temperature over the baseline days (1.20), which tells the model what the baseline already reflects. The previous morning’s load is the best load signal (1.14), ahead of day of week (0.79). Correlated inputs split the credit, so a low score for a city means it adds little beyond the others, not that it is irrelevant.</p>
+    <p>Recent weather is in the model because buildings hold heat and cold, so a hot night raises the next day’s load. The evidence is uneven. Adding rolling temperature and the overnight low cut 2022 validation error from 3.65% to 3.34%, and left 2023 about the same (3.15% to 3.17%).</p>
+
+    <h3>Holidays: my fix didn’t work</h3>
+    <p>My model’s first version anchored on yesterday’s load, so the day after a holiday anchored on holiday-level demand. The baseline now skips holidays, but that did not help: error on holidays stayed at about 4.0%, and error in the two days after them was 3.47% with the fix against 3.39% without it. ERCOT scored 2.9% on both. A simpler fix, anchoring on a single day a week earlier, made holiday-period error worse in validation. With only about ten holidays a year to learn from, this is still the model’s clearest weak spot.</p>
+
+    <h3>A bug I found and fixed</h3>
+    <p>My first version also took yesterday’s and last week’s load levels as inputs. In 2019 to 2023 the model learned that unusually high-load days tend to be followed by drops. In 2024 and 2025, load is high every day because of growth, so it kept predicting drops that never came and under-forecast by about 1,000 MWh. Removing those inputs cut test error from 2.94% to 2.52%. I chose the change on the 2023 validation year, not the test set.</p>
+    <p>I found it by being wrong about something else. I thought people getting home and switching on the heat or AC explained the errors at 6 pm. It didn’t, and correcting for it made 6 pm slightly worse.</p>
+
+    <h3>The ten biggest misses</h3>
+    <p>Storms hit both forecasts. When people lose power, load drops, and a model that turns weather into demand has no way to see that coming. Cold snaps are where a weather forecast error costs most. On January 14 and 15, 2024, the temperature forecast was about 7&nbsp;°C too warm and the model under-forecast by 6 to 10 GW.</p>
+    <div class="table-wrap">
+      <table class="misses">
+        <thead>
+          <tr><th scope="col">Date</th><th scope="col">Mine</th><th scope="col">ERCOT</th><th scope="col" class="text">Context</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">2024-07-08</th><td>19.3%</td><td>16.3%</td><td class="text">Hurricane Beryl landfall near Houston; about 2.2 million customers lost power</td></tr>
+          <tr><th scope="row">2024-01-15</th><td>14.1%</td><td>4.8%</td><td class="text">MLK Day, freezing; temperature forecast ran 6.8 °C warm</td></tr>
+          <tr><th scope="row">2024-05-17</th><td>10.2%</td><td>10.2%</td><td class="text">Day after the Houston derecho</td></tr>
+          <tr><th scope="row">2024-01-14</th><td>9.8%</td><td>6.0%</td><td class="text">Freezing; temperature forecast ran 7.0 °C warm</td></tr>
+          <tr><th scope="row">2024-05-28</th><td>9.7%</td><td>9.0%</td><td class="text">Day after Memorial Day</td></tr>
+          <tr><th scope="row">2024-07-09</th><td>9.1%</td><td>9.7%</td><td class="text">Beryl outages continuing</td></tr>
+          <tr><th scope="row">2024-01-29</th><td>9.1%</td><td>1.2%</td><td class="text">No clear driver in the data</td></tr>
+          <tr><th scope="row">2024-05-16</th><td>8.2%</td><td>5.6%</td><td class="text">Houston derecho</td></tr>
+          <tr><th scope="row">2024-11-01</th><td>8.0%</td><td>2.9%</td><td class="text">No clear driver in the data</td></tr>
+          <tr><th scope="row">2024-06-05</th><td>7.9%</td><td>8.7%</td><td class="text">No clear driver in the data; ERCOT missed too</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Mean absolute percentage error for the day. Temperature misses come from the data; Beryl and the derecho are labeled by hand. January 14 and 15 fall in the three weeks where the weather forecast comes from a backup model.</p>
+  </section>
+
+  <section id="uri">
+    <h2>Winter Storm Uri</h2>
+    <p>The numbers here take some care, because EIA reports the power people got, not the power they wanted. Served demand peaked at 69.2 GW in the hour ending 8 pm on February 14, 2021. Over the next 54 hours generation fell 38.7% (68.0 to 41.7 GW): gas down 15.6 GW, wind 4.8 GW, coal 4.6 GW, and nuclear 1.4 GW. Served demand fell with it, to about 43 GW.</p>
+    <figure class="uri">
+      <iframe src="charts/uri_week.html" title="Stacked area chart of ERCOT generation by fuel against demand during Winter Storm Uri, February 11 to 21, 2021" loading="lazy"></iframe>
+      <figcaption>ERCOT generation by fuel vs. served demand and ERCOT’s forecast, February 11 to 21, 2021. The shaded period marks rolling outages, when served demand was capped by supply. <a href="charts/uri_week.html" target="_blank" rel="noopener">Open full size →</a></figcaption>
+    </figure>
+    <p>ERCOT’s own day-ahead forecast ran up to 28.9 GW above served demand, peaking at 76.8 GW, and 1,568 GWh above it over February 15 to 18. That gap is the most that could have been cut off. The real number is probably lower, because the gap also includes forecast error and people choosing to use less.</p>
+    <p>In day-ahead prices, six days of Uri were worth more than all of 2019. From February 14 to 19, 2021, day-ahead prices averaged about $6,500 per MWh of served demand, against $22 in the three weeks before. That values six days at $47 billion, more than 2.5 times all of 2019 ($18 billion). That’s market value, not what customers paid. Hedges, real-time settlement, and later financing all change the final bill.</p>
+  </section>
+
+  <section id="gas">
+    <h2>Does the gas price move the generation mix?</h2>
+    <p>Gas and coal compete for whatever is left after wind, solar, and nuclear, so I measure the gas share of fossil generation (gas divided by gas plus coal) by day. I left Uri out. Prices spiked that week, but plants were running or not running because of the storm, not because of the price.</p>
+    <p>Controlling for net load, month, and year, doubling the Henry Hub price cuts gas’s share of fossil generation by 1.6 points (95% confidence interval 0.5 to 2.6, from a 72% average). Adding weather controls, a coal capacity proxy, or limiting the sample to mild days gives 1.6 to 2.1 points.</p>
+    <p>I had that interval wrong at first. Newey-West standard errors assume the rows are in time order, and I hadn’t made sure they were. Sorting by date widened it from 0.8 to 2.3 points to 0.5 to 2.6.</p>
+    <p>The link looks weaker than it was: 8.7 points per doubling in 2019 and 0.9 to 2.9 points since 2022, although the 2023 and 2024 estimates are each too noisy to tell from zero.</p>
+    <figure class="gas">
+      <iframe src="charts/gas_price_switching.html" title="Bar chart of the change in gas share of fossil generation when gas prices double, by year" loading="lazy"></iframe>
+      <figcaption>Change in gas share of fossil generation per doubling of the gas price, by year. Bars show 95% confidence intervals, which are wide in several years. <a href="charts/gas_price_switching.html" target="_blank" rel="noopener">Open full size →</a></figcaption>
+    </figure>
+    <h3>Why it faded: what this data can and can’t say</h3>
+    <p>The easy story is that coal plants retired, so there was less room to switch. I tested it with two proxies built from earlier days’ coal output, and it only partly holds up.</p>
+    <ul>
+      <li>Lost capacity doesn’t explain it. Peak coal output fell from about 12.6 GW to 10.3 GW, but price sensitivity doesn’t vary with that measure (p = 0.62).</li>
+      <li>Spare coal matters, but it hasn’t trended down. Each extra GW of recent spare coal output adds about 2.0 points of switching per doubling (p &lt; 0.001). Spare output was 3.6 GW in 2019 and 3.0 GW in 2025, with 4.1 GW in 2024.</li>
+      <li>The fade survives both controls. Sensitivity still weakens by about 0.85 points per doubling each year (p = 0.005).</li>
+    </ul>
+    <p>So I’d call this a description, not a cause. Cold snaps and heat waves move gas prices, demand, and plant availability together, and Henry Hub is a national price, not what Texas plants pay. A Texas hub price and actual plant availability would be the next step, but I couldn’t find a free daily series for either.</p>
+  </section>
+
+  <section id="methods">
+    <h2>Data and methods</h2>
+    <h3>Data</h3>
+    <dl>
+      <dt>Demand, generation, and forecast</dt><dd>EIA Open Data API (hourly ERCOT demand, ERCOT’s own day-ahead forecast as filed on Form EIA-930, generation by fuel, and load by weather zone), 2019 to 2025: 61,368 hours.</dd>
+      <dt>ERCOT’s forecast, direct</dt><dd>ERCOT public API, 7-day load forecast by model and weather zone, 2024 to 2025, keeping the 9:30 am posting the day before each delivery day.</dd>
+      <dt>Gas price</dt><dd>Daily Henry Hub spot price from EIA.</dd>
+      <dt>Weather</dt><dd>Hourly temperature for eight Texas cities (Dallas, Houston, Midland, San Antonio, Austin, Corpus Christi, Tyler, Lubbock) from Open-Meteo, weighted by each city’s weather zone’s share of 2019 to 2023 load.</dd>
+      <dt>Weather forecasts</dt><dd>Archived GFS forecasts from Open-Meteo’s Previous Runs API, from March 2021. Each delivery hour uses the 24-hour-old value if that run was out by 9:30 am, otherwise the 48-hour-old value.</dd>
+      <dt>Prices</dt><dd>Hourly day-ahead settlement prices at ERCOT’s hubs, 2019 to 2025 (ERCOT report NP4-180-ER).</dd>
+    </dl>
+    <h3>Pipeline</h3>
+    <p>SQL files in DuckDB build a star schema (calendar and fuel dimensions, fact tables for load, generation, weather, forecast, and gas price) and a wide hourly modeling table with window-function features: a 7-day rolling average, hourly ramps, and lags. Python (pandas, scikit-learn, statsmodels) runs the models, regressions, and charts in Plotly. All timestamps are stored in UTC and converted to Central time only for calendar fields; EIA hourly values are hour-ending.</p>
+    <h3>Data quality</h3>
+    <p>The quality checks found one missing demand hour (the daylight-saving fall-back hour in 2021, interpolated and flagged), 122 hours on five days in 2019 to 2020 where gas generation was misfiled as “Other” (added back to gas and flagged), and no duplicate or negative values. The full table is in the repository README.</p>
+    <h3>Limitations</h3>
+    <dl>
+      <dt>Weather forecast gaps</dt><dd>GFS’s archive is missing December 30, 2023 to January 19, 2024, so those weeks use JMA, a less accurate model. Before March 2021, training rows use observed temperature plus a fixed offset.</dd>
+      <dt>Timing assumptions</dt><dd>Load through 9 am is treated as available by 9:30 am, and a model run as available four hours after it starts.</dd>
+      <dt>No humidity</dt><dd>The archive has no dew point or humidity forecasts. Observed dew point would have cut validation error by about 0.15 points, but using it would be hindsight again.</dd>
+      <dt>Test set handling</dt><dd>Notebook runs scored the test set before the last changes (adding recent weather, turning off early stopping), but I did not read those results until the design was final.</dd>
+      <dt>ERCOT-wide demand only</dt><dd>Eight cities stand in for statewide weather, and the North zone has no city.</dd>
+      <dt>Served demand</dt><dd>During load shed, EIA demand understates true demand, so Uri is left out of model training.</dd>
+    </dl>
+    <p><a href="https://github.com/Stenberg1/texas-grid-load-analysis">Code on GitHub →</a></p>
+  </section>
 </main>
+
+  <footer>
+    <p>Sources: U.S. Energy Information Administration; Electric Reliability Council of Texas (ERCOT); Open-Meteo.</p>
+    <div><span>© 2026 George Stenberg</span><span><a href="/">gstenberg.org</a> · <a href="#top">Back to top ↑</a></span></div>
+  </footer>
+</div>
 </body>
 </html>

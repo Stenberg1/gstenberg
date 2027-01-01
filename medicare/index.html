@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Medicare Spending Across US Counties | George Stenberg</title>
 <meta name="description" content="How Medicare spending per beneficiary varies across about 3,000 US counties from 2014 to 2024, and what income, poverty, and rurality explain.">
 <link rel="canonical" href="https://gstenberg.org/medicare/">
@@ -21,224 +21,196 @@
 <meta name="twitter:title" content="Why does Medicare spend more in some counties than others?">
 <meta name="twitter:description" content="An analysis of Medicare spending per beneficiary across about 3,000 US counties, 2014 to 2024, using SQL and Python.">
 <meta name="twitter:image" content="https://gstenberg.org/medicare/og-image.png">
+<meta name="theme-color" content="#f6f7f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121519" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-  :root {
-    color-scheme: light;
-    --surface: #fcfcfb;
-    --plane: #f4f3ef;
-    --ink: #0b0b0b;
-    --ink-2: #52514e;
-    --muted: #6f6d68;
-    --rule: #e1e0d9;
-    --accent: #2a78d6;
-    --accent-ink: #1c5cab;
-    --rural: #eb6834;
-  }
-  * { box-sizing: border-box; }
-  html { background: var(--surface); }
-  body {
-    margin: 0;
-    padding: 0 20px;
-    background: var(--surface);
-    color: var(--ink-2);
-    font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-  }
-  main { max-width: 760px; margin: 0 auto; padding-block: 56px 72px; }
-  a { color: var(--accent-ink); text-underline-offset: 2px; }
-  a:hover { color: var(--accent); }
-
-  .eyebrow { margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-  h1 { margin: 0 0 16px; font-size: clamp(30px, 5vw, 42px); line-height: 1.15; letter-spacing: -.02em; color: var(--ink); text-wrap: balance; }
-  .dek { margin: 0 0 20px; font-size: 20px; line-height: 1.5; color: var(--ink-2); }
-  .byline { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 40px; font-size: 15px; color: var(--muted); }
-  .byline a { font-weight: 600; }
-
-  .findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 0 0 48px; padding: 0; list-style: none; }
-  .findings li { padding: 18px 18px 16px; background: var(--plane); border-radius: 10px; }
-  .findings .num { display: block; margin-bottom: 6px; font-size: 32px; font-weight: 650; line-height: 1.1; letter-spacing: -.02em; color: var(--ink); }
-  .findings .what { display: block; font-size: 15px; line-height: 1.45; }
-
-  h2 { margin: 56px 0 10px; font-size: 24px; line-height: 1.3; letter-spacing: -.01em; color: var(--ink); }
-  h3 { margin: 28px 0 6px; font-size: 18px; color: var(--ink); }
-  p { margin: 0 0 16px; }
-
-  figure { margin: 24px 0 8px; }
-  .chart { display: block; width: 100%; border: 0; background: var(--surface); }
-  .chart.income { height: 520px; }
-  .chart.trend  { height: 440px; }
-  .chart.map    { height: 540px; }
-  .chart.miller { height: 470px; }
-  .chart.unexplained { height: 480px; }
-  .chart.outcomes { height: 420px; }
-  figcaption { margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--muted); }
-  figcaption strong { color: var(--ink-2); font-weight: 600; }
-
-  .sidebar { margin: 56px 0 0; padding: 4px 24px 20px; border-left: 3px solid var(--rural); background: var(--plane); border-radius: 0 10px 10px 0; }
-  .sidebar h2 { margin-top: 20px; }
-
-  .table-wrap { overflow-x: auto; margin: 16px 0 8px; }
-  table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
-  th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--rule); white-space: nowrap; }
-  th:first-child, td:first-child { text-align: left; }
-  thead th { font-weight: 600; color: var(--ink); border-bottom-color: #c3c2b7; }
-  td.label { color: var(--ink-2); }
-
-  ul.plain { margin: 0 0 16px; padding-left: 20px; }
-  ul.plain li { margin-bottom: 6px; }
-
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 0; }
-  .cta a { display: inline-block; padding: 10px 16px; border: 1px solid var(--rule); border-radius: 8px; font-weight: 600; text-decoration: none; background: #fff; }
-  .cta a:hover { border-color: var(--accent); }
-
-  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); }
-
-  @media (max-width: 560px) {
-    body { font-size: 16px; padding: 0 16px; }
-    main { padding-block: 32px 56px; }
-    .dek { font-size: 18px; }
-    .chart.income { height: 440px; }
-    .chart.trend  { height: 380px; }
-    .chart.map    { height: 300px; }
-    .chart.miller { height: 520px; }
-    .chart.unexplained { height: 270px; }
-    .chart.outcomes { height: 400px; }
-    .sidebar { padding: 4px 16px 16px; }
-  }
+*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}
+/* Same type, colors and reading column as the homepage. Only this page uses this block. */
+:root{
+  --bg:#f6f7f8; --surface:#ffffff; --fg:#1b1f24; --muted:#5b6470; --line:#d9dde2; --accent:#2b4c8c; --chart:#fcfcfb;
+  --display:"Instrument Serif", Georgia, "Times New Roman", serif;
+  --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root{--bg:#121519;--surface:#191d22;--fg:#e7e9ec;--muted:#9aa3ad;--line:#2b3138;--accent:#8fb0ec;color-scheme:dark}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.65;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wrap{max-width:42rem;margin:0 auto;padding-block:3.5rem 3rem}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--accent) 35%, transparent)}
+a:hover{border-bottom-color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+nav.top{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;font-family:var(--mono);font-size:.8rem;letter-spacing:.02em;margin-bottom:2.5rem}
+nav.top a{color:var(--muted);border:0}
+nav.top a:hover{color:var(--accent)}
+nav.top a.home{color:var(--fg)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.5rem, 7.5vw, 3.5rem);line-height:1.04;margin:0;letter-spacing:-.01em;text-wrap:balance}
+p,li,dd,figcaption{text-wrap:pretty}
+p{margin:0 0 .9rem}
+section{margin-top:3.4rem;scroll-margin-top:1.5rem}
+h2{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.2;margin:0 0 1.2rem;padding-bottom:.4rem;
+  background:linear-gradient(var(--accent),var(--accent)) left bottom/2.5rem 2px no-repeat, linear-gradient(var(--line),var(--line)) left bottom/100% 1px no-repeat}
+h3{font-weight:600;font-size:1.05rem;line-height:1.4;margin:2.2rem 0 .4rem}
+ul{margin:0 0 .9rem;padding-left:1.1rem;display:grid;gap:.4rem}
+figure{margin:1.4rem 0 1.5rem;display:grid;grid-template-columns:minmax(0,1fr);gap:.45rem}
+figure iframe,figure img{display:block;width:100%;background:var(--chart);border:1px solid var(--line);border-radius:6px;padding:.6rem}
+figure iframe{height:var(--h,26rem)}
+figure img{height:auto}
+figure a:has(img){border:0}
+figcaption{font-size:.85rem;font-style:italic;color:var(--muted)}
+figcaption a{font-style:normal;white-space:nowrap}
+.wide{width:min(60rem, 100vw - 2rem);margin-left:50%;transform:translateX(-50%)}
+.wide figcaption{max-width:42rem;width:100%;margin-inline:auto}
+.table-wrap{overflow-x:auto;margin:1.2rem 0 .6rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.45;font-variant-numeric:tabular-nums}
+th,td{padding:.5rem 0 .5rem .9rem;text-align:right;vertical-align:baseline;font-weight:400;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font-weight:600;vertical-align:bottom}
+tr.mine th,tr.mine td{font-weight:600}
+th.text,td.text{text-align:left}
+.nowrap{white-space:nowrap}
+.note{font-size:.85rem;color:var(--muted)}
+dl{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:.6rem 1.2rem;margin:0 0 .9rem}
+dt{font-weight:500;color:var(--muted)}
+dd{margin:0}
+footer{margin-top:4rem;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+footer div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem}
+footer a{color:var(--muted)}
+@media (max-width:520px){dl{grid-template-columns:1fr;gap:.1rem}dd{margin-bottom:.7rem}table{font-size:.88rem}figure iframe,figure img{padding:.3rem}}
+.opening{font-size:1.2rem;line-height:1.5;margin:1.1rem 0 1rem;text-wrap:balance}
+.button{display:inline-block;font:500 .85rem var(--mono);color:var(--accent);border:1px solid var(--line);border-radius:4px;padding:.45rem .8rem;background:var(--surface)}
+.button:hover{border-color:var(--accent)}
+.explore{margin:0 0 1.6rem}
+.map{--h:34rem} .income{--h:30rem} .outcomes{--h:27rem} .miller{--h:28rem} .trend{--h:24rem}
+@media (max-width:560px){.opening{font-size:1.1rem}.map{--h:20rem}.income{--h:26rem}.miller{--h:30rem}.trend{--h:22rem}.outcomes{--h:32rem}}
 </style>
 </head>
 <body>
+
+<div class="wrap" id="top">
+  <nav class="top" aria-label="Sections">
+    <a class="home" href="/">George Stenberg</a><a href="#income">Income</a><a href="#model">What explains it</a><a href="#unexplained">What I can’t explain</a><a href="#miller">Miller County</a><a href="#outcomes">Outcomes</a><a href="#methods">Methods</a><a href="https://medicare-county-spending-lcjbh9guvrrpwwaejzdwks.streamlit.app/">Explore any county</a>
+  </nav>
+
 <main>
+  <header>
+    <h1>Why does Medicare spend more in some counties than others?</h1>
+    <p class="opening">Poverty explains part of it and income doesn’t. More than half of it I can’t explain.</p>
+    <p>I compared spending per beneficiary across about 3,000 US counties from 2014 to 2024, using SQL (DuckDB) and Python. Rural counties spend about $620 less per beneficiary than similar metro counties, after controlling for income, poverty, age, and Medicaid enrollment. And the counties that spend the most above what my model predicts don’t have better outcomes. Their readmission rate is 18.8%, against 16.1% in the counties furthest below their prediction.</p>
+  </header>
 
-<header>
-  <p class="eyebrow">Portfolio project &middot; Health economics</p>
-  <h1>Why does Medicare spend more in some counties than others?</h1>
-  <p class="dek">I compared spending per beneficiary across about 3,000 US counties from 2014 to 2024, using SQL (DuckDB) and Python. Poverty explains part of it and income doesn't. More than half of it I can't explain.</p>
-  <p class="byline">
-    <a href="/">George Stenberg</a>
-        <a href="https://medicare-county-spending-lcjbh9guvrrpwwaejzdwks.streamlit.app/">Explore any county</a>
-    <a href="#methods">Methods</a>
-  </p>
-</header>
-
-<ul class="findings" aria-label="Key findings">
-  <li><span class="num">37%</span><span class="what">growth in spending per beneficiary from 2014 to 2024, in metro and rural counties alike (nominal dollars)</span></li>
-  <li><span class="num">$620</span><span class="what">less per beneficiary in rural counties than in similar metro counties, after controlling for income, poverty, age, and Medicaid enrollment</span></li>
-  <li><span class="num">18.8%</span><span class="what">readmission rate in the counties that spend most above prediction, vs. 16.1% in those that spend least: more spending, not better outcomes</span></li>
-  <li><span class="num">10&times;</span><span class="what">the national average on skilled nursing care in Miller County, GA, the highest-spending county in 2024</span></li>
-</ul>
-
-<section>
-  <h2>Where spending is high</h2>
-  <p>Medicare doesn't spend the same amount on everyone. Even after removing differences in local prices, the middle 90% of counties ranged from about $9,500 to $15,500 per beneficiary in 2024. Spending is highest in Florida, Oklahoma, and the Gulf South, and lowest in the Pacific Northwest, the northern Mountain West, northern New England, Alaska, and Hawaii.</p>
-  <figure>
-    <iframe class="chart map" src="charts/map.html" title="Map of Medicare spending per beneficiary by county, 2024" loading="lazy"></iframe>
-    <figcaption><strong>Medicare spending per beneficiary by county, 2024.</strong> Standardized dollars. Color scale capped at the 5th and 95th percentiles. Gray counties have fewer than 500 Original Medicare beneficiaries and are excluded.</figcaption>
+  <figure class="wide map">
+    <iframe src="charts/map.html" title="Map of Medicare spending per beneficiary by county, 2024"></iframe>
+    <figcaption>Medicare spending per beneficiary by county, 2024, in standardized dollars. Color scale capped at the 5th and 95th percentiles. Gray counties have fewer than 500 Original Medicare beneficiaries and are excluded.</figcaption>
   </figure>
-</section>
+  <p class="explore"><a class="button" href="https://medicare-county-spending-lcjbh9guvrrpwwaejzdwks.streamlit.app/">Explore any county →</a></p>
 
-<section>
-  <h2>Richer counties don't spend more</h2>
-  <p>You might guess that wealthier places use more care. The data leans the other way, though only a little: higher-income counties spend slightly less per beneficiary, and the pattern is stronger among rural counties. Poorer counties have more people who also qualify for Medicaid ("dual-eligible"), and they tend to need more care.</p>
-  <figure>
-    <iframe class="chart income" src="charts/income.html" title="Scatter plot of county spending per beneficiary against median household income, 2024" loading="lazy"></iframe>
-    <figcaption><strong>Spending per beneficiary vs. median household income, 2024.</strong> One dot per county; lines are simple linear fits within metro and rural counties. Hover for county details.</figcaption>
-  </figure>
-</section>
+  <p>Even after removing differences in local prices, the middle 90% of counties ranged from about $9,500 to $15,500 per beneficiary in 2024. Spending is highest in Florida, Oklahoma, and the Gulf South, and lowest in the Pacific Northwest, the northern Mountain West, northern New England, Alaska, and Hawaii.</p>
 
-<section>
-  <h2>Metro and rural counties grew at the same pace</h2>
-  <p>Metro counties spend more per beneficiary than rural ones every year, but the gap hasn't really moved. Both grew about 37% between 2014 and 2024, with a dip in 2020 when people got less care during COVID-19.</p>
-  <figure>
-    <iframe class="chart trend" src="charts/trend.html" title="Line chart of spending per beneficiary in metro and rural counties, 2014 to 2024" loading="lazy"></iframe>
-    <figcaption><strong>Standardized spending per beneficiary, 2014 to 2024.</strong> Averages weighted by number of beneficiaries. Nominal dollars, not adjusted for inflation.</figcaption>
-  </figure>
-</section>
+  <section id="income">
+    <h2>Richer counties don’t spend more</h2>
+    <p>You might guess that wealthier places use more care. The data leans the other way, though only a little: higher-income counties spend slightly less per beneficiary, and the pattern is stronger among rural counties. Poorer counties have more people who also qualify for Medicaid (“dual-eligible”), and they tend to need more care.</p>
+    <figure class="income">
+      <iframe src="charts/income.html" title="Scatter plot of county spending per beneficiary against median household income, 2024" loading="lazy"></iframe>
+      <figcaption>Spending per beneficiary vs. median household income, 2024. One dot per county; lines are simple linear fits within metro and rural counties. Hover for county details.</figcaption>
+    </figure>
+  </section>
 
-<section>
-  <h2>What explains the differences?</h2>
-  <p>I regressed county spending per beneficiary on income, poverty, rurality, average age, the share of beneficiaries also on Medicaid, and the share of Medicare enrollees in Medicare Advantage, with year fixed effects and standard errors clustered by state. Then I ran it again with each county weighted by its number of beneficiaries, so a tiny county doesn't count as much as a big one.</p>
+  <section id="model">
+    <h2>What explains the differences?</h2>
+    <p>I regressed county spending per beneficiary on income, poverty, rurality, average age, the share of beneficiaries also on Medicaid, and the share of Medicare enrollees in Medicare Advantage, with year fixed effects and standard errors clustered by state. Then I ran it again with each county weighted by its number of beneficiaries, so a tiny county doesn’t count as much as a big one.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Change in spending per beneficiary</th><th scope="col">Unweighted</th><th scope="col">Weighted</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Rural county (vs. metro)</th><td>−$616***</td><td>−$858***</td></tr>
+          <tr><th scope="row">+1 point poverty rate</th><td>+$89***</td><td>+$77**</td></tr>
+          <tr><th scope="row">+$10,000 median income</th><td>−$82</td><td>−$90</td></tr>
+          <tr><th scope="row">+1 year average age</th><td>+$257***</td><td>+$309***</td></tr>
+          <tr><th scope="row">+1 point dual-eligible share</th><td>+$34**</td><td>+$34**</td></tr>
+          <tr><th scope="row">+1 point Medicare Advantage share</th><td>+$1</td><td>+$12</td></tr>
+          <tr class="fit"><th scope="row">County-years</th><td>32,366</td><td>32,366</td></tr>
+          <tr><th scope="row">R²</th><td>0.42</td><td>0.47</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Year fixed effects included. Standard errors clustered by state (50 clusters). *** p&lt;0.01, ** p&lt;0.05.</p>
+    <p>Poverty, not income, carries the signal. The two are closely related (correlation of about −0.74), and with both in the model, poverty is significant and income is not.</p>
+    <p>Rurality matters once other factors are held constant. In the raw data, the typical metro and rural county spend almost the same. But rural counties are poorer and have more people on Medicaid, and once you account for that they spend about $600 to $850 less per beneficiary.</p>
+    <p>Small counties aren’t driving this. Weighting by beneficiaries keeps every sign and significance level and makes the rural gap larger. Dropping Miller County, the strangest case in the data, changes nothing meaningful.</p>
+    <p>These are patterns across counties, not causes. Standardized spending takes out differences in prices, not in health. So I can’t tell whether people in rural counties are healthier or just have a harder time getting care.</p>
+  </section>
 
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr><th>Change in spending per beneficiary</th><th>Unweighted</th><th>Weighted</th></tr>
-      </thead>
-      <tbody>
-        <tr><td class="label">Rural county (vs. metro)</td><td>&minus;$616***</td><td>&minus;$858***</td></tr>
-        <tr><td class="label">+1 point poverty rate</td><td>+$89***</td><td>+$77**</td></tr>
-        <tr><td class="label">+$10,000 median income</td><td>&minus;$82</td><td>&minus;$90</td></tr>
-        <tr><td class="label">+1 year average age</td><td>+$257***</td><td>+$309***</td></tr>
-        <tr><td class="label">+1 point dual-eligible share</td><td>+$34**</td><td>+$34**</td></tr>
-        <tr><td class="label">+1 point Medicare Advantage share</td><td>+$1</td><td>+$12</td></tr>
-        <tr><td class="label">County-years</td><td>32,366</td><td>32,366</td></tr>
-        <tr><td class="label">R&sup2;</td><td>0.42</td><td>0.47</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p style="font-size:14px;color:var(--muted)">Year fixed effects included. Standard errors clustered by state (50 clusters). *** p&lt;0.01, ** p&lt;0.05.</p>
+  <section id="unexplained">
+    <h2>Spending the model can’t explain</h2>
+    <p>The model accounts for about 42% of the variation in spending. The rest is what I can’t explain: the gap between what a county actually spends and what the model predicts for a county with the same income, poverty, age, Medicaid enrollment, Medicare Advantage share, and rurality. Red counties spend more than predicted; blue counties spend less.</p>
+    <figure class="wide map">
+      <iframe src="charts/unexplained.html" title="Map of the difference between actual and predicted Medicare spending per beneficiary by county, 2024" loading="lazy"></iframe>
+      <figcaption>Unexplained spending per beneficiary, 2024. Actual minus predicted standardized spending, using the unweighted regression above. Color scale capped at <span class="nowrap">±$3,500</span> (the 95th percentile). Dark gray counties are not in the sample.</figcaption>
+    </figure>
+    <p>The pattern is regional. Accounting for population, Florida, Oklahoma, Texas, Mississippi, and New Jersey spend about $1,500 to $2,100 more per beneficiary than predicted, while Hawaii, Alaska, Oregon, New Mexico, Vermont, and Washington spend about $2,000 to $3,700 less.</p>
+    <p>The gaps are also persistent. A county’s unexplained spending in 2014 to 2018 is strongly correlated with its unexplained spending in 2020 to 2024 (correlation of 0.88), which suggests lasting features of each place rather than year-to-year noise. Research on regional variation, most famously the Dartmouth Atlas of Health Care, has linked gaps like these to local practice patterns and the supply of hospitals and specialists, as well as to differences in health that county averages miss. I can’t separate those explanations with this data.</p>
+  </section>
 
-  <ul class="plain">
-    <li><strong>Rurality matters once other factors are held constant.</strong> In the raw data, the typical metro and rural county spend almost the same. But rural counties are poorer and have more people on Medicaid, and once you account for that they spend about $600 to $850 less per beneficiary.</li>
-    <li><strong>Poverty, not income, carries the signal.</strong> Income and poverty are closely related (correlation of about &minus;0.74). With both in the model, poverty is significant and income is not.</li>
-    <li><strong>Small counties aren't driving this.</strong> Weighting by beneficiaries keeps every sign and significance level and makes the rural gap larger. Dropping Miller County changes nothing meaningful.</li>
-  </ul>
-  <p>These are patterns across counties, not causes. Standardized spending takes out differences in prices, not in health. So I can't tell whether people in rural counties are healthier or just have a harder time getting care.</p>
-</section>
+  <section id="miller">
+    <h2>Miller County, Georgia</h2>
+    <p>Miller County, a rural county in southwest Georgia, is the largest outlier, about $16,700 above its prediction. It had the highest standardized spending of any county in the sample in 2024: $29,853 per beneficiary, more than double the national average of $12,553. Its spending rose from about $11,000 in 2014, with most of the increase coming after 2021.</p>
+    <p>The biggest single difference is skilled nursing care: $8,691 per beneficiary, about 10 times the national $874. Miller is above the national average in most other categories too, including inpatient and outpatient hospital care.</p>
+    <figure class="miller">
+      <iframe src="charts/miller.html" title="Bar chart comparing Miller County and US spending per beneficiary by type of service, 2024" loading="lazy"></iframe>
+      <figcaption>Spending per beneficiary by type of service, 2024, in standardized dollars. Miller County had 559 Original Medicare beneficiaries in 2024, so a small number of long or costly stays can move its average substantially.</figcaption>
+    </figure>
+  </section>
 
-<section>
-  <h2>Spending the model can't explain</h2>
-  <p>The model accounts for about 42% of the variation in spending. The rest is what I can't explain: the gap between what a county actually spends and what the model predicts for a county with the same income, poverty, age, Medicaid enrollment, Medicare Advantage share, and rurality. Red counties spend more than predicted; blue counties spend less.</p>
-  <figure>
-    <iframe class="chart unexplained" src="charts/unexplained.html" title="Map of the difference between actual and predicted Medicare spending per beneficiary by county, 2024" loading="lazy"></iframe>
-    <figcaption><strong>Unexplained spending per beneficiary, 2024.</strong> Actual minus predicted standardized spending, using the unweighted regression above. Color scale capped at <span style="white-space:nowrap">&plusmn;$3,500</span> (the 95th percentile). Dark gray counties are not in the sample.</figcaption>
-  </figure>
-  <p>The pattern is regional. Accounting for population, Florida, Oklahoma, Texas, Mississippi, and New Jersey spend about $1,500 to $2,100 more per beneficiary than predicted, while Hawaii, Alaska, Oregon, New Mexico, Vermont, and Washington spend about $2,000 to $3,700 less. Miller County, GA is the largest outlier, about $16,700 above its prediction.</p>
-  <p>The gaps are also persistent. A county's unexplained spending in 2014 to 2018 is strongly correlated with its unexplained spending in 2020 to 2024 (correlation of 0.88), which suggests lasting features of each place rather than year-to-year noise. Research on regional variation, most famously the Dartmouth Atlas of Health Care, has linked gaps like these to local practice patterns and the supply of hospitals and specialists, as well as to differences in health that county averages miss. I can't separate those explanations with this data.</p>
-</section>
+  <section id="outcomes">
+    <h2>More spending doesn’t come with better outcomes</h2>
+    <p>If high-spending counties were buying better care, fewer of their patients should end up back in the hospital or in the ER. On those two measures, the high spenders do worse. I split counties into five equal groups by how far their spending was from the prediction. The top group has a 30-day hospital readmission rate of 18.8%, compared with 16.1% in the bottom one. ER visits are higher too, though the rise is less steady.</p>
+    <figure class="outcomes">
+      <iframe src="charts/outcomes.html" title="Bar charts of readmission rate and ER visits for five groups of counties, from lowest to highest unexplained spending, 2024" loading="lazy"></iframe>
+      <figcaption>Outcomes by unexplained spending, 2024. Counties split into five equal groups by actual minus predicted spending per beneficiary. Averages weighted by number of beneficiaries.</figcaption>
+    </figure>
+    <p>The same pattern shows up in a regression on all years with the same controls: each additional $1,000 per beneficiary goes with about 0.6 percentage points more readmissions and about 30 more ER visits per 1,000 beneficiaries (both p&lt;0.001). It holds when counties are weighted by beneficiaries, and when only spending outside the hospital is counted, so it probably isn’t just the readmissions themselves adding to the bill. It also holds with county fixed effects, comparing each county with itself over time.</p>
+    <p>This matches a long-standing finding from the Dartmouth Atlas: places that spend more on Medicare patients don’t get better results. It doesn’t show that spending causes worse ones. Sicker populations could drive both, and readmissions and ER visits are only two measures of quality.</p>
+  </section>
 
-<section>
-  <h2>More spending doesn't come with better outcomes</h2>
-  <p>If high-spending counties were buying better care, fewer of their patients should end up back in the hospital or in the ER. On those two measures, the high spenders do worse. Counties that spend the most relative to their prediction have a 30-day hospital readmission rate of 18.8%, compared with 16.1% in counties that spend the least. ER visits are higher too, though the rise is less steady.</p>
-  <figure>
-    <iframe class="chart outcomes" src="charts/outcomes.html" title="Bar charts of readmission rate and ER visits for five groups of counties, from lowest to highest unexplained spending, 2024" loading="lazy"></iframe>
-    <figcaption><strong>Outcomes by unexplained spending, 2024.</strong> Counties split into five equal groups by actual minus predicted spending per beneficiary. Averages weighted by number of beneficiaries.</figcaption>
-  </figure>
-  <p>The same pattern shows up in a regression on all years with the same controls: each additional $1,000 per beneficiary goes with about 0.6 percentage points more readmissions and about 30 more ER visits per 1,000 beneficiaries (both p&lt;0.001). It holds when counties are weighted by beneficiaries, and when only spending outside the hospital is counted, so it probably isn't just the readmissions themselves adding to the bill. It also holds with county fixed effects, comparing each county with itself over time.</p>
-  <p>This matches a long-standing finding from the Dartmouth Atlas: places that spend more on Medicare patients don't get better results. It doesn't show that spending causes worse ones. Sicker populations could drive both, and readmissions and ER visits are only two measures of quality.</p>
-</section>
+  <section id="growth">
+    <h2>Metro and rural counties grew at the same pace</h2>
+    <p>Metro counties spend more per beneficiary than rural ones every year, but the gap hasn’t really moved. Both grew about 37% between 2014 and 2024, with a dip in 2020 when people got less care during COVID-19.</p>
+    <figure class="trend">
+      <iframe src="charts/trend.html" title="Line chart of spending per beneficiary in metro and rural counties, 2014 to 2024" loading="lazy"></iframe>
+      <figcaption>Standardized spending per beneficiary, 2014 to 2024. Averages weighted by number of beneficiaries. Nominal dollars, not adjusted for inflation.</figcaption>
+    </figure>
+  </section>
 
-<aside class="sidebar" aria-labelledby="miller">
-  <h2 id="miller">Sidebar: Miller County, Georgia</h2>
-  <p>Miller County, a rural county in southwest Georgia, had the highest standardized spending of any county in the sample in 2024: $29,853 per beneficiary, more than double the national average of $12,553. Its spending rose from about $11,000 in 2014, with most of the increase coming after 2021.</p>
-  <p>The biggest single difference is skilled nursing care: $8,691 per beneficiary, about 10 times the national $874. Miller is above the national average in most other categories too, including inpatient and outpatient hospital care.</p>
-  <figure>
-    <iframe class="chart miller" src="charts/miller.html" title="Bar chart comparing Miller County and US spending per beneficiary by type of service, 2024" loading="lazy"></iframe>
-    <figcaption><strong>Spending per beneficiary by type of service, 2024.</strong> Standardized dollars. Miller County had 559 Original Medicare beneficiaries in 2024, so a small number of long or costly stays can move its average substantially.</figcaption>
-  </figure>
-</aside>
-
-<section id="methods">
-  <h2>Data and methods</h2>
-  <h3>Data</h3>
-  <ul class="plain">
-    <li><strong>Medicare spending:</strong> CMS Medicare Geographic Variation Public Use File, 2014 to 2024, county level. The outcome is standardized spending per Original Medicare beneficiary, which removes geographic differences in Medicare payment rates.</li>
-    <li><strong>Income and poverty:</strong> US Census Bureau Small Area Income and Poverty Estimates (SAIPE), pulled from the Census API.</li>
-    <li><strong>Rurality:</strong> USDA Rural-Urban Continuum Codes, 2023. Codes 1 to 3 are metro; 4 to 9 are rural (nonmetro).</li>
-  </ul>
-  <h3>Sample</h3>
-  <p>Counties with fewer than 500 Original Medicare beneficiaries are excluded because their averages are noisy (the smallest county in the data had 14). US territories are excluded. The final panel has 32,699 county-years across 3,011 counties. More than 99.7% of rows match to the income and rurality data; the exceptions are Connecticut before its 2022 switch to planning regions and one Alaska area that was split in 2019.</p>
-  <h3>Tools</h3>
-  <p>DuckDB (SQL) for loading, reshaping, and joining; pandas and statsmodels for the regressions; Plotly for the charts.</p>
-  <div class="cta">
-    <a href="https://medicare-county-spending-lcjbh9guvrrpwwaejzdwks.streamlit.app/">Explore any county &rarr;</a>
-  </div>
-</section>
-
-<footer>
-  <p>Sources: Centers for Medicare &amp; Medicaid Services; US Census Bureau; USDA Economic Research Service. County boundaries: Census Bureau 2023 cartographic boundary files.</p>
-  <p><a href="/">gstenberg.org</a></p>
-</footer>
-
+  <section id="methods">
+    <h2>Data and methods</h2>
+    <h3>Data</h3>
+    <dl>
+      <dt>Medicare spending</dt><dd>CMS Medicare Geographic Variation Public Use File, 2014 to 2024, county level. The outcome is standardized spending per Original Medicare beneficiary, which removes geographic differences in Medicare payment rates.</dd>
+      <dt>Income and poverty</dt><dd>US Census Bureau Small Area Income and Poverty Estimates (SAIPE), pulled from the Census API.</dd>
+      <dt>Rurality</dt><dd>USDA Rural-Urban Continuum Codes, 2023. Codes 1 to 3 are metro; 4 to 9 are rural (nonmetro).</dd>
+    </dl>
+    <h3>Sample</h3>
+    <p>Counties with fewer than 500 Original Medicare beneficiaries are excluded because their averages are noisy (the smallest county in the data had 14). US territories are excluded. The final panel has 32,699 county-years across 3,011 counties. More than 99.7% of rows match to the income and rurality data; the exceptions are Connecticut before its 2022 switch to planning regions and one Alaska area that was split in 2019.</p>
+    <h3>Tools</h3>
+    <p>DuckDB (SQL) for loading, reshaping, and joining; pandas and statsmodels for the regressions; Plotly for the charts.</p>
+    <p><a href="https://medicare-county-spending-lcjbh9guvrrpwwaejzdwks.streamlit.app/">Explore any county →</a></p>
+  </section>
 </main>
+
+  <footer>
+    <p>Sources: Centers for Medicare &amp; Medicaid Services; US Census Bureau; USDA Economic Research Service. County boundaries: Census Bureau 2023 cartographic boundary files.</p>
+    <div><span>© 2026 George Stenberg</span><span><a href="/">gstenberg.org</a> · <a href="#top">Back to top ↑</a></span></div>
+  </footer>
+</div>
 </body>
 </html>
