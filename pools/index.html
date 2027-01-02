@@ -54,7 +54,9 @@ h3{font-size:1.05rem;font-weight:600;line-height:1.4;margin:1.9rem 0 .4rem}
 p,li,figcaption{text-wrap:pretty}
 p{margin:0 0 .9rem}
 section{margin-top:3.4rem;scroll-margin-top:1.5rem}
-ul{margin:0 0 .9rem;padding-left:1.1rem;display:grid;gap:.45rem}
+ul,section>ol{margin:0 0 .9rem;padding-left:1.1rem;display:grid;gap:.45rem}
+section>ol{padding-left:1.3rem;gap:.6rem}
+.note{font-size:.85rem;font-style:italic;color:var(--muted)}
 figure{margin:1.6rem 0 1.4rem}
 figcaption{font-size:.85rem;font-style:italic;color:var(--muted);margin-top:.6rem}
 
@@ -113,17 +115,49 @@ footer a{color:var(--muted)}
 .brief .bar{fill:var(--muted);opacity:.55}.brief .bar.best{fill:var(--accent);opacity:1}
 .brief polyline{fill:none;stroke-width:2.5;stroke-linecap:round}.brief .people{stroke:var(--accent)}.brief .crew{stroke:var(--fg)}
 @media (max-width:560px){.wrap{padding-top:1.6rem}nav.top{margin-bottom:1.4rem}h1{margin-bottom:.9rem}.brief{margin-top:1rem}.brief li{grid-template-columns:minmax(0,1fr) minmax(0,11rem);gap:.8rem;padding:.7rem 0}.brief svg.wide{display:none}.brief svg.narrow{display:block}.brief p{font-size:.92rem;line-height:1.45}}
+/* The recreated schedule, in the colors of the city's own sheets, and the steps beside it */
+.both{display:grid;grid-template-columns:minmax(0,24rem) minmax(0,1fr);gap:1.6rem;align-items:start}
+.sheet{margin:0;table-layout:fixed;background:#fff;color:#1b1f24;font-size:.74rem;line-height:1.2;border:1px solid #c3c8ce}
+.sheet th,.sheet td{border:1px solid #c3c8ce;padding:0 .2rem;height:1.45rem;text-align:center;vertical-align:middle;overflow:hidden;white-space:nowrap}
+.sheet th:first-child{width:5.2rem;text-align:left;padding-left:.45rem}
+.sheet .job th{background:#000;color:#fff;font-weight:500;font-size:inherit}
+.sheet abbr{text-decoration:none}
+.sheet .typed td{border-color:#e4e7ea;font-size:.68rem}
+.sheet td:not(:empty):first-of-type{padding-left:.2rem}
+.sheet .park,.key .park{background:#92D050}.sheet .town,.key .town{background:#00B0F0}.sheet .unavailable,.key .unavailable{background:#C00000}
+.sheet .park{font-size:.58rem}
+.sheet .traced{outline:3px solid #1b1f24;outline-offset:-3px}
+.side{font-size:.92rem;line-height:1.55}
+.side p{margin:0 0 .5rem}
+.side ol{margin:0;padding-left:1.15rem;display:grid;gap:.6rem}
+.key{list-style:none;padding:0;margin:0 0 1.1rem;display:flex;flex-wrap:wrap;gap:.3rem 1rem}
+.key li{display:flex;align-items:center;gap:.4rem}
+.key i{width:.9rem;height:.9rem;border:1px solid #c3c8ce}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+code{font-family:var(--mono);font-size:.86em}
+code.row{display:block;margin-top:.3rem;font-size:.78em;line-height:1.5}
+pre{margin:1rem 0 1.3rem;padding:.9rem 1rem;background:var(--surface);border:1px solid var(--line);border-radius:4px;overflow-x:auto;font-size:.88rem;line-height:1.55}
+pre i{color:var(--muted)}
+.counts th,.counts td{padding:.35rem 0 .35rem .5rem}
+.counts strong{color:var(--accent);border-bottom:2px solid var(--accent)}
+.typed-rows th,.typed-rows td{text-align:left;padding-left:1rem}
+.typed-rows small{display:block;white-space:normal}
+.typed-rows code{display:block;font-size:.8em;line-height:1.5;color:var(--muted)}
+dl{margin:0;display:grid;grid-template-columns:7rem minmax(0,1fr);gap:.8rem 1.2rem}
+dt{font-weight:600}dd{margin:0}
+@media (max-width:560px){.both{grid-template-columns:minmax(0,1fr);gap:1rem}.counts{font-size:.86rem}.counts th,.counts td{padding-left:.3rem}.typed-rows{font-size:.86rem}.typed-rows th,.typed-rows td{padding-left:.6rem}
+  pre{font-size:.78rem;padding:.75rem .8rem}dl{grid-template-columns:minmax(0,1fr);gap:.1rem}dd{margin-bottom:.8rem}}
 </style>
 </head>
 <body>
 <div class="wrap" id="top">
   <nav class="top" aria-label="Site">
-    <a href="/">George Stenberg</a><a href="planner/">Planner</a><a href="replay/">Replay</a><a href="#methods">Data and methods</a>
+    <a href="/">George Stenberg</a><a href="planner/">Planner</a><a href="replay/">Replay</a><a href="#methods">Methods</a>
   </nav>
 
   <header>
     <h1>Do the city pools schedule more lifeguards on busy days?</h1>
-    <p>Mostly, no. I was Head Lifeguard for the City of Fredericksburg, Texas, for four summers, and this comes from the city’s own records.</p>
+    <p>Mostly, no. I spent four summers as Head Lifeguard in Fredericksburg, Texas, and wanted to see how closely our staffing matched attendance. The attendance and the schedules are directly from city records.</p>
   </header>
 
   <ul class="brief">
@@ -132,45 +166,117 @@ footer a{color:var(--muted)}
     <li><p>Two weeks out, my forecast barely beats an average. <strong>The day before, it’s 19% closer.</strong></p><div><svg class="wide" viewBox="0 0 300 92" role="img" aria-label="People off per day: 32.9 for the weekday average, 32.3 for my model two weeks out and 26.8 the day before."><text x="0" y="11">Weekday average, people off</text><rect class="bar" x="0" y="16" width="258.0" height="9" rx="2"/><text class="strong" x="265.0" y="25">32.9</text><text x="0" y="42">Model, two weeks out</text><rect class="bar" x="0" y="47" width="253.3" height="9" rx="2"/><text class="strong" x="260.3" y="56">32.3</text><text x="0" y="73">Model, the day before</text><rect class="bar best" x="0" y="78" width="210.2" height="9" rx="2"/><text class="strong" x="217.2" y="87">26.8</text></svg><svg class="narrow" viewBox="0 0 176 92" role="img" aria-label="People off per day: 32.9 for the weekday average, 32.3 for my model two weeks out and 26.8 the day before."><text x="0" y="11">Weekday average, people off</text><rect class="bar" x="0" y="16" width="134.0" height="9" rx="2"/><text class="strong" x="141.0" y="25">32.9</text><text x="0" y="42">Model, two weeks out</text><rect class="bar" x="0" y="47" width="131.6" height="9" rx="2"/><text class="strong" x="138.6" y="56">32.3</text><text x="0" y="73">Model, the day before</text><rect class="bar best" x="0" y="78" width="109.2" height="9" rx="2"/><text class="strong" x="116.2" y="87">26.8</text></svg></div></li>
   </ul>
 
-  <p>I had ten summers of attendance and three summers of guard schedules. Town Pool shows the same thing as Park. Its busiest days get 3.6 times the crowd of its quietest, with 4.8 guards instead of 4.6.</p>
+  <p>With 10 summers of attendance and 3 summers of guard schedules, the main result I found was that Town Pool shows the same thing as Park. Its busiest days get 3.6 times the crowd of its quietest, with 4.8 guards instead of 4.6.</p>
+  <p>I expected some of this to happen. The likely reason we don’t see much variation in the guards is that there is a minimum number of staff required to open (3 at Town and 5 at Park). Additionally, the schedule is usually made about two weeks ahead, before there is a reliable weather forecast. So I built a planner that works two weeks ahead too, without any weather information.</p>
+  <a class="open" href="planner/">Open the planner →</a>
 
-  <figure>
-    <div class="plot" id="plot">
-    <p id="chart-says" hidden>Two line charts with the same five groups of days. Visits climb from 82 to 251 a day at Park and from 41 to 147 at Town. Scheduled guards go from 6.4 to 6.7 at Park and from 4.6 to 4.8 at Town.</p>
-    <svg class="wide" viewBox="0 0 672 416" role="img" aria-labelledby="chart-says" data-x="0.0714,0.2671,0.4628,0.6585,0.8542"><text class="head" x="0" y="14">People a day</text><text class="head" x="0" y="270">Guards scheduled</text><line class="grid" x1="34" x2="594" y1="224.0" y2="224.0"/><text class="tick" x="26" y="228.0" text-anchor="end">0</text><line class="grid" x1="34" x2="594" y1="150.9" y2="150.9"/><text class="tick" x="26" y="154.9" text-anchor="end">100</text><line class="grid" x1="34" x2="594" y1="77.8" y2="77.8"/><text class="tick" x="26" y="81.8" text-anchor="end">200</text><line class="grid" x1="34" x2="594" y1="378.0" y2="378.0"/><text class="tick" x="26" y="382.0" text-anchor="end">0</text><line class="grid" x1="34" x2="594" y1="334.0" y2="334.0"/><text class="tick" x="26" y="338.0" text-anchor="end">4</text><line class="grid" x1="34" x2="594" y1="290.0" y2="290.0"/><text class="tick" x="26" y="294.0" text-anchor="end">8</text><polyline class="park" points="48.0,164.1 179.5,119.5 311.0,100.5 442.5,81.5 574.0,40.6"/><circle class="park" cx="48.0" cy="164.1" r="4.5"/><circle class="park" cx="179.5" cy="119.5" r="4.5"/><circle class="park" cx="311.0" cy="100.5" r="4.5"/><circle class="park" cx="442.5" cy="81.5" r="4.5"/><circle class="park" cx="574.0" cy="40.6" r="4.5"/><text class="val" x="48.0" y="152.1" text-anchor="middle">82</text><text class="val" x="586.0" y="45.6"><tspan class="name">Park</tspan> 251</text><polyline class="park" points="48.0,307.6 179.5,304.3 311.0,305.4 442.5,302.1 574.0,304.3"/><circle class="park" cx="48.0" cy="307.6" r="4.5"/><circle class="park" cx="179.5" cy="304.3" r="4.5"/><circle class="park" cx="311.0" cy="305.4" r="4.5"/><circle class="park" cx="442.5" cy="302.1" r="4.5"/><circle class="park" cx="574.0" cy="304.3" r="4.5"/><text class="val" x="48.0" y="295.6" text-anchor="middle">6.4</text><text class="val" x="586.0" y="309.3"><tspan class="name">Park</tspan> 6.7</text><polyline class="town" points="48.0,194.0 179.5,173.6 311.0,161.2 442.5,145.8 574.0,116.6"/><circle class="town" cx="48.0" cy="194.0" r="4.5"/><circle class="town" cx="179.5" cy="173.6" r="4.5"/><circle class="town" cx="311.0" cy="161.2" r="4.5"/><circle class="town" cx="442.5" cy="145.8" r="4.5"/><circle class="town" cx="574.0" cy="116.6" r="4.5"/><text class="val" x="48.0" y="214.0" text-anchor="middle">41</text><text class="val" x="586.0" y="121.6"><tspan class="name">Town</tspan> 147</text><polyline class="town" points="48.0,327.4 179.5,325.2 311.0,325.2 442.5,327.4 574.0,325.2"/><circle class="town" cx="48.0" cy="327.4" r="4.5"/><circle class="town" cx="179.5" cy="325.2" r="4.5"/><circle class="town" cx="311.0" cy="325.2" r="4.5"/><circle class="town" cx="442.5" cy="327.4" r="4.5"/><circle class="town" cx="574.0" cy="325.2" r="4.5"/><text class="val" x="48.0" y="347.4" text-anchor="middle">4.6</text><text class="val" x="586.0" y="330.2"><tspan class="name">Town</tspan> 4.8</text><text class="tick" x="34.0" y="404" text-anchor="start">Quietest days</text><text class="tick" x="311.0" y="404" text-anchor="middle">Middle days</text><text class="tick" x="574.0" y="404" text-anchor="middle">Busiest days</text></svg>
-    <svg class="narrow" viewBox="0 0 358 416" role="img" aria-labelledby="chart-says" data-x="0.1341,0.2905,0.4469,0.6034,0.7598"><text class="head" x="0" y="14">People a day</text><text class="head" x="0" y="270">Guards scheduled</text><line class="grid" x1="34" x2="292" y1="224.0" y2="224.0"/><text class="tick" x="26" y="228.0" text-anchor="end">0</text><line class="grid" x1="34" x2="292" y1="150.9" y2="150.9"/><text class="tick" x="26" y="154.9" text-anchor="end">100</text><line class="grid" x1="34" x2="292" y1="77.8" y2="77.8"/><text class="tick" x="26" y="81.8" text-anchor="end">200</text><line class="grid" x1="34" x2="292" y1="378.0" y2="378.0"/><text class="tick" x="26" y="382.0" text-anchor="end">0</text><line class="grid" x1="34" x2="292" y1="334.0" y2="334.0"/><text class="tick" x="26" y="338.0" text-anchor="end">4</text><line class="grid" x1="34" x2="292" y1="290.0" y2="290.0"/><text class="tick" x="26" y="294.0" text-anchor="end">8</text><polyline class="park" points="48.0,164.1 104.0,119.5 160.0,100.5 216.0,81.5 272.0,40.6"/><circle class="park" cx="48.0" cy="164.1" r="4.5"/><circle class="park" cx="104.0" cy="119.5" r="4.5"/><circle class="park" cx="160.0" cy="100.5" r="4.5"/><circle class="park" cx="216.0" cy="81.5" r="4.5"/><circle class="park" cx="272.0" cy="40.6" r="4.5"/><text class="val" x="48.0" y="152.1" text-anchor="middle">82</text><text class="val" x="284.0" y="45.6"><tspan class="name">Park</tspan> 251</text><polyline class="park" points="48.0,307.6 104.0,304.3 160.0,305.4 216.0,302.1 272.0,304.3"/><circle class="park" cx="48.0" cy="307.6" r="4.5"/><circle class="park" cx="104.0" cy="304.3" r="4.5"/><circle class="park" cx="160.0" cy="305.4" r="4.5"/><circle class="park" cx="216.0" cy="302.1" r="4.5"/><circle class="park" cx="272.0" cy="304.3" r="4.5"/><text class="val" x="48.0" y="295.6" text-anchor="middle">6.4</text><text class="val" x="284.0" y="309.3"><tspan class="name">Park</tspan> 6.7</text><polyline class="town" points="48.0,194.0 104.0,173.6 160.0,161.2 216.0,145.8 272.0,116.6"/><circle class="town" cx="48.0" cy="194.0" r="4.5"/><circle class="town" cx="104.0" cy="173.6" r="4.5"/><circle class="town" cx="160.0" cy="161.2" r="4.5"/><circle class="town" cx="216.0" cy="145.8" r="4.5"/><circle class="town" cx="272.0" cy="116.6" r="4.5"/><text class="val" x="48.0" y="214.0" text-anchor="middle">41</text><text class="val" x="284.0" y="121.6"><tspan class="name">Town</tspan> 147</text><polyline class="town" points="48.0,327.4 104.0,325.2 160.0,325.2 216.0,327.4 272.0,325.2"/><circle class="town" cx="48.0" cy="327.4" r="4.5"/><circle class="town" cx="104.0" cy="325.2" r="4.5"/><circle class="town" cx="160.0" cy="325.2" r="4.5"/><circle class="town" cx="216.0" cy="327.4" r="4.5"/><circle class="town" cx="272.0" cy="325.2" r="4.5"/><text class="val" x="48.0" y="347.4" text-anchor="middle">4.6</text><text class="val" x="284.0" y="330.2"><tspan class="name">Town</tspan> 4.8</text><text class="tick" x="34.0" y="404" text-anchor="start">Quietest days</text><text class="tick" x="272.0" y="404" text-anchor="middle">Busiest days</text></svg>
-    </div>
-    <figcaption>Open days from 2024 to 2026: 188 at Park and 204 at Town. Each pool’s days are sorted by crowd within each summer and split into five equal groups. Guards are counted from the afternoon schedule, not from hours worked. Park’s morning-only Tuesdays are left out.</figcaption>
-  </figure>
-  <details>
-    <summary>See the numbers in this chart</summary>
-    <table>
-      <thead><tr><th scope="col">Days</th><th scope="col">Park people</th><th scope="col">Park guards</th><th scope="col">Town people</th><th scope="col">Town guards</th></tr></thead>
+  <section id="background">
+    <h2>Background and motivation</h2>
+    <p>The city has two public pools, Town Pool and Park Pool, and one group of guards covers both. I worked there from 2023 to 2026. Besides answering the question, I wanted to build something the city could use to plan its next schedule.</p>
+    <p>The recreation superintendent made the weekly schedules, taking staff availability into account. I’m not sure what else went into them, though holidays and events at the pool likely mattered.</p>
+    <p>A sign posted outside gives the pool’s maximum capacity, based on Red Cross limits. When a pool reached it, people would line up outside, go home, or go to the other pool if it was open.</p>
+    <p>Which pool a guard wanted to work depended on the guard. Most preferred Park, especially head guards, who have one less body of water to test there. But usually it was wherever they got the most rest. That matters for the results below, because a bigger crew means longer breaks even when it doesn’t let more people in.</p>
+  </section>
+
+  <section id="records">
+    <h2>Working with the city’s records</h2>
+    <p>The schedules are weekly grids with a row for each person and a column for each day. Most cells are empty. Which pool that person is working is stored only as the fill color, so before I could count a single guard I had to turn colors into data.</p>
+    <figure class="process">
+      <div class="both">
+        <div class="grid"><table class="sheet"><tbody><tr class="job"><th scope="col">Head Guards</th><th scope="col"><abbr title="Thursday, June 3">Th</abbr></th><th scope="col"><abbr title="Friday, June 4">Fr</abbr></th><th scope="col"><abbr title="Saturday, June 5">Sa</abbr></th><th scope="col"><abbr title="Sunday, June 6">Su</abbr></th><th scope="col"><abbr title="Monday, June 7">Mo</abbr></th><th scope="col"><abbr title="Tuesday, June 8">Tu</abbr></th><th scope="col"><abbr title="Wednesday, June 9">We</abbr></th></tr><tr><th scope="row">Guard A</th><td></td><td class="park"><span class="sr">Park</span></td><td class="unavailable"><span class="sr">can’t work</span></td><td class="park"><span class="sr">Park</span></td><td class="park"><span class="sr">Park</span></td><td></td><td class="town"><span class="sr">Town</span></td></tr><tr><th scope="row">Guard B</th><td class="park"><span class="sr">Park</span></td><td class="town"><span class="sr">Town</span></td><td class="town"><span class="sr">Town</span></td><td class="town"><span class="sr">Town</span></td><td></td><td class="unavailable"><span class="sr">can’t work</span></td><td></td></tr><tr><th scope="row">Guard C</th><td class="town"><span class="sr">Town</span></td><td class="unavailable"><span class="sr">can’t work</span></td><td class="park"><span class="sr">Park</span></td><td class="unavailable"><span class="sr">can’t work</span></td><td></td><td class="town"><span class="sr">Town</span></td><td class="park"><span class="sr">Park</span></td></tr><tr class="job"><th scope="col">Lifeguards</th><th scope="col"><abbr title="Thursday, June 3">Th</abbr></th><th scope="col"><abbr title="Friday, June 4">Fr</abbr></th><th scope="col"><abbr title="Saturday, June 5">Sa</abbr></th><th scope="col"><abbr title="Sunday, June 6">Su</abbr></th><th scope="col"><abbr title="Monday, June 7">Mo</abbr></th><th scope="col"><abbr title="Tuesday, June 8">Tu</abbr></th><th scope="col"><abbr title="Wednesday, June 9">We</abbr></th></tr><tr><th scope="row">Guard D</th><td class="unavailable"><span class="sr">can’t work</span></td><td class="park"><span class="sr">Park</span></td><td class="park"><span class="sr">Park</span></td><td class="park"><span class="sr">Park</span></td><td></td><td class="town"><span class="sr">Town</span></td><td class="park"><span class="sr">Park</span></td></tr><tr><th scope="row">Guard E</th><td class="park"><span class="sr">Park</span></td><td class="town"><span class="sr">Town</span></td><td class="town traced"><span class="sr">Town</span></td><td class="unavailable"><span class="sr">can’t work</span></td><td class="park"><span class="sr">Park</span></td><td></td><td class="park"><span class="sr">Park</span></td></tr><tr><th scope="row">Guard F</th><td class="unavailable"><span class="sr">can’t work</span></td><td class="unavailable"><span class="sr">can’t work</span></td><td class="town"><span class="sr">Town</span></td><td class="park"><span class="sr">Park</span></td><td class="park"><span class="sr">Park</span></td><td class="town"><span class="sr">Town</span></td><td class="town"><span class="sr">Town</span></td></tr><tr><th scope="row">Guard G</th><td class="park"><span class="sr">Park</span></td><td class="park"><span class="sr">Park</span></td><td class="town"><span class="sr">Town</span></td><td class="town"><span class="sr">Town</span></td><td class="unavailable"><span class="sr">can’t work</span></td><td class="unavailable"><span class="sr">can’t work</span></td><td class="park"><span class="sr">Park</span></td></tr><tr><th scope="row">Guard H</th><td class="park"><span class="sr">Park</span></td><td class="park"><span class="sr">Park</span></td><td class="park"><span class="sr">Park</span></td><td class="town"><span class="sr">Town</span></td><td></td><td></td><td class="unavailable"><span class="sr">can’t work</span></td></tr><tr><th scope="row">Guard I</th><td class="town"><span class="sr">Town</span></td><td class="town"><span class="sr">Town</span></td><td class="town"><span class="sr">Town</span></td><td></td><td class="park"><span class="sr">Park</span></td><td></td><td class="park"><span class="sr">Park</span></td></tr><tr><th scope="row">Guard J</th><td class="unavailable"><span class="sr">can’t work</span></td><td class="park"><span class="sr">Park</span></td><td class="park"><span class="sr">Park</span></td><td class="park"><span class="sr">Park</span></td><td class="park"><span class="sr">Park</span></td><td></td><td></td></tr><tr><th scope="row">Guard K</th><td class="town"><span class="sr">Town</span></td><td class="park"><span class="sr">Park</span></td><td class="unavailable"><span class="sr">can’t work</span></td><td class="park"><span class="sr">Park</span></td><td></td><td></td><td class="unavailable"><span class="sr">can’t work</span></td></tr><tr><th scope="row">Guard L</th><td class="park"><span class="sr">Park</span></td><td class="unavailable"><span class="sr">can’t work</span></td><td class="park"><span class="sr">Park</span></td><td class="town"><span class="sr">Town</span></td><td></td><td class="town"><span class="sr">Town</span></td><td class="town"><span class="sr">Town</span></td></tr><tr><th scope="row">Guard M</th><td class="park"><span class="sr">Park</span></td><td class="park"><span class="sr">Park</span></td><td class="unavailable"><span class="sr">can’t work</span></td><td class="park"><span class="sr">Park</span></td><td class="park"><span class="sr">Park</span></td><td class="unavailable"><span class="sr">can’t work</span></td><td></td></tr><tr><th scope="row">Guard N</th><td class="town"><span class="sr">Town</span></td><td class="park">Cashier</td><td class="park"><span class="sr">Park</span></td><td class="town"><span class="sr">Town</span></td><td class="unavailable"><span class="sr">can’t work</span></td><td class="town"><span class="sr">Town</span></td><td class="town"><span class="sr">Town</span></td></tr><tr><th scope="row">Guard O</th><td class="town"><span class="sr">Town</span></td><td class="town"><span class="sr">Town</span></td><td class="park"><span class="sr">Park</span></td><td class="unavailable"><span class="sr">can’t work</span></td><td></td><td class="unavailable"><span class="sr">can’t work</span></td><td class="park"><span class="sr">Park</span></td></tr><tr class="typed"><th scope="row"><span class="sr">Typed under the grid</span></th><td>Park 6</td><td>Park 7</td><td>Park 7</td><td>Park 6</td><td>Park 6</td><td>Park 0</td><td>Park 6</td></tr><tr class="typed"><th scope="row"><span class="sr">Typed under the grid</span></th><td>Town 5</td><td>Town 4</td><td>Town 5</td><td>Town 4</td><td>Town 0</td><td>Town 5</td><td>Town 4</td></tr></tbody></table></div>
+        <div class="side">
+          <ul class="key"><li><i class="park"></i>Park</li><li><i class="town"></i>Town</li><li><i class="unavailable"></i>Unavailable</li></ul>
+          <p>Follow the outlined cell.</p>
+          <ol>
+            <li>It’s cell D11, and it’s empty. Its fill is <code>FF00B0F0</code>.</li>
+            <li>The lookup, copied from the legend on the city’s sheets, says that blue is <code>town</code>.</li>
+            <li>The column gives the date and the block gives the job, so one row is saved:<code class="row">2027-06-05 | afternoon | lifeguard | town</code></li>
+          </ol>
+        </div>
+      </div>
+      <figcaption>This is a recreated example. I made up the guards, dates and shifts. The layout and colors match the city’s workbooks, and the guard counts below came from running this file through my real code.</figcaption>
+    </figure>
+    <p>In Python, openpyxl gives the fill of each cell and a dictionary turns it into a word:</p>
+    <pre><code>XLSX_COLORS = {
+    &quot;FF92D050&quot;: &quot;park&quot;,
+    &quot;FF00B0F0&quot;: &quot;town&quot;,
+    &quot;FFC00000&quot;: &quot;unavailable&quot;,
+    ...
+}
+
+def fill_name(cell):
+    if not cell.fill.fill_type:
+        return &quot;none&quot;
+    color = cell.fill.fgColor
+    key = color.rgb if color.type == &quot;rgb&quot; else f&quot;theme{color.theme}&quot;
+    return XLSX_COLORS.get(key, &quot;other&quot;)</code></pre>
+    <p>From there it’s SQL. The join starts from every pool and every scheduled date, so a day with no guards comes out as a real zero and doesn’t vanish. Anyone marked Cashier is at the desk and isn’t counted as a guard.</p>
+    <pre><code>SELECT d.pool, d.date,
+       count(*) FILTER (WHERE s.shift = &#x27;afternoon&#x27;
+                          AND works_as &lt;&gt; &#x27;cashier&#x27;) AS afternoon_guards
+FROM days d
+LEFT JOIN shifts s USING (pool, date)
+GROUP BY d.pool, d.date;</code></pre>
+    <table class="counts"><thead><tr><th scope="col">Guards that afternoon</th><th scope="col">Th</th><th scope="col">Fr</th><th scope="col">Sa</th><th scope="col">Su</th><th scope="col">Mo</th><th scope="col">Tu</th><th scope="col">We</th></tr></thead><tbody><tr><th scope="row">Park, counted from colors</th><td>6</td><td>7</td><td>7</td><td>6</td><td>6</td><td>0</td><td>6</td></tr><tr><th scope="row">Park, typed note</th><td>6</td><td>7</td><td>7</td><td>6</td><td>6</td><td>0</td><td>6</td></tr><tr><th scope="row">Town, counted from colors</th><td>5</td><td>4</td><td>5</td><td>5</td><td>0</td><td>5</td><td>4</td></tr><tr><th scope="row">Town, typed note</th><td>5</td><td>4</td><td>5</td><td><strong>4</strong></td><td>0</td><td>5</td><td>4</td></tr></tbody></table>
+    <p>The city’s sheets also have notes typed under the grid, like “Park 6” and “Town 5”. I used them as an independent check. In the example above they disagree once, on Sunday at Town. In the real schedules the two counts match exactly on 304 of 389 pool-days (78%) and are within one guard on 381. I went with the colors and flagged the 8 days that were further apart.</p>
+    <p>The 2026 schedule was saved as an image-based PDF, so I had to extract the colors directly from the images. The code finds the grid lines, cuts out each square, matches its pixels to the nearest legend color by RGB distance, and takes the most common one. Words printed over a square don’t throw it off. In all, 12,503 colored cells gave 3,593 scheduled shifts, cashiers and mornings included. Many of the rest mark days someone was unavailable.</p>
+    <p>Some cells also had private notes about staff. The code keeps a few work words, such as “cashier” and “canceled”, and drops the rest before anything is saved.</p>
+
+    <h3>Five rows from the attendance sheets</h3>
+    <p>The attendance files only hold daily counts and short notes about the pool, so these rows are real. The left side is what someone typed. The right side is what my database stores.</p>
+    <table class="typed-rows">
+      <thead><tr><th scope="col">Day</th><th scope="col">As typed</th><th scope="col">As stored</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Quietest fifth</th><td>82</td><td>6.4</td><td>41</td><td>4.6</td></tr>
-        <tr><th scope="row">Second</th><td>143</td><td>6.7</td><td>69</td><td>4.8</td></tr>
-        <tr><th scope="row">Middle</th><td>169</td><td>6.6</td><td>86</td><td>4.8</td></tr>
-        <tr><th scope="row">Fourth</th><td>195</td><td>6.9</td><td>107</td><td>4.6</td></tr>
-        <tr><th scope="row">Busiest fifth</th><td>251</td><td>6.7</td><td>147</td><td>4.8</td></tr>
+        <tr><th scope="row">Park, May 27, 2024<small>A semicolon in the time</small></th><td>192 + 41, total 233<code>reached capacity (120) 1;53-5:08 (Thunder)</code></td><td>233 visits<br>full at 1:53, reopened 5:08, 120 inside</td></tr>
+        <tr><th scope="row">Park, Jun 6, 2024<small>Filled twice, two headcounts</small></th><td>130 + 23, total 153<code>reached capacity (85)3:20, (83)4:38</code></td><td>153 visits<br>full at 3:20, 85 inside<br>full at 4:38, 83 inside</td></tr>
+        <tr><th scope="row">Park, Jun 4, 2026<small>A misspelled weather note</small></th><td>88 + 11 + 4, total 103<code>Closed 5pm - lighting</code></td><td>103 visits<br>closed early at 5:00 for weather</td></tr>
+        <tr><th scope="row">Park, Jun 12, 2026<small>Total doesn’t match the parts</small></th><td>160 + 3, total 193<code>2:46 Reached Capacity</code></td><td>163 visits<br>full at 2:46</td></tr>
+        <tr><th scope="row">Town, Jul 21, 2026<small>Total typed one column over</small></th><td>89 + 14 + 35<code>138</code></td><td>138 visits</td></tr>
       </tbody>
     </table>
-  </details>
+    <p>A regular expression pulls every clock time out of a note and gives each its own row, so a pool that filled twice has two events that day. Totals are added up again from their parts. The raw files are never edited, and all 121 corrections are in a log with the original value next to the one I used.</p>
+  </section>
 
-  <p>Some of that is expected. A pool needs a minimum crew to open at all, and the schedule is usually made about two weeks ahead, before there’s a weather forecast. So I built a planner that works two weeks ahead too.</p>
-
-  <section id="planner">
-    <h2>The planner</h2>
-    <p>Pick a start date and it suggests an afternoon crew for each pool, day by day, with the chance that the pool fills up. Tap a day to change the crew, mark a pool closed, or add the forecast once there is one. It hasn’t been used on a real schedule yet.</p>
-    <a class="open" href="planner/">Open the planner →</a>
+  <section id="patterns">
+    <h2>Attendance and staffing patterns</h2>
     <figure>
-      <a class="shot" href="planner/"><picture><source media="(max-width:560px)" srcset="planner-phone.png" width="780" height="1720"><img src="planner.png" alt="The planner for the week of June 7, 2027. Each row is a day, with a suggested crew, the chance of filling and the expected crowd at Town and Park" width="1440" height="1446" loading="lazy"></picture></a>
-      <figcaption>The week of June 7, 2027, with the usual crews. Blue marks a day that is more likely than usual to fill. It works on a phone, and what you type stays on your device.</figcaption>
+      <div class="plot" id="plot">
+      <p id="chart-says" hidden>Two line charts with the same five groups of days. Visits climb from 82 to 251 a day at Park and from 41 to 147 at Town. Scheduled guards go from 6.4 to 6.7 at Park and from 4.6 to 4.8 at Town.</p>
+      <svg class="wide" viewBox="0 0 672 416" role="img" aria-labelledby="chart-says" data-x="0.0714,0.2671,0.4628,0.6585,0.8542"><text class="head" x="0" y="14">People a day</text><text class="head" x="0" y="270">Guards scheduled</text><line class="grid" x1="34" x2="594" y1="224.0" y2="224.0"/><text class="tick" x="26" y="228.0" text-anchor="end">0</text><line class="grid" x1="34" x2="594" y1="150.9" y2="150.9"/><text class="tick" x="26" y="154.9" text-anchor="end">100</text><line class="grid" x1="34" x2="594" y1="77.8" y2="77.8"/><text class="tick" x="26" y="81.8" text-anchor="end">200</text><line class="grid" x1="34" x2="594" y1="378.0" y2="378.0"/><text class="tick" x="26" y="382.0" text-anchor="end">0</text><line class="grid" x1="34" x2="594" y1="334.0" y2="334.0"/><text class="tick" x="26" y="338.0" text-anchor="end">4</text><line class="grid" x1="34" x2="594" y1="290.0" y2="290.0"/><text class="tick" x="26" y="294.0" text-anchor="end">8</text><polyline class="park" points="48.0,164.1 179.5,119.5 311.0,100.5 442.5,81.5 574.0,40.6"/><circle class="park" cx="48.0" cy="164.1" r="4.5"/><circle class="park" cx="179.5" cy="119.5" r="4.5"/><circle class="park" cx="311.0" cy="100.5" r="4.5"/><circle class="park" cx="442.5" cy="81.5" r="4.5"/><circle class="park" cx="574.0" cy="40.6" r="4.5"/><text class="val" x="48.0" y="152.1" text-anchor="middle">82</text><text class="val" x="586.0" y="45.6"><tspan class="name">Park</tspan> 251</text><polyline class="park" points="48.0,307.6 179.5,304.3 311.0,305.4 442.5,302.1 574.0,304.3"/><circle class="park" cx="48.0" cy="307.6" r="4.5"/><circle class="park" cx="179.5" cy="304.3" r="4.5"/><circle class="park" cx="311.0" cy="305.4" r="4.5"/><circle class="park" cx="442.5" cy="302.1" r="4.5"/><circle class="park" cx="574.0" cy="304.3" r="4.5"/><text class="val" x="48.0" y="295.6" text-anchor="middle">6.4</text><text class="val" x="586.0" y="309.3"><tspan class="name">Park</tspan> 6.7</text><polyline class="town" points="48.0,194.0 179.5,173.6 311.0,161.2 442.5,145.8 574.0,116.6"/><circle class="town" cx="48.0" cy="194.0" r="4.5"/><circle class="town" cx="179.5" cy="173.6" r="4.5"/><circle class="town" cx="311.0" cy="161.2" r="4.5"/><circle class="town" cx="442.5" cy="145.8" r="4.5"/><circle class="town" cx="574.0" cy="116.6" r="4.5"/><text class="val" x="48.0" y="214.0" text-anchor="middle">41</text><text class="val" x="586.0" y="121.6"><tspan class="name">Town</tspan> 147</text><polyline class="town" points="48.0,327.4 179.5,325.2 311.0,325.2 442.5,327.4 574.0,325.2"/><circle class="town" cx="48.0" cy="327.4" r="4.5"/><circle class="town" cx="179.5" cy="325.2" r="4.5"/><circle class="town" cx="311.0" cy="325.2" r="4.5"/><circle class="town" cx="442.5" cy="327.4" r="4.5"/><circle class="town" cx="574.0" cy="325.2" r="4.5"/><text class="val" x="48.0" y="347.4" text-anchor="middle">4.6</text><text class="val" x="586.0" y="330.2"><tspan class="name">Town</tspan> 4.8</text><text class="tick" x="34.0" y="404" text-anchor="start">Quietest days</text><text class="tick" x="311.0" y="404" text-anchor="middle">Middle days</text><text class="tick" x="574.0" y="404" text-anchor="middle">Busiest days</text></svg>
+    <svg class="narrow" viewBox="0 0 358 416" role="img" aria-labelledby="chart-says" data-x="0.1341,0.2905,0.4469,0.6034,0.7598"><text class="head" x="0" y="14">People a day</text><text class="head" x="0" y="270">Guards scheduled</text><line class="grid" x1="34" x2="292" y1="224.0" y2="224.0"/><text class="tick" x="26" y="228.0" text-anchor="end">0</text><line class="grid" x1="34" x2="292" y1="150.9" y2="150.9"/><text class="tick" x="26" y="154.9" text-anchor="end">100</text><line class="grid" x1="34" x2="292" y1="77.8" y2="77.8"/><text class="tick" x="26" y="81.8" text-anchor="end">200</text><line class="grid" x1="34" x2="292" y1="378.0" y2="378.0"/><text class="tick" x="26" y="382.0" text-anchor="end">0</text><line class="grid" x1="34" x2="292" y1="334.0" y2="334.0"/><text class="tick" x="26" y="338.0" text-anchor="end">4</text><line class="grid" x1="34" x2="292" y1="290.0" y2="290.0"/><text class="tick" x="26" y="294.0" text-anchor="end">8</text><polyline class="park" points="48.0,164.1 104.0,119.5 160.0,100.5 216.0,81.5 272.0,40.6"/><circle class="park" cx="48.0" cy="164.1" r="4.5"/><circle class="park" cx="104.0" cy="119.5" r="4.5"/><circle class="park" cx="160.0" cy="100.5" r="4.5"/><circle class="park" cx="216.0" cy="81.5" r="4.5"/><circle class="park" cx="272.0" cy="40.6" r="4.5"/><text class="val" x="48.0" y="152.1" text-anchor="middle">82</text><text class="val" x="284.0" y="45.6"><tspan class="name">Park</tspan> 251</text><polyline class="park" points="48.0,307.6 104.0,304.3 160.0,305.4 216.0,302.1 272.0,304.3"/><circle class="park" cx="48.0" cy="307.6" r="4.5"/><circle class="park" cx="104.0" cy="304.3" r="4.5"/><circle class="park" cx="160.0" cy="305.4" r="4.5"/><circle class="park" cx="216.0" cy="302.1" r="4.5"/><circle class="park" cx="272.0" cy="304.3" r="4.5"/><text class="val" x="48.0" y="295.6" text-anchor="middle">6.4</text><text class="val" x="284.0" y="309.3"><tspan class="name">Park</tspan> 6.7</text><polyline class="town" points="48.0,194.0 104.0,173.6 160.0,161.2 216.0,145.8 272.0,116.6"/><circle class="town" cx="48.0" cy="194.0" r="4.5"/><circle class="town" cx="104.0" cy="173.6" r="4.5"/><circle class="town" cx="160.0" cy="161.2" r="4.5"/><circle class="town" cx="216.0" cy="145.8" r="4.5"/><circle class="town" cx="272.0" cy="116.6" r="4.5"/><text class="val" x="48.0" y="214.0" text-anchor="middle">41</text><text class="val" x="284.0" y="121.6"><tspan class="name">Town</tspan> 147</text><polyline class="town" points="48.0,327.4 104.0,325.2 160.0,325.2 216.0,327.4 272.0,325.2"/><circle class="town" cx="48.0" cy="327.4" r="4.5"/><circle class="town" cx="104.0" cy="325.2" r="4.5"/><circle class="town" cx="160.0" cy="325.2" r="4.5"/><circle class="town" cx="216.0" cy="327.4" r="4.5"/><circle class="town" cx="272.0" cy="325.2" r="4.5"/><text class="val" x="48.0" y="347.4" text-anchor="middle">4.6</text><text class="val" x="284.0" y="330.2"><tspan class="name">Town</tspan> 4.8</text><text class="tick" x="34.0" y="404" text-anchor="start">Quietest days</text><text class="tick" x="272.0" y="404" text-anchor="middle">Busiest days</text></svg>
+      </div>
+      <figcaption>Open days from 2024 to 2026: 188 at Park and 204 at Town. Each pool’s days are sorted by crowd within each summer and split into five equal groups. Guards are counted from the afternoon schedule, not from hours worked. Park’s morning-only Tuesdays are left out.</figcaption>
     </figure>
+    <details>
+      <summary>See the numbers in this chart</summary>
+      <table id="chart-numbers">
+        <thead><tr><th scope="col">Days</th><th scope="col">Park people</th><th scope="col">Park guards</th><th scope="col">Town people</th><th scope="col">Town guards</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Quietest fifth</th><td>82</td><td>6.4</td><td>41</td><td>4.6</td></tr>
+          <tr><th scope="row">Second</th><td>143</td><td>6.7</td><td>69</td><td>4.8</td></tr>
+          <tr><th scope="row">Middle</th><td>169</td><td>6.6</td><td>86</td><td>4.8</td></tr>
+          <tr><th scope="row">Fourth</th><td>195</td><td>6.9</td><td>107</td><td>4.6</td></tr>
+          <tr><th scope="row">Busiest fifth</th><td>251</td><td>6.7</td><td>147</td><td>4.8</td></tr>
+        </tbody>
+      </table>
+    </details>
+    <p>Within a pool and a summer, the correlation between a day’s visits and its scheduled guards is 0.08 (95% interval −0.04 to 0.19), where 0 is no link and 1 is a perfect one. A day with 100 more visitors had about 0.1 more guards. The minimum crew can’t be the whole explanation: Town averaged 4.7 guards and was at its minimum of 3 on only 4 of 204 days, and Park averaged 6.7 and was at its minimum of 5 on 26 of 188.</p>
+    <p>Weather moves the crowd, and the schedule is written before anyone knows it. In this table 100 is a normal day for the same pool and month, with weekends compared to weekends, from 2017 to 2025.</p>
+    <table>
+      <thead><tr><th scope="col">Afternoon</th><th scope="col">Park</th><th scope="col">Town</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Rain</th><td>82 <small>(75 days)</small></td><td>77 <small>(62 days)</small></td></tr>
+        <tr><th scope="row">Dry, high under 85°F</th><td>83 <small>(27 days)</small></td><td>86 <small>(25 days)</small></td></tr>
+        <tr><th scope="row">Dry, 85 to 89°F</th><td>101 <small>(101 days)</small></td><td>99 <small>(91 days)</small></td></tr>
+        <tr><th scope="row">Dry, 90 to 94°F</th><td>110 <small>(165 days)</small></td><td>108 <small>(147 days)</small></td></tr>
+        <tr><th scope="row">Dry, 95°F and up</th><td>105 <small>(157 days)</small></td><td>105 <small>(127 days)</small></td></tr>
+      </tbody>
+    </table>
+    <p>Attendance peaks when temperatures reach the low 90s. Park also draws more on Saturdays than on Mondays, 167 swimmers against 130, and did in every summer from 2017 to 2025. July 4 is a Park holiday, with 224 swimmers against 142 on other July days, and Town shows no bump at all. And pools fill early. On 70% of the 66 full days with a time written down, all from 2024 and 2026, it happened before 3 PM.</p>
   </section>
 
   <section id="tuesdays">
-    <h2>Town Pool on Tuesdays</h2>
-    <p>Tuesday was Town’s busiest day in all three summers. The pool filled on 10 of 31 Tuesdays, with 4.9 guards scheduled on average. Other days had 4.5 to 4.8.</p>
+    <h2>Why Tuesdays are different</h2>
     <table>
       <thead><tr><th scope="col">Town Pool, 2024 to 2026</th><th scope="col">People a day</th><th scope="col">Guards</th><th scope="col">Days it filled</th></tr></thead>
       <tbody>
@@ -182,65 +288,103 @@ footer a{color:var(--muted)}
         <tr><th scope="row">Sunday</th><td>76</td><td>4.8</td><td>9 of 40</td></tr>
       </tbody>
     </table>
-    <p>The likely reason is Park. Since 2024 it has only been open in the mornings on Tuesdays, so by the afternoon Town is the one city pool open. Town is also closed on Mondays, and some people may just wait a day. The records can’t separate the two.</p>
-    <p>There is one other clue. On 6 weekend days since 2017, Park was closed and Town was open. I left out closings marked as weather, and the weather data shows almost no rain on these 6, but the records don’t say why Park closed on 5 of them. Town drew 145 people on average when my model expected 73. That’s only 6 days, all on weekends, but Town was busier than expected on every one. If Park has to close, I’d plan extra guards at Town.</p>
+    <p>This isn’t new. On June and July Tuesdays from 2017 to 2025, Town averaged 98 swimmers against 58 from Wednesday to Friday, and Tuesday came out ahead in all nine summers.</p>
+    <p>Park is most likely the reason. The records show it open on almost no Tuesdays through 2023, and since 2024 it has only been open in the morning, so by the afternoon Town is the one city pool open. Town is also closed on Mondays, and some people may just wait a day. The two explanations are confounded. Every Tuesday has both, so the records can’t separate them.</p>
+    <p>Park’s closings are the closest thing I have to a natural experiment. On 6 weekend days since 2017, Park was closed and Town was open. I left out closings marked as weather, and the weather data shows almost no rain on these 6, but the records don’t say why Park closed on 5 of them. Town drew 145 people on average when my model expected 73, and it was busier than expected on every one. It’s a small sample, and all of it is weekends. I’d still plan extra guards at Town any time Park has to close.</p>
   </section>
 
   <section id="crews">
-    <h2>Would different crews have covered more?</h2>
-    <p>On paper, yes. An extra guard doesn’t always let more people in. The limits I remember are 75 people with 4 guards, still 75 with 5, 100 with 6, and 125 with 7 or 8. Town had 5 guards on 104 of its 135 open days in 2025 and 2026, and the fifth guard bought more rest but no more room.</p>
-    <p>So I ran different crews through 2025 and 2026. The planner settings used only what was known two weeks before each day. A pool filled on 67 days, counting each pool on its own. A full day counts as covered if the crew was big enough for the higher limit: 6 guards at Town or 7 at Park.</p>
+    <h2>Evaluating alternative schedules</h2>
+    <p>The <a href="planner/">planner</a> suggests an afternoon crew for each pool, day by day, with the chance that the pool fills up. It has eight crew settings. Four are plain weekday rules. The others go by the chance of filling, and trade shifts against how many full days get a bigger crew. It hasn’t been used on a real schedule yet.</p>
+    <figure>
+      <a class="shot" href="planner/"><picture><source media="(max-width:560px)" srcset="planner-phone.png" width="780" height="1728"><img src="planner.png" alt="The planner for the week of June 7, 2027. Each row is a day, with a suggested crew, the chance of filling and the expected crowd at Town and Park" width="1440" height="1454" loading="lazy"></picture></a>
+      <figcaption>The week of June 7, 2027, with the crews I’d recommend. Blue marks a day that is more likely than usual to fill. What you type stays on your device.</figcaption>
+    </figure>
+    <p>To compare schedules I ran a backtest. Each one was replayed over the 258 open pool-days of 2025 and 2026, and the settings that use a chance of filling only saw what was known two weeks before each day. A pool filled on 67 of those days.</p>
+
+    <h3>What “covered” means</h3>
+    <p>A full day is covered if the crew on the schedule was big enough for the higher limit. The limits I remember are 50 people with 3 guards, 75 with 4 or 5, 100 with 6, and 125 with 7 or 8. So a covered day had at least 6 guards at Town or 7 at Park, and nothing else goes into it. It leaves out a few things that matter:</p>
+    <ul>
+      <li>It’s one yes or no for the whole day. Ten full minutes count the same as a full afternoon.</li>
+      <li>It counts guards on the schedule, whether or not they all showed up.</li>
+      <li>It can’t tell whether the bigger crew would have been enough. A pool can fill at 125 people too.</li>
+      <li>The headcounts written down on full days don’t always agree with my limits. At Park the count was above the limit for that day’s crew on 15 of 21 days in 2024, and below it on 17 of 21 in 2025.</li>
+    </ul>
+    <p>I read it as room on paper. It doesn’t count people served or people turned away.</p>
+
+    <h3>How each schedule did</h3>
     <table class="tight">
       <thead><tr><th scope="col">Crews</th><th scope="col">Guard shifts</th><th scope="col">Full days covered, of 67</th><th scope="col">More than the real schedule</th></tr></thead>
       <tbody>
         <tr><th scope="row">The real schedule</th><td>1,550</td><td>36</td><td></td></tr>
-        <tr><th scope="row">Always 4 at Town and 7 at Park</th><td>1,401</td><td>45</td><td>9 <small>(3 to 16)</small></td></tr>
+        <tr><th scope="row">Planner, Usual</th><td>1,476</td><td>44</td><td>8 <small>(−2 to 18)</small></td></tr>
         <tr><th scope="row">Planner, Save guards</th><td>1,411</td><td>44</td><td>8 <small>(0 to 16)</small></td></tr>
+        <tr><th scope="row">Always 4 at Town and 7 at Park</th><td>1,401</td><td>45</td><td>9 <small>(3 to 16)</small></td></tr>
         <tr class="here"><th scope="row">Tuesday rule: 4 at Town and 7 at Park, with 6 at Town on Tuesdays</th><td>1,443</td><td>51</td><td>15 <small>(8 to 23)</small></td></tr>
+        <tr class="here"><th scope="row">Tuesday rule with 5 at Town on the other days</th><td>1,557</td><td>51</td><td>15 <small>(8 to 23)</small></td></tr>
         <tr><th scope="row">Planner, Balanced</th><td>1,481</td><td>54</td><td>18 <small>(9 to 28)</small></td></tr>
-        <tr><th scope="row">The same rule, with 6 at Town on Sundays too</th><td>1,499</td><td>57</td><td>21 <small>(11 to 32)</small></td></tr>
+        <tr><th scope="row">Tuesday rule, with 6 at Town on Sundays too</th><td>1,499</td><td>57</td><td>21 <small>(11 to 32)</small></td></tr>
         <tr><th scope="row">Planner, Extra cover</th><td>1,583</td><td>64</td><td>28 <small>(15 to 43)</small></td></tr>
         <tr><th scope="row">Always 6 at Town and 7 at Park</th><td>1,671</td><td>67</td><td>31 <small>(17 to 46)</small></td></tr>
       </tbody>
     </table>
-    <p>The numbers in brackets are 95% ranges. There are only 31 weeks in this test, so I drew those weeks again at random 10,000 times to see how far a few busy ones could move the answer. Every plan but Save guards stays ahead of the real schedule. How far ahead is less settled: the Tuesday rule covered 11 more full days in 2025 and only 4 more in 2026.</p>
-    <p>The rule is short enough to write on a whiteboard, and it took 107 fewer shifts than the real schedule (range 78 to 136). Balanced covers 3 more days than the rule does and uses 38 more shifts, but that gap runs from 0 to 6, so I wouldn’t call it better. I should say that I picked the rule after seeing all three summers, though Tuesday was already the day Town filled most in 2024.</p>
-    <p>Covered means a higher limit on paper. I can’t show that fewer people would have been turned away.</p>
-    <p>You can change the crews yourself and see which full days they would have covered.</p>
+    <p>The brackets are 95% confidence intervals from a block bootstrap. Days in the same week share weather and crowds, so I resampled whole weeks, all 31 of them, 10,000 times. For Usual and Save guards the gain could be luck. The rest stay ahead of the real schedule, though how far ahead is less settled: the Tuesday rule covered 11 more full days in 2025 and only 4 more in 2026.</p>
+    <p>The Tuesday rule is short enough to write on a whiteboard, and it took 107 fewer shifts than the real schedule (interval 78 to 136). Balanced covers 3 more days with 38 more shifts, but that gap runs from 0 to 6, so I wouldn’t call it better.</p>
     <a class="open" href="replay/">Replay a summer with your own crews →</a>
 
-    <h3>If I’m wrong about the limits</h3>
-    <p>All of this rests on the guard limits, and the city hasn’t confirmed any of them. So I changed one at a time and counted the 67 full days again. More room means the plan’s crew would have allowed more people in than the real crew did that day.</p>
+    <h3>Checking the rule for hindsight</h3>
+    <p>I picked the Tuesday rule after seeing all three summers, and a rule picked because it scored well will score well. That’s post-selection bias, so I tested the choice itself.</p>
+    <p>First I let each summer use only the ones before it: find the weekday that had filled most at Town so far, and give that day 6 guards.</p>
     <table class="tight">
-      <thead><tr><td></td><th scope="colgroup" colspan="2">Tuesday rule</th><th scope="colgroup" colspan="2">Balanced</th></tr>
-      <tr><th scope="col">If this is true</th><th scope="col">More room</th><th scope="col">Less room</th><th scope="col">More room</th><th scope="col">Less room</th></tr></thead>
+      <thead><tr><th scope="col">Summer</th><th scope="col">Day it picks</th><th scope="col">Full days</th><th scope="col">Real schedule covered</th><th scope="col">Rule covers</th></tr></thead>
       <tbody>
-        <tr><th scope="row">The limits are as I remember them</th><td>15</td><td>0</td><td>18</td><td>0</td></tr>
-        <tr><th scope="row">Every limit is 10 people lower, or 10 higher</th><td>15</td><td>0</td><td>18</td><td>0</td></tr>
-        <tr><th scope="row">6 guards at Town only allow 85</th><td>15</td><td>0</td><td>18</td><td>0</td></tr>
-        <tr><th scope="row">7 or 8 guards at Park only allow 100</th><td>7</td><td>0</td><td>10</td><td>0</td></tr>
-        <tr class="here"><th scope="row">4 guards at Town only allow 50</th><td>15</td><td>12</td><td>18</td><td>10</td></tr>
+        <tr><th scope="row">2024</th><td>Tuesday</td><td>31</td><td>0</td><td>25</td></tr>
+        <tr><th scope="row">2025</th><td>Tuesday</td><td>32</td><td>15</td><td>26</td></tr>
+        <tr><th scope="row">2026</th><td>Tuesday</td><td>35</td><td>21</td><td>25</td></tr>
       </tbody>
     </table>
-    <p>The last row is the one that would sink it. Both plans put 4 guards at Town on most days, where the real schedule usually had 5. If 4 only allowed 50 people, the Tuesday rule would leave Town with less room on 12 of its 22 full days, and on 19 of the 32 that came close. I’m certain from working there that 4 and 5 guards both allowed 75, and the headcount was exactly 75 on 5 of the 6 full days that had 4 guards scheduled and a count written down.</p>
-    <p>Park is the one I’m not sure about. With 7 or 8 guards it may have been 125 or 100. If it was 100, about half of the gain goes away, but no full day ends up with less room.</p>
+    <p>It lands on Tuesday every time. The notes about filling start in 2023, so the first pick rests on a single summer.</p>
+    <p>Then I widened the interval to pay for the search. There are 64 ways to choose which days Town gets 6 guards, and an interval that holds for all 64 at once puts the Tuesday rule 5 to 25 full days ahead of the real schedule, where the ordinary one says 8 to 23. If Park’s days can vary too, there are 4,096 rules and it widens to 1 to 29. It stays above zero both times.</p>
+    <p>Neither check covers the idea itself. I settled on these crew sizes, and on trying weekday rules at all, with the data already in front of me. Only a summer I haven’t seen can test that.</p>
 
-    <h3>What it would cost</h3>
-    <p>The city’s <a href="https://fbgtx.org/DocumentCenter/View/8481" target="_blank" rel="noopener">lifeguard job description</a> says pay starts at $20 an hour, and in 2025 the pools were <a href="https://fbgtx.org/CivicAlerts.asp?AID=912" target="_blank" rel="noopener">open from 1 to 6:30 PM</a>. That makes an afternoon shift about $110. At that price the Tuesday rule would have cost about $11,800 less than the real schedule over two summers (range $8,600 to $15,000). Extra cover comes out about $3,600 more, but that one could be anywhere from $300 less to $7,900 more.</p>
-    <figure>
-      <div class="plot">
-      <p id="cost-says" hidden>A chart of full days covered against guard cost for each crew in the table above. The Tuesday rule covers 51 of 67 full days for about $11,800 less than the real schedule, which covered 36. Balanced covers 54. Extra cover reaches 64 for about $3,600 more.</p>
-      <svg class="wide" viewBox="0 0 672 336" role="img" aria-labelledby="cost-says"><text class="head" x="0" y="14">Full days covered, of 67</text><line class="grid" x1="34" x2="660" y1="284.0" y2="284.0"/><text class="tick" x="26" y="288.0" text-anchor="end">0</text><line class="grid" x1="34" x2="660" y1="212.6" y2="212.6"/><text class="tick" x="26" y="216.6" text-anchor="end">20</text><line class="grid" x1="34" x2="660" y1="141.1" y2="141.1"/><text class="tick" x="26" y="145.1" text-anchor="end">40</text><line class="grid" x1="34" x2="660" y1="69.7" y2="69.7"/><text class="tick" x="26" y="73.7" text-anchor="end">60</text><text class="tick" x="47.8" y="306" text-anchor="middle">$30,000 less</text><text class="tick" x="185.3" y="306" text-anchor="middle">$20,000 less</text><text class="tick" x="322.9" y="306" text-anchor="middle">$10,000 less</text><text class="tick" x="460.5" y="306" text-anchor="middle">Same cost</text><text class="tick" x="598.1" y="306" text-anchor="middle">$10,000 more</text><text class="tick" x="347.0" y="330" text-anchor="middle">Guard cost over two summers, next to the real schedule</text><polyline class="curve" points="48.9,284.0 64.0,262.6 79.1,248.3 92.7,234.0 107.9,219.7 123.0,198.3 136.6,187.6 153.3,166.1 168.4,162.6 183.6,155.4 198.7,144.7 212.3,141.1 227.4,130.4 242.6,116.1 256.2,116.1 271.3,112.6 286.5,105.4 301.6,101.9 316.7,98.3 330.4,98.3 347.0,98.3 362.1,84.0 375.8,80.4 390.9,80.4 406.0,73.3 421.2,73.3 436.3,69.7 449.9,66.1 465.0,62.6 480.2,59.0 493.8,59.0 508.9,59.0 524.1,55.4 539.2,55.4 555.9,55.4 569.5,48.3 584.6,44.7 599.7,44.7 613.4,44.7 628.5,44.7 643.6,44.7"/><text class="tick" x="119.9" y="225.7">The line is my model at any budget</text><g><title>4 at Town, 7 at Park: 45 full days covered, 1,401 shifts, about $16,390 less</title><circle class="other" cx="235.0" cy="123.3" r="4.5"/><circle class="reach" cx="235.0" cy="123.3" r="13"/></g><text class="tick halo" x="244.0" y="141.3" text-anchor="start">4 at Town, 7 at Park</text><g><title>Save guards: 44 full days covered, 1,411 shifts, about $15,290 less</title><circle class="other" cx="250.1" cy="126.9" r="4.5"/><circle class="reach" cx="250.1" cy="126.9" r="13"/></g><g><title>Balanced: 54 full days covered, 1,481 shifts, about $7,590 less</title><circle class="other" cx="356.1" cy="91.1" r="4.5"/><circle class="reach" cx="356.1" cy="91.1" r="13"/></g><text class="val halo" x="365.1" y="109.1" text-anchor="start"><tspan class="name">Balanced</tspan> 54</text><g><title>Extra cover: 64 full days covered, 1,583 shifts, about $3,630 more</title><circle class="other" cx="510.4" cy="55.4" r="4.5"/><circle class="reach" cx="510.4" cy="55.4" r="13"/></g><text class="val halo" x="501.4" y="46.4" text-anchor="end"><tspan class="name">Extra cover</tspan> 64</text><g><title>6 at Town, 7 at Park: 67 full days covered, 1,671 shifts, about $13,310 more</title><circle class="other" cx="643.6" cy="44.7" r="4.5"/><circle class="reach" cx="643.6" cy="44.7" r="13"/></g><text class="tick halo" x="634.6" y="35.7" text-anchor="end">6 at Town, 7 at Park</text><g><title>Real schedule: 36 full days covered, 1,550 shifts</title><circle class="real" cx="460.5" cy="155.4" r="5.5"/><circle class="reach" cx="460.5" cy="155.4" r="13"/></g><text class="val halo" x="460.5" y="179.4" text-anchor="middle"><tspan class="name">Real schedule</tspan> 36</text><g><title>Tuesday rule: 51 full days covered, 1,443 shifts, about $11,770 less</title><circle class="rule" cx="298.6" cy="101.9" r="5.5"/><circle class="reach" cx="298.6" cy="101.9" r="13"/></g><text class="val halo" x="289.6" y="92.9" text-anchor="end"><tspan class="name">Tuesday rule</tspan> 51</text></svg>
-    <svg class="narrow" viewBox="0 0 358 336" role="img" aria-labelledby="cost-says"><text class="head" x="0" y="14">Full days covered, of 67</text><line class="grid" x1="34" x2="346" y1="284.0" y2="284.0"/><text class="tick" x="26" y="288.0" text-anchor="end">0</text><line class="grid" x1="34" x2="346" y1="212.6" y2="212.6"/><text class="tick" x="26" y="216.6" text-anchor="end">20</text><line class="grid" x1="34" x2="346" y1="141.1" y2="141.1"/><text class="tick" x="26" y="145.1" text-anchor="end">40</text><line class="grid" x1="34" x2="346" y1="69.7" y2="69.7"/><text class="tick" x="26" y="73.7" text-anchor="end">60</text><text class="tick" x="109.4" y="306" text-anchor="middle">$20,000 less</text><text class="tick" x="246.6" y="306" text-anchor="middle">Same cost</text><text class="tick" x="190.0" y="330" text-anchor="middle">Guard cost over two summers, next to the real schedule</text><polyline class="curve" points="41.4,284.0 48.9,262.6 56.5,248.3 63.3,234.0 70.8,219.7 78.4,198.3 85.2,187.6 93.5,166.1 101.0,162.6 108.5,155.4 116.1,144.7 122.9,141.1 130.4,130.4 138.0,116.1 144.7,116.1 152.3,112.6 159.8,105.4 167.4,101.9 174.9,98.3 181.7,98.3 190.0,98.3 197.5,84.0 204.3,80.4 211.9,80.4 219.4,73.3 227.0,73.3 234.5,69.7 241.3,66.1 248.8,62.6 256.4,59.0 263.2,59.0 270.7,59.0 278.3,55.4 285.8,55.4 294.1,55.4 300.9,48.3 308.4,44.7 316.0,44.7 322.8,44.7 330.3,44.7 337.8,44.7"/><text class="tick" x="82.8" y="225.7">The line is my model at any budget</text><g><title>4 at Town, 7 at Park: 45 full days covered, 1,401 shifts, about $16,390 less</title><circle class="other" cx="134.2" cy="123.3" r="4.5"/><circle class="reach" cx="134.2" cy="123.3" r="13"/></g><g><title>Save guards: 44 full days covered, 1,411 shifts, about $15,290 less</title><circle class="other" cx="141.7" cy="126.9" r="4.5"/><circle class="reach" cx="141.7" cy="126.9" r="13"/></g><g><title>Balanced: 54 full days covered, 1,481 shifts, about $7,590 less</title><circle class="other" cx="194.5" cy="91.1" r="4.5"/><circle class="reach" cx="194.5" cy="91.1" r="13"/></g><text class="val halo" x="203.5" y="109.1" text-anchor="start"><tspan class="name">Balanced</tspan> 54</text><g><title>Extra cover: 64 full days covered, 1,583 shifts, about $3,630 more</title><circle class="other" cx="271.5" cy="55.4" r="4.5"/><circle class="reach" cx="271.5" cy="55.4" r="13"/></g><text class="val halo" x="262.5" y="46.4" text-anchor="end"><tspan class="name">Extra cover</tspan> 64</text><g><title>6 at Town, 7 at Park: 67 full days covered, 1,671 shifts, about $13,310 more</title><circle class="other" cx="337.8" cy="44.7" r="4.5"/><circle class="reach" cx="337.8" cy="44.7" r="13"/></g><g><title>Real schedule: 36 full days covered, 1,550 shifts</title><circle class="real" cx="246.6" cy="155.4" r="5.5"/><circle class="reach" cx="246.6" cy="155.4" r="13"/></g><text class="val halo" x="246.6" y="179.4" text-anchor="middle"><tspan class="name">Real schedule</tspan> 36</text><g><title>Tuesday rule: 51 full days covered, 1,443 shifts, about $11,770 less</title><circle class="rule" cx="165.9" cy="101.9" r="5.5"/><circle class="reach" cx="165.9" cy="101.9" r="13"/></g><text class="val halo" x="156.9" y="92.9" text-anchor="end"><tspan class="name">Tuesday rule</tspan> 51</text></svg>
-      </div>
-      <figcaption>All 258 open days of 2025 and 2026. Each dot is a row in the first table of this section. The line is my model with any number of shifts to spend, placed anywhere in the summer. The job description has no date and real shifts may run longer, so the dollars are rough. They price the schedule, not hours worked, and it isn’t money the city saved.</figcaption>
-    </figure>
-    <p>Going from Balanced to Extra cover works out to about $1,100 for each extra full day covered, with a wide range of $600 to $3,800. The higher limit lets in 25 more people at once, and <a href="https://www.fbgtx.org/762/Swimming-Pools" target="_blank" rel="noopener">admission is $2</a>, so the reason to do it is safety and service, not ticket money.</p>
-
-    <h3>Why my model wins one test and not the other</h3>
-    <p>The line in that chart makes my model look good. With the 1,550 shifts the city really used, it covers 62 full days. But when I gave it the same number of shifts the real schedule had <em>each week</em>, it covered 55, and going by the usual crowd for the weekday covered 56. Both are true. They answer different questions.</p>
+    <h3>Breaks, workload and spare guards</h3>
+    <p>The Tuesday rule saves shifts by dropping the fifth guard at Town, and that comes out of everyone’s rest. The records don’t show breaks or sick calls, so I worked these out from the limits, with one guard watching for every 25 people and everyone taking turns.</p>
     <table class="tight">
-      <thead><tr><th scope="col">Full days covered with 1,550 shifts, by how the days are picked</th><th scope="col">Spent anywhere in the summer</th><th scope="col">Same number each week as the real schedule</th></tr></thead>
+      <thead><tr><td></td><th scope="col">Real</th><th scope="col">Tuesday rule</th><th scope="col">With 5 at Town</th><th scope="col">Balanced</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Full days covered, of 67</th><td>36</td><td>51</td><td>51</td><td>54</td></tr>
+        <tr><th scope="row">Days when one sick call lowers the limit, of 258</th><td>102</td><td>258</td><td>144</td><td>258</td></tr>
+        <tr><th scope="row">Minutes off the stand in an hour, Town</th><td>23</td><td>16</td><td>23</td><td>17</td></tr>
+        <tr><th scope="row">Minutes off the stand in an hour, Park</th><td>20</td><td>17</td><td>17</td><td>17</td></tr>
+        <tr><th scope="row">Visitors per guard at Town, Tuesdays</th><td>24</td><td>20</td><td>20</td><td>20</td></tr>
+        <tr><th scope="row">Visitors per guard at Town, other days</th><td>17</td><td>20</td><td>16</td><td>19</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Minutes off are for a pool at its limit. Visitors are the whole day’s count, which is the closest the records get to workload.</p>
+    <p>With 4 guards covering 3 stands, everyone gets about 15 minutes off in an hour and has to watch for 60 minutes in a row, which is the most the <a href="https://www.fbgtx.org/762/Swimming-Pools" target="_blank" rel="noopener">city’s pool page</a> allows. A fifth guard raises that to 24. A sick call is the bigger problem. Under the Tuesday rule every crew is the smallest one for its limit, so there’s never a spare. Lose one of the 4 at Town and the limit drops from 75 to 50.</p>
+    <p>Keeping 5 at Town on the other days covers the same 51 full days. It takes 7 more shifts than the real schedule over two summers, and gives Town a spare guard every day but Tuesday. Park still wouldn’t have one, because 7 guards is the fewest that gets it to 125.</p>
+    <p>Bigger crews also need people to fill them. From 2024 to 2026 there were 56 afternoons when a pool filled without the guards for the higher limit. On 43 of them the schedule still had enough guards with a blank that day, even after taking out everyone who worked that morning. A blank only means nothing was written down, so some of them may not have been free.</p>
+
+    <h3>Sensitivity to the guard limits</h3>
+    <p>The city hasn’t confirmed any of the limits, so I changed one at a time and scored the 67 full days again. More room means the plan’s crew would have allowed more people in than the real crew did that day.</p>
+    <table class="tight">
+      <thead><tr><td></td><th scope="colgroup" colspan="2">Tuesday rule</th><th scope="colgroup" colspan="2">With 5 at Town</th></tr>
+      <tr><th scope="col">If this is true</th><th scope="col">More room</th><th scope="col">Less room</th><th scope="col">More room</th><th scope="col">Less room</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The limits are as I remember them</th><td>15</td><td>0</td><td>15</td><td>0</td></tr>
+        <tr><th scope="row">Every limit is 10 people lower, or 10 higher</th><td>15</td><td>0</td><td>15</td><td>0</td></tr>
+        <tr><th scope="row">6 guards at Town only allow 85</th><td>15</td><td>0</td><td>15</td><td>0</td></tr>
+        <tr><th scope="row">7 or 8 guards at Park only allow 100</th><td>7</td><td>0</td><td>7</td><td>0</td></tr>
+        <tr class="here"><th scope="row">4 guards at Town only allow 50</th><td>15</td><td>12</td><td>19</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <p>The assumption about four guards at Town has the largest effect on my recommendation. If 4 only allowed 50 people, the Tuesday rule would leave Town with less room on 12 of its 22 full days, and on 19 of the 32 that came close. I’m certain from working there that 4 and 5 guards both allowed 75, and the headcount was exactly 75 on 5 of the 6 full days that had 4 guards scheduled and a count written down. Keeping 5 at Town avoids the question. In every row of the table, no full day ends up with less room.</p>
+    <p>I’m less sure about Park. With 7 or 8 guards it may have been 125 or 100. At 100, about half of the gain goes away.</p>
+
+    <h3>Crew sizes matter more than my model</h3>
+    <p>I gave every method the same 1,550 shifts the city really used and let it choose which days got the bigger crews.</p>
+    <table class="tight">
+      <thead><tr><th scope="col">Full days covered, by how the days are picked</th><th scope="col">Shifts spent anywhere in the summer</th><th scope="col">Same number each week as the real schedule</th></tr></thead>
       <tbody>
         <tr><th scope="row">At random</th><td>57</td><td>52</td></tr>
         <tr><th scope="row">By the usual crowd for that weekday</th><td>56</td><td>56</td></tr>
@@ -249,59 +393,106 @@ footer a{color:var(--muted)}
         <tr><th scope="row">Knowing which days would fill</th><td>67</td><td>63</td></tr>
       </tbody>
     </table>
-    <p>The first column can take guards from a slow week and give them to a busy one. The second can’t. In the week of June 7, 2026 the pools filled 10 times, and the schedule was 7 shifts short of the bigger crews every day, so even a perfect forecast would have missed some. In the last 3 weeks of August 2025, when only Town was open and only on weekends, there were enough shifts for the bigger crew every day, and nothing filled.</p>
-    <p>Within one week the days look a lot alike two weeks ahead, except for the weekday, and a weekday rule already knows that. Against the best weekday method, my model was 3 ahead with the whole summer to spend (range 0 to 6 ahead) and 1 behind week by week (range 0 to 3 behind). The first column is also generous to the model, because it ranks a whole summer at once and nobody has every estimate in May.</p>
-    <p>Guards get scheduled a week at a time, so the second column is the one to go by. My model doesn’t place the bigger crews better than the weekday does. What beats the real schedule in every row is the crew sizes, even with the days picked at random. Where the model does help is the headcount the day before.</p>
+    <p>Even random days beat the real schedule’s 36, so most of the gain is in the crew sizes. My model leads when it can take guards from a slow week and give them to a busy one, but guards get scheduled a week at a time, and under that constraint it’s 1 behind the best weekday method (interval 0 to 3 behind). Two weeks ahead, the days within a week look a lot alike except for the weekday, and a weekday rule already knows that.</p>
+    <p>The weekly budget matters too. In the week of June 7, 2026 the pools filled 10 times, and the schedule was 7 shifts short of what it would take to run the bigger crews every day, so even a perfect forecast would have missed some. In the last 3 weeks of August 2025, when only Town was open and only on weekends, there were enough shifts for the bigger crew every day, and nothing filled.</p>
+  </section>
+
+  <section id="cost">
+    <h2>The cost of additional capacity</h2>
+    <p>An afternoon shift costs about $110. That’s the $20 an hour starting pay in the city’s <a href="https://fbgtx.org/DocumentCenter/View/8481" target="_blank" rel="noopener">lifeguard job description</a> times the 5.5 hours the pools were <a href="https://fbgtx.org/CivicAlerts.asp?AID=912" target="_blank" rel="noopener">open each afternoon</a> in 2025, with nothing added for payroll taxes. You can <a href="replay/">change all three</a> in the replay.</p>
+    <figure>
+      <div class="plot">
+      <p id="cost-says" hidden>A chart of full days covered against guard cost for each crew in the table above. The Tuesday rule covers 51 of 67 full days for about $11,800 less than the real schedule, which covered 36. Balanced covers 54. Extra cover reaches 64 for about $3,600 more.</p>
+      <svg class="wide" viewBox="0 0 672 336" role="img" aria-labelledby="cost-says"><text class="head" x="0" y="14">Full days covered, of 67</text><line class="grid" x1="34" x2="660" y1="284.0" y2="284.0"/><text class="tick" x="26" y="288.0" text-anchor="end">0</text><line class="grid" x1="34" x2="660" y1="212.6" y2="212.6"/><text class="tick" x="26" y="216.6" text-anchor="end">20</text><line class="grid" x1="34" x2="660" y1="141.1" y2="141.1"/><text class="tick" x="26" y="145.1" text-anchor="end">40</text><line class="grid" x1="34" x2="660" y1="69.7" y2="69.7"/><text class="tick" x="26" y="73.7" text-anchor="end">60</text><text class="tick" x="47.8" y="306" text-anchor="middle">$30,000 less</text><text class="tick" x="185.3" y="306" text-anchor="middle">$20,000 less</text><text class="tick" x="322.9" y="306" text-anchor="middle">$10,000 less</text><text class="tick" x="460.5" y="306" text-anchor="middle">Same cost</text><text class="tick" x="598.1" y="306" text-anchor="middle">$10,000 more</text><text class="tick" x="347.0" y="330" text-anchor="middle">Guard cost over two summers, next to the real schedule</text><polyline class="curve" points="48.9,284.0 64.0,262.6 79.1,248.3 92.7,234.0 107.9,219.7 123.0,198.3 136.6,187.6 153.3,166.1 168.4,162.6 183.6,155.4 198.7,144.7 212.3,141.1 227.4,130.4 242.6,116.1 256.2,116.1 271.3,112.6 286.5,105.4 301.6,101.9 316.7,98.3 330.4,98.3 347.0,98.3 362.1,84.0 375.8,80.4 390.9,80.4 406.0,73.3 421.2,73.3 436.3,69.7 449.9,66.1 465.0,62.6 480.2,59.0 493.8,59.0 508.9,59.0 524.1,55.4 539.2,55.4 555.9,55.4 569.5,48.3 584.6,44.7 599.7,44.7 613.4,44.7 628.5,44.7 643.6,44.7"/><text class="tick" x="119.9" y="225.7">The line is my model at any budget</text><g><title>4 at Town, 7 at Park: 45 full days covered, 1,401 shifts, about $16,390 less</title><circle class="other" cx="235.0" cy="123.3" r="4.5"/><circle class="reach" cx="235.0" cy="123.3" r="13"/></g><text class="tick halo" x="226.0" y="114.3" text-anchor="end">4 at Town, 7 at Park</text><g><title>Save guards: 44 full days covered, 1,411 shifts, about $15,290 less</title><circle class="other" cx="250.1" cy="126.9" r="4.5"/><circle class="reach" cx="250.1" cy="126.9" r="13"/></g><text class="tick halo" x="259.1" y="144.9" text-anchor="start">Save guards</text><g><title>Balanced: 54 full days covered, 1,481 shifts, about $7,590 less</title><circle class="other" cx="356.1" cy="91.1" r="4.5"/><circle class="reach" cx="356.1" cy="91.1" r="13"/></g><text class="val halo" x="365.1" y="109.1" text-anchor="start"><tspan class="name">Balanced</tspan> 54</text><g><title>Extra cover: 64 full days covered, 1,583 shifts, about $3,630 more</title><circle class="other" cx="510.4" cy="55.4" r="4.5"/><circle class="reach" cx="510.4" cy="55.4" r="13"/></g><text class="val halo" x="501.4" y="46.4" text-anchor="end"><tspan class="name">Extra cover</tspan> 64</text><g><title>6 at Town, 7 at Park: 67 full days covered, 1,671 shifts, about $13,310 more</title><circle class="other" cx="643.6" cy="44.7" r="4.5"/><circle class="reach" cx="643.6" cy="44.7" r="13"/></g><text class="tick halo" x="634.6" y="35.7" text-anchor="end">6 at Town, 7 at Park</text><g><title>Tuesdays and Sundays: 57 full days covered, 1,499 shifts, about $5,610 less</title><circle class="other" cx="383.3" cy="80.4" r="4.5"/><circle class="reach" cx="383.3" cy="80.4" r="13"/></g><text class="tick halo" x="374.3" y="71.4" text-anchor="end">Tuesdays and Sundays</text><g><title>Usual: 44 full days covered, 1,476 shifts, about $8,140 less</title><circle class="other" cx="348.5" cy="126.9" r="4.5"/><circle class="reach" cx="348.5" cy="126.9" r="13"/></g><text class="tick halo" x="348.5" y="150.9" text-anchor="middle">Usual</text><g><title>Real schedule: 36 full days covered, 1,550 shifts</title><circle class="real" cx="460.5" cy="155.4" r="5.5"/><circle class="reach" cx="460.5" cy="155.4" r="13"/></g><text class="val halo" x="460.5" y="179.4" text-anchor="middle"><tspan class="name">Real schedule</tspan> 36</text><g><title>Tuesday rule: 51 full days covered, 1,443 shifts, about $11,770 less</title><circle class="rule" cx="298.6" cy="101.9" r="5.5"/><circle class="reach" cx="298.6" cy="101.9" r="13"/></g><text class="val halo" x="289.6" y="92.9" text-anchor="end"><tspan class="name">Tuesday rule</tspan> 51</text><g><title>With 5 at Town: 51 full days covered, 1,557 shifts, about $770 more</title><circle class="rule" cx="471.1" cy="101.9" r="5.5"/><circle class="reach" cx="471.1" cy="101.9" r="13"/></g><text class="val halo" x="480.1" y="119.9" text-anchor="start"><tspan class="name">With 5 at Town</tspan> 51</text></svg>
+    <svg class="narrow" viewBox="0 0 358 336" role="img" aria-labelledby="cost-says"><text class="head" x="0" y="14">Full days covered, of 67</text><line class="grid" x1="34" x2="346" y1="284.0" y2="284.0"/><text class="tick" x="26" y="288.0" text-anchor="end">0</text><line class="grid" x1="34" x2="346" y1="212.6" y2="212.6"/><text class="tick" x="26" y="216.6" text-anchor="end">20</text><line class="grid" x1="34" x2="346" y1="141.1" y2="141.1"/><text class="tick" x="26" y="145.1" text-anchor="end">40</text><line class="grid" x1="34" x2="346" y1="69.7" y2="69.7"/><text class="tick" x="26" y="73.7" text-anchor="end">60</text><text class="tick" x="109.4" y="306" text-anchor="middle">$20,000 less</text><text class="tick" x="246.6" y="306" text-anchor="middle">Same cost</text><text class="tick" x="190.0" y="330" text-anchor="middle">Guard cost over two summers, next to the real schedule</text><polyline class="curve" points="41.4,284.0 48.9,262.6 56.5,248.3 63.3,234.0 70.8,219.7 78.4,198.3 85.2,187.6 93.5,166.1 101.0,162.6 108.5,155.4 116.1,144.7 122.9,141.1 130.4,130.4 138.0,116.1 144.7,116.1 152.3,112.6 159.8,105.4 167.4,101.9 174.9,98.3 181.7,98.3 190.0,98.3 197.5,84.0 204.3,80.4 211.9,80.4 219.4,73.3 227.0,73.3 234.5,69.7 241.3,66.1 248.8,62.6 256.4,59.0 263.2,59.0 270.7,59.0 278.3,55.4 285.8,55.4 294.1,55.4 300.9,48.3 308.4,44.7 316.0,44.7 322.8,44.7 330.3,44.7 337.8,44.7"/><text class="tick" x="82.8" y="225.7">The line is my model at any budget</text><g><title>4 at Town, 7 at Park: 45 full days covered, 1,401 shifts, about $16,390 less</title><circle class="other" cx="134.2" cy="123.3" r="4.5"/><circle class="reach" cx="134.2" cy="123.3" r="13"/></g><g><title>Save guards: 44 full days covered, 1,411 shifts, about $15,290 less</title><circle class="other" cx="141.7" cy="126.9" r="4.5"/><circle class="reach" cx="141.7" cy="126.9" r="13"/></g><g><title>Balanced: 54 full days covered, 1,481 shifts, about $7,590 less</title><circle class="other" cx="194.5" cy="91.1" r="4.5"/><circle class="reach" cx="194.5" cy="91.1" r="13"/></g><text class="val halo" x="203.5" y="109.1" text-anchor="start"><tspan class="name">Balanced</tspan> 54</text><g><title>Extra cover: 64 full days covered, 1,583 shifts, about $3,630 more</title><circle class="other" cx="271.5" cy="55.4" r="4.5"/><circle class="reach" cx="271.5" cy="55.4" r="13"/></g><text class="val halo" x="262.5" y="46.4" text-anchor="end"><tspan class="name">Extra cover</tspan> 64</text><g><title>6 at Town, 7 at Park: 67 full days covered, 1,671 shifts, about $13,310 more</title><circle class="other" cx="337.8" cy="44.7" r="4.5"/><circle class="reach" cx="337.8" cy="44.7" r="13"/></g><g><title>Tuesdays and Sundays: 57 full days covered, 1,499 shifts, about $5,610 less</title><circle class="other" cx="208.1" cy="80.4" r="4.5"/><circle class="reach" cx="208.1" cy="80.4" r="13"/></g><g><title>Usual: 44 full days covered, 1,476 shifts, about $8,140 less</title><circle class="other" cx="190.8" cy="126.9" r="4.5"/><circle class="reach" cx="190.8" cy="126.9" r="13"/></g><g><title>Real schedule: 36 full days covered, 1,550 shifts</title><circle class="real" cx="246.6" cy="155.4" r="5.5"/><circle class="reach" cx="246.6" cy="155.4" r="13"/></g><text class="val halo" x="246.6" y="179.4" text-anchor="middle"><tspan class="name">Real schedule</tspan> 36</text><g><title>Tuesday rule: 51 full days covered, 1,443 shifts, about $11,770 less</title><circle class="rule" cx="165.9" cy="101.9" r="5.5"/><circle class="reach" cx="165.9" cy="101.9" r="13"/></g><text class="val halo" x="156.9" y="92.9" text-anchor="end"><tspan class="name">Tuesday rule</tspan> 51</text><g><title>With 5 at Town: 51 full days covered, 1,557 shifts, about $770 more</title><circle class="rule" cx="251.9" cy="101.9" r="5.5"/><circle class="reach" cx="251.9" cy="101.9" r="13"/></g><text class="val halo" x="260.9" y="119.9" text-anchor="start"><tspan class="name">With 5 at Town</tspan> 51</text></svg>
+      </div>
+      <figcaption>All 258 open days of 2025 and 2026. Each dot is a schedule from the table of results above. The line is my model with any number of shifts to spend, placed anywhere in the summer. The job description has no date and real shifts may run longer, so the dollars are rough. They price the schedule, not hours worked, and it isn’t money the city saved.</figcaption>
+    </figure>
+    <p>At that price the Tuesday rule would have cost about $11,800 less than the real schedule over two summers (95% interval $8,600 to $15,000). Keeping 5 at Town gives that back and ends up about $770 more. Extra cover comes out about $3,600 more, with an interval that runs from $300 less to $7,900 more.</p>
+    <p>The marginal cost is the more useful number. Going from Balanced to Extra cover works out to about $1,100 for each additional full day covered, with an interval of $600 to $3,800. What that buys is room for 25 more people at once, and <a href="https://www.fbgtx.org/762/Swimming-Pools" target="_blank" rel="noopener">admission is $2</a>, so tickets wouldn’t pay for it. The case for it is safety and service.</p>
   </section>
 
   <section id="forecast">
-    <h2>Two weeks out, my model barely beats an average</h2>
-    <p>I predicted all 258 open days of 2025 and 2026 using only what was known at the time. This is how many people each method was off by.</p>
+    <h2>Forecasting attendance</h2>
+    <p>Each pool has its own Poisson regression, a model made for counts. It works on a log scale, so effects multiply: a rainy Saturday is the Saturday effect times the rain effect.</p>
+    <pre class="math"><code>log(expected swimmers) = weekday + time of season + time of season²
+                       + July 4 + other holidays + other pool closed
+                       + temperature + rain + cloud   <i>(day before only)</i></code></pre>
+    <p>Older summers count for less, and a ridge penalty pulls small effects toward zero so the model doesn’t chase noise. A separate logistic regression turns the expected crowd into the chance that a pool fills.</p>
+    <p>I scored it with a rolling-origin evaluation. For each of the 258 open days in 2025 and 2026, the model was fit again on only what was known at the time, then asked about that day. The score is mean absolute error, which is how many people it was off by on average. The baseline to beat is the usual count for that weekday.</p>
     <table>
-      <thead><tr><th scope="col">People off per day, on average</th><th scope="col">All days</th><th scope="col">Busiest 15% of days</th></tr></thead>
+      <thead><tr><th scope="col">Mean absolute error, people per day</th><th scope="col">All days</th><th scope="col">Busiest 15% of days</th></tr></thead>
       <tbody>
         <tr><th scope="row">Usual count for that weekday</th><td>32.9</td><td>67.1</td></tr>
         <tr><th scope="row">My model, two weeks ahead</th><td>32.3</td><td>51.9</td></tr>
         <tr><th scope="row">My model, the day before</th><td>26.8</td><td>49.9</td></tr>
       </tbody>
     </table>
-    <p>Over all days, the two-week gain is small enough to be luck. The model is more useful on busy days, and again the day before, once the National Weather Service forecast is in. Even then it guesses about 45 people too low on the busiest days, so the planner also shows a higher “if busy” number for each day.</p>
-    <h3>My first scores were too kind</h3>
-    <p>I had picked the model’s settings on 2021 to 2025 and then reported 2025 as a test. The chance of filling also used the size of the group that showed up, which nobody has two weeks ahead. I rebuilt the test so each day only sees what came before it. The day-before miss for 2026 went from 25.4 to 26.2, and those stricter scores are the ones on this page.</p>
-    <h3>Looking for what I missed</h3>
-    <p>I checked 28 other things against the model’s misses, including paydays, hot streaks, the county fair, and whether school was in session. I added the likeliest ones to the model, and none took more than 0.3 people a day off the miss in the years I used to choose. Both pools do tend to miss in the same direction on the same day, so part of what’s missing is probably something the whole town shares.</p>
-    <p>What I’d want next is a headcount every hour. The records only have a total for the day, so I can’t see how many people are inside at once. In December 2026 I saved predictions for summer 2027, and <a href="/pools/2027/">this page</a> is where I’ll score them.</p>
+    <p>Two weeks out, my model barely beats an average. The gain is 0.6 people a day and the 95% interval runs from 1.3 worse to 2.6 better, so it could be luck. The day before, with a National Weather Service forecast, the gain is 6.1 (3.2 to 9.1). Even then it guesses about 45 people too low on the busiest days, which is why the planner also shows a higher “if busy” number.</p>
+    <p>My initial evaluation overstated the model’s accuracy because of data leakage. I had picked the model’s settings on 2021 to 2025 and then reported 2025 as a test. The chance of filling also used the size of the group that showed up, which nobody has two weeks ahead. I rebuilt the test so each day only sees what came before it. The day-before error for 2026 went from 25.4 to 26.2, and the stricter scores are the ones on this page.</p>
+    <p>I also went looking for omitted variables. I checked 28 other things against the model’s errors, including paydays, hot streaks, the county fair, and whether school was in session. I added the likeliest ones to the model, and none took more than 0.3 people a day off the error in the years I used to choose. Both pools do tend to miss in the same direction on the same day, so part of what’s missing is probably something the whole town shares.</p>
+  </section>
+
+  <section id="limits">
+    <h2>Limitations</h2>
+    <ul>
+      <li>Attendance is censored on full days. Some people may have been turned away, so the count understates how many wanted in, and I can’t show that any plan here would have turned fewer away.</li>
+      <li>The guard limits come from my memory. I’m certain about 4 and 5 guards at Town. The city hasn’t checked any of them.</li>
+      <li>The schedules show who was scheduled, not who worked, and there are none before 2024.</li>
+      <li>The schedule comparison rests on 67 full days in 31 weeks, and I had seen them before I chose the crews to compare.</li>
+      <li>The records have one total per day. Without hourly headcounts I can’t see how many people are inside at once, and that’s the data I’d want next.</li>
+      <li>The reason a pool closed is often blank.</li>
+      <li>This is observational data, so these are associations and not proof of cause. Short staffing can also close a pool early, which lowers the count.</li>
+    </ul>
+  </section>
+
+  <section id="next-summer">
+    <h2>Summer 2027 evaluation</h2>
+    <p>I had already seen 2025 and 2026 when I built the model, however careful the backtest was. Summer 2027 will be the first season I can evaluate prospectively. In December 2026 I saved two things that I can’t change now: a prediction for every day I expected the pools to be open, and the model that will make a new prediction each evening of the season.</p>
+    <p>The rule for passing is written down too. A forecast has to be closer than the usual weekday count, with the whole 95% interval on the better side of zero. I don’t expect the December predictions to manage that. The day-before forecast has a real chance. <a href="/pools/2027/">They’ll be scored here</a>, whichever way it goes.</p>
+  </section>
+
+  <section id="conclusion">
+    <h2>Conclusion</h2>
+    <p>From 2024 to 2026 the crews at both pools barely followed the crowds. Minimum crews and a schedule written two weeks out explain some of that. But the day of the week is known two weeks out, and it already says a lot about which days will fill. My recommendations for the city:</p>
+    <ol>
+      <li>Schedule 7 guards at Park every day and 6 at Town on Tuesdays. Over the last two summers that puts the bigger crew in place on 51 of 67 full days, compared with 36.</li>
+      <li>Keep 5 at Town on the other days. Going down to 4 would save about $12,500 over two summers, but it cuts into breaks, leaves no spare for a sick call, and depends on a limit the city should confirm first.</li>
+      <li>Look at the plan again the day before. Two weeks out, going by the weekday is about as good as my model. With a weather forecast, the model is 19% closer.</li>
+      <li>Write down an hourly headcount and the reason for every closing. That would answer more than another model built on the same records.</li>
+    </ol>
   </section>
 
   <section id="methods">
-    <h2>Data and methods</h2>
-    <ul>
-      <li><strong>Attendance:</strong> the city’s daily sheets for 2017 to 2026, with 1,239 open days across the two pools and 151,982 visits. Notes like “rain” and “reached capacity” were typed by hand, so I sorted them into categories.</li>
-      <li><strong>Schedules:</strong> weekly grids for 2024 to 2026. Which pool a guard worked was stored only as the color of the cell, so Python reads the colors. 2026 came as a PDF of images and was read the same way.</li>
-      <li><strong>Weather:</strong> National Weather Service forecasts for the Fredericksburg airport as they were written at the time, from the <a href="https://mesonet.agron.iastate.edu/" target="_blank" rel="noopener">Iowa Environmental Mesonet</a>, and past weather from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>.</li>
-      <li><strong>SQL:</strong> DuckDB cleans and joins everything into one row per pool per day, and the counts and scores on this page come from its queries. The raw files are never edited. All 121 corrections are in a log.</li>
-      <li><strong>Models:</strong> a Poisson regression for each pool’s crowd and a logistic regression for the chance of filling, in scikit-learn. The model is fit again for each test day on everything known by then.</li>
-    </ul>
-    <h3>What the records can’t tell you</h3>
-    <ul>
-      <li>On a full day some people may have been turned away, so the count understates how many wanted in.</li>
-      <li>The schedules show who was scheduled, not who worked. There are none before 2024.</li>
-      <li>The reason a pool closed is often blank. It’s blank for 5 of the 6 Park closings above.</li>
-      <li>These are patterns, not proof of cause.</li>
-    </ul>
-    <p>The schedules also had private notes about staff. I dropped those, and I don’t share the raw files.</p>
+    <h2>Data and methodology</h2>
+    <dl>
+      <dt>Attendance</dt>
+      <dd>The city’s daily sheets for 2017 to 2026, with 1,239 open days across the two pools and 151,982 visits. Closed days are kept apart from days with no visitors, and a blank is neither.</dd>
+      <dt>Schedules</dt>
+      <dd>Weekly grids for 2024 to 2026, read by cell color and counted as scheduled shifts.</dd>
+      <dt>Weather</dt>
+      <dd>National Weather Service forecasts for the Fredericksburg airport as they were written at the time, from the <a href="https://mesonet.agron.iastate.edu/" target="_blank" rel="noopener">Iowa Environmental Mesonet</a>, and past weather from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>.</dd>
+      <dt>Pipeline</dt>
+      <dd>Python reads the files. DuckDB SQL cleans and joins everything into one row per pool per day, and the counts and scores on this page come from its queries. One command rebuilds the tables and the models from the raw files.</dd>
+      <dt>Models</dt>
+      <dd>Poisson and logistic regression in scikit-learn, with the settings for each test summer picked on earlier summers only.</dd>
+      <dt>Uncertainty</dt>
+      <dd>Intervals are 95% and come from resampling whole weeks, 10,000 times for the schedules and 2,000 for the forecasts. They cover luck in which weeks came up. They don’t cover a wrong guard limit, a guard who didn’t show up, or a choice I made after seeing the results, except where the article says so.</dd>
+      <dt>Privacy</dt>
+      <dd>No names or private staff notes are kept in the database or shown here, and I don’t share the schedule files.</dd>
+    </dl>
   </section>
 
   <footer>
     <p>This is my own project, not an official city page. Sources: City of Fredericksburg; National Weather Service; Iowa Environmental Mesonet; Open-Meteo.</p>
-    <p>© 2026 George Stenberg · <a href="/">gstenberg.org</a> · <a href="#top">Back to top ↑</a></p>
+    <p>© 2027 George Stenberg · <a href="/">gstenberg.org</a> · <a href="#top">Back to top ↑</a></p>
   </footer>
 </div>
 
 <script>
 // Show each group's numbers when you point at or tap the chart. The same numbers are in the table below it.
 (function () {
-  var plot = document.getElementById('plot'), rows = document.querySelectorAll('details tbody tr');
+  var plot = document.getElementById('plot'), rows = document.querySelectorAll('#chart-numbers tbody tr');
   var cross = plot.appendChild(document.createElement('div')), tip = plot.appendChild(document.createElement('div'));
   cross.className = 'cross'; tip.className = 'tip'; cross.hidden = tip.hidden = true;
   function show(e) {

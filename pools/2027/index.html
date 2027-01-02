@@ -49,7 +49,9 @@ h3{font-size:1.05rem;font-weight:600;line-height:1.4;margin:1.9rem 0 .4rem}
 p,li,figcaption{text-wrap:pretty}
 p{margin:0 0 .9rem}
 section{margin-top:3.4rem;scroll-margin-top:1.5rem}
-ul{margin:0 0 .9rem;padding-left:1.1rem;display:grid;gap:.45rem}
+ul,section>ol{margin:0 0 .9rem;padding-left:1.1rem;display:grid;gap:.45rem}
+section>ol{padding-left:1.3rem;gap:.6rem}
+.note{font-size:.85rem;font-style:italic;color:var(--muted)}
 figure{margin:1.6rem 0 1.4rem}
 figcaption{font-size:.85rem;font-style:italic;color:var(--muted);margin-top:.6rem}
 
@@ -108,6 +110,38 @@ footer a{color:var(--muted)}
 .brief .bar{fill:var(--muted);opacity:.55}.brief .bar.best{fill:var(--accent);opacity:1}
 .brief polyline{fill:none;stroke-width:2.5;stroke-linecap:round}.brief .people{stroke:var(--accent)}.brief .crew{stroke:var(--fg)}
 @media (max-width:560px){.wrap{padding-top:1.6rem}nav.top{margin-bottom:1.4rem}h1{margin-bottom:.9rem}.brief{margin-top:1rem}.brief li{grid-template-columns:minmax(0,1fr) minmax(0,11rem);gap:.8rem;padding:.7rem 0}.brief svg.wide{display:none}.brief svg.narrow{display:block}.brief p{font-size:.92rem;line-height:1.45}}
+/* The recreated schedule, in the colors of the city's own sheets, and the steps beside it */
+.both{display:grid;grid-template-columns:minmax(0,24rem) minmax(0,1fr);gap:1.6rem;align-items:start}
+.sheet{margin:0;table-layout:fixed;background:#fff;color:#1b1f24;font-size:.74rem;line-height:1.2;border:1px solid #c3c8ce}
+.sheet th,.sheet td{border:1px solid #c3c8ce;padding:0 .2rem;height:1.45rem;text-align:center;vertical-align:middle;overflow:hidden;white-space:nowrap}
+.sheet th:first-child{width:5.2rem;text-align:left;padding-left:.45rem}
+.sheet .job th{background:#000;color:#fff;font-weight:500;font-size:inherit}
+.sheet abbr{text-decoration:none}
+.sheet .typed td{border-color:#e4e7ea;font-size:.68rem}
+.sheet td:not(:empty):first-of-type{padding-left:.2rem}
+.sheet .park,.key .park{background:#92D050}.sheet .town,.key .town{background:#00B0F0}.sheet .unavailable,.key .unavailable{background:#C00000}
+.sheet .park{font-size:.58rem}
+.sheet .traced{outline:3px solid #1b1f24;outline-offset:-3px}
+.side{font-size:.92rem;line-height:1.55}
+.side p{margin:0 0 .5rem}
+.side ol{margin:0;padding-left:1.15rem;display:grid;gap:.6rem}
+.key{list-style:none;padding:0;margin:0 0 1.1rem;display:flex;flex-wrap:wrap;gap:.3rem 1rem}
+.key li{display:flex;align-items:center;gap:.4rem}
+.key i{width:.9rem;height:.9rem;border:1px solid #c3c8ce}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+code{font-family:var(--mono);font-size:.86em}
+code.row{display:block;margin-top:.3rem;font-size:.78em;line-height:1.5}
+pre{margin:1rem 0 1.3rem;padding:.9rem 1rem;background:var(--surface);border:1px solid var(--line);border-radius:4px;overflow-x:auto;font-size:.88rem;line-height:1.55}
+pre i{color:var(--muted)}
+.counts th,.counts td{padding:.35rem 0 .35rem .5rem}
+.counts strong{color:var(--accent);border-bottom:2px solid var(--accent)}
+.typed-rows th,.typed-rows td{text-align:left;padding-left:1rem}
+.typed-rows small{display:block;white-space:normal}
+.typed-rows code{display:block;font-size:.8em;line-height:1.5;color:var(--muted)}
+dl{margin:0;display:grid;grid-template-columns:7rem minmax(0,1fr);gap:.8rem 1.2rem}
+dt{font-weight:600}dd{margin:0}
+@media (max-width:560px){.both{grid-template-columns:minmax(0,1fr);gap:1rem}.counts{font-size:.86rem}.counts th,.counts td{padding-left:.3rem}.typed-rows{font-size:.86rem}.typed-rows th,.typed-rows td{padding-left:.6rem}
+  pre{font-size:.78rem;padding:.75rem .8rem}dl{grid-template-columns:minmax(0,1fr);gap:.1rem}dd{margin-bottom:.8rem}}
 
 /* Only on this page */
 .plot .range{opacity:.3}
@@ -132,6 +166,9 @@ thead tr.over th{border-bottom:0;padding-bottom:0;color:var(--fg)}
 .days thead th{position:sticky;top:0;background:var(--bg)}
 .days th:first-child{white-space:nowrap}
 @media (max-width:560px){.days .n{display:block}table.scores{font-size:.9rem}}
+table.dates td{text-align:left;padding-left:1rem;font-weight:400}table.dates th[scope=col]{text-align:left}table.dates th[scope=col]+th{padding-left:1rem}
+table.dates th[scope=row]{white-space:nowrap;vertical-align:top}table.dates td{vertical-align:top;line-height:1.5;padding-block:.5rem}table.dates th[scope=row]{padding-block:.5rem;line-height:1.5}
+@media (max-width:560px){table.dates .t{display:block}}
 code{font-family:var(--mono);font-size:.82em;overflow-wrap:anywhere}
 .pretend{margin:0 0 2rem;padding:.7rem .9rem;background:var(--town);color:#fff;font-weight:600}
 </style>
@@ -269,7 +306,7 @@ code{font-family:var(--mono);font-size:.82em;overflow-wrap:anywhere}
         <tr><th scope="row">Usual count for that weekday</th><td>32.9</td><td>67.1</td><td><span class="none">not yet</span></td><td><span class="none">not yet</span></td></tr>
       </tbody>
     </table>
-    <p>The 2025 and 2026 numbers come from <a href="/pools/#forecast">my earlier test</a>. I’d already seen those summers when I built the model, so 2027 is the first fair one. It’s also a harder test for the December prediction. In the earlier one the model kept learning until two weeks before each day, and this time it stopped in December.</p>
+    <p>The 2025 and 2026 numbers come from <a href="/pools/#forecast">my earlier test</a>. I’d already seen those summers when I built the model, so 2027 will be the first season I can evaluate prospectively. It’s also a harder test for the December prediction. In the earlier one the model kept learning until two weeks before each day, and this time it stopped in December.</p>
   </section>
 
   <section id="passing">
@@ -280,7 +317,15 @@ code{font-family:var(--mono);font-size:.82em;overflow-wrap:anywhere}
       <li><strong>December.</strong> Same rule, but I don’t expect it to pass. Two weeks ahead, my model was only 0.6 people a day closer in 2025 and 2026, and the range went from 1.3 worse to 2.6 better.</li>
     </ul>
     <p>“More than luck” means the whole 95% range is on the better side of zero. I get the range by drawing whole weeks of the season again 2,000 times. I won’t say pass or fail until the season is over.</p>
+    <p>There are two tests, and I don’t widen the ranges to allow for that. If my model were no better than the usual count, each test would still have about a 1 in 40 chance of passing. Between them that’s up to 1 in 20. I’d give the day-before result more weight.</p>
     <p>I’ll also check two smaller things. The ranges in the chart are meant to hold 80% of days, and from 2023 to 2026 they held 69% to 87% depending on the summer. The December predictions also expect Park to hit its limit on about 21 of its 67 days and Town on about 9 of 73.</p>
+  </section>
+
+  <section id="crews">
+    <h2>Checking the crews too</h2>
+    <p><a href="/pools/#conclusion">My write-up</a> recommends 7 guards at Park every day and 6 at Town on Tuesdays, with 5 at Town the rest of the week. I settled on that after seeing 2024 to 2026, so it needs a summer I haven’t seen.</p>
+    <p>If I can get the 2027 schedules, I’ll take every day a pool fills and count how often it had at least 6 guards at Town or 7 at Park. I’ll do that for the real schedule and for my recommendation, and show how many shifts each one used. The 6 and the 7 stay as they are. If the city corrects the guard limits, I’ll show the count both ways.</p>
+    <p>There’s no pass or fail here. The last three summers had 31 to 35 full days each, which is too few to tell a small gain from luck. And if the city does use my recommendation, the two schedules will be the same and there’ll be nothing to compare.</p>
   </section>
 
   <section id="rules">
@@ -296,15 +341,24 @@ code{font-family:var(--mono);font-size:.82em;overflow-wrap:anywhere}
 
   <section id="check">
     <h2>Check that nothing changed</h2>
+    <table class="dates">
+      <thead><tr><th scope="col">Central time</th><th scope="col">What happened</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">December 29, 2026 <span class=t>4:50 PM</span></th><td>I saved the December predictions.</td></tr>
+        <tr><th scope="row">December 31, 2026 <span class=t>2:26 PM</span></th><td>I saved the model for the day-before predictions.</td></tr>
+        <tr><th scope="row">January 1, 2027 <span class=t>9:27 PM</span></th><td>I posted this page, with the predictions, the passing rule and the rules on which days count.</td></tr>
+        <tr><th scope="row">January 2, 2027</th><td>I added this list, the section on crews and the note on running two tests. The predictions and the passing rule stayed the same.</td></tr>
+      </tbody>
+    </table>
+    <p>The December times come from my private repository, so you’d have to take my word for those. The January 1 time is from <a href="https://github.com/Stenberg1/gstenberg/actions/runs/53242005770" target="_blank" rel="noopener">GitHub’s own record</a> of the upload, which I can’t edit. Anything changed since then shows in the <a href="https://github.com/Stenberg1/gstenberg/commits/main/pools/2027" target="_blank" rel="noopener">public history of this page</a>, and I’ll add it to this list.</p>
     <p>Here are the <a href="saved-predictions.csv" download>December predictions</a> as a file. Any edit to the December file would change its SHA-256 fingerprint, which is:</p>
     <p><code>cdfb28af83544a66b793fa315a009b2ff0d8eaaff02fc3ffd81f309499333a23</code></p>
     <p>The model that makes the day-before predictions was saved in December too. Its fingerprint is:</p>
     <p><code>063c587da999e24ef80dc038e42d86edee58224d3d77e025dc338ae6b0bdd124</code></p>
-    <p>I saved both in a private repository, so you’d have to take my word for December. What you can check is the <a href="https://github.com/Stenberg1/gstenberg/commits/main/pools/2027" target="_blank" rel="noopener">public history of this page</a>, which shows when the file was posted and any change since.</p>
   </section>
 
   <footer>
-    <p>Last updated January 1, 2027. This is my own project, not an official city page. Sources: City of Fredericksburg; National Weather Service; Iowa Environmental Mesonet.</p>
+    <p>Last updated January 2, 2027. This is my own project, not an official city page. Sources: City of Fredericksburg; National Weather Service; Iowa Environmental Mesonet.</p>
     <p>© 2027 George Stenberg · <a href="/">gstenberg.org</a> · <a href="#top">Back to top ↑</a></p>
   </footer>
 </div>
