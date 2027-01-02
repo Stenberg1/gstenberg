@@ -56,10 +56,12 @@ p,li,dd,figcaption{text-wrap:pretty}
 @media (max-width:520px){.hero{grid-template-columns:minmax(0,1fr) 6.5rem;gap:1rem}}
 .splits{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:1.4rem 0 0;padding:.75rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .splits b{color:var(--fg);font-weight:500}
-.intro{margin-top:1.6rem;display:grid;gap:.9rem}
+.ask{font-size:1.15rem;line-height:1.55;margin:1.6rem 0 0}
+.lead{margin:0 0 .4rem}.last{margin:0}
+.intro{margin-top:1.4rem;display:grid;gap:.9rem}
 .intro p{margin:0}
 .contact{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin-top:1.5rem;font-size:.95rem;align-items:center}
-.email{font-family:var(--mono);font-size:.88rem;color:var(--fg);user-select:all}
+.email{font-family:var(--mono);font-size:.88rem;color:var(--fg)}
 .copy{font:500 .75rem var(--mono);color:var(--accent);background:transparent;border:1px solid var(--line);border-radius:4px;padding:.15rem .5rem;cursor:pointer}
 .copy:hover{border-color:var(--accent)}
 section{margin-top:3.4rem;scroll-margin-top:1.5rem}
@@ -74,6 +76,7 @@ h2{font-family:var(--display);font-weight:400;font-size:1.9rem;margin:0 0 1.2rem
 .org{color:var(--muted);font-size:.95rem}
 .tags{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
 .entry p{margin:.2rem 0 0}
+.entry .take{margin:.35rem 0 .25rem;font-weight:500}.take b{font-weight:600}
 .entry ul{margin:.3rem 0 0;padding-left:1.1rem;display:grid;gap:.25rem}
 .more{font-size:.92rem;margin-top:.35rem}
 figure.chart{margin:.8rem 0 .2rem;display:grid;gap:.45rem}
@@ -103,32 +106,34 @@ footer a{color:var(--muted)}
       </div>
       <img src="george-presenting.jpg" alt="George Stenberg presenting Pioneer Passport at Pioneer Weekend 2026" width="560" height="700">
     </div>
+    <p class="ask">I’m looking for a Summer 2027 internship in economic research, data analysis, or finance. I work in SQL, Python, R, and Stata, and I can relocate.</p>
+    <div class="contact">
+      <a class="email" href="mailto:george@gstenberg.org">george@gstenberg.org</a>
+      <button class="copy" type="button">Copy email</button>
+      <a href="https://www.linkedin.com/in/george-stenberg-654740331" target="_blank" rel="noopener">LinkedIn →</a>
+      <a href="George_Stenberg_Resume.pdf" target="_blank" rel="noopener">Resume (PDF) →</a>
+    </div>
     <div class="splits" role="group" aria-label="Data behind the projects">
       <span><b>61,368</b> hours of grid data</span>
       <span><b>4,234</b> earnings announcements</span>
       <span><b>3,011</b> U.S. counties</span>
     </div>
     <div class="intro">
-      <p>I’m an economics student at Grinnell College, and I’m looking for a Summer 2027 internship in economic research, data analysis, or finance.</p>
-      <p>My projects ask why things differ. Why are people in counties with large American Indian and Alaska Native populations in worse health? Why does Medicare spend more per person in some counties than others? What has solar done to the Texas power grid? Does a stock move because a company beat its forecast by a penny? I work on these in R, Stata, Python, and SQL, and I try to be plain about where my answers fall short. ERCOT, for example, still forecasts Texas demand better than my model does.</p>
       <p>I grew up in Fredericksburg, Texas, where I ran the city pool as Head Lifeguard for four summers. At Grinnell I sprint for the NCAA track and field team.</p>
-    </div>
-    <div class="contact">
-      <span class="email" id="email">george@gstenberg.org</span>
-      <button class="copy" id="copy-email" type="button">Copy email</button>
-      <a href="https://www.linkedin.com/in/george-stenberg-654740331" target="_blank" rel="noopener">LinkedIn →</a>
-      <a href="George_Stenberg_Resume.pdf" target="_blank" rel="noopener">Resume (PDF) →</a>
     </div>
   </header>
 
   <section id="research">
     <h2>Research</h2>
+    <p class="lead">My research and projects ask why things differ. Why are people in counties with large American Indian and Alaska Native populations in worse health? Why does Medicare spend more per person in some counties than others? What has solar done to the Texas power grid? Does a stock move because a company beat its forecast by a penny? I try to be plain about where my answers fall short. ERCOT, for example, still forecasts Texas demand better than my model does.</p>
     <article class="entry">
       <div class="head"><h3 class="title">How Much Does a Penny Matter? Stock Returns at the Zero Earnings-Surprise Threshold</h3><span class="when">Fall 2026</span></div>
       <div class="org">Applied Econometrics, Grinnell College · with Kirsten E. Kelly</div>
       <div class="tags">Regression discontinuity · Fixed effects · Stata · Bloomberg</div>
+      <p class="take"><b>Takeaway:</b> Companies that barely beat their earnings forecast did better in the market than ones that barely missed, but the beat itself may not explain all of it.</p>
       <p>Does the market reward a company for beating its earnings forecast by a penny? Two companies can report almost the same quarter, but one beat and the other missed. We compared companies on either side of that line, using 4,234 earnings announcements from the S&amp;P 100 between 2015 and 2025.</p>
-      <p>The ones that barely beat earned <strong>1.6 percentage points more</strong> than the ones that barely missed, relative to the market, over the three trading days around the announcement (p = 0.023). We wouldn’t credit all of that to the beat. Far more reports land just above the forecast than just below it, so some companies may be managing their way over the line. And when we only count reports within five cents of the forecast, the gap shrinks to 0.5 points and isn’t significant.</p>
+      <p>The ones that barely beat earned <strong>1.6 percentage points more</strong> than the ones that barely missed, relative to the market, over the three trading days around the announcement (p = 0.023). That’s for reports within 10 cents of the forecast, with firm and year fixed effects and standard errors clustered by firm. Within 25 cents the gap is 1.4 points (p = 0.019). Within 5 cents it’s 0.5 and not significant, but the standard error there is 0.9, too wide to rule out either zero or 1.6.</p>
+      <p>We wouldn’t credit all of it to the beat. Far more reports land just above the forecast than just below it, so some companies may be managing their way over the line.</p>
       <figure class="chart">
         <img src="earnings-surprise.png" alt="At zero earnings surprise, fitted three-day returns jump from about −1.1% for misses to +0.6% for beats." width="1894" height="1138" loading="lazy">
         <figcaption>Figure 2. Each dot is the average three-day return, relative to the market, for a one-cent range of earnings surprises. The dashed line is the forecast. The lines show the raw gap. Our main estimate also accounts for the firm, the year, and whether earnings came out after the market closed.</figcaption>
@@ -139,12 +144,13 @@ footer a{color:var(--muted)}
       <div class="head"><h3 class="title">Geography as a Healthcare Barrier: How Isolation and Underfunding Drive Health Inequality</h3><span class="when">Spring 2026</span></div>
       <div class="org">Health Economics, Grinnell College · with Jess Christensen · supervised by Prof. Hall</div>
       <div class="tags">Regression analysis · R · ggplot2</div>
-      <p>Why do Native Americans living on reservations have worse health outcomes? We compared 37 counties, some with large Native populations and some without, and looked at three possible reasons: geographic isolation, an underfunded Indian Health Service, and poverty.</p>
-      <p>Isolation is in our title, but the numbers pointed somewhere else. On its own, the American Indian and Alaska Native share of a county’s population explains about 79% of the variation in health scores. Those counties are also much poorer, and once poverty and population share are in the model, how rural a county is adds almost nothing.</p>
-      <p>This is 37 counties at one point in time, so it shows a pattern and can’t prove a cause. We also had no direct measure of Indian Health Service funding or of how far people travel for care.</p>
+      <p class="take"><b>Takeaway:</b> Once you account for poverty and the Native share of the population, how rural a county is says almost nothing more about its health.</p>
+      <p>Why do Native Americans living on reservations have worse health outcomes? We took a sample of 37 counties, some with large Native populations and some without, and looked at three possible reasons: geographic isolation, an underfunded Indian Health Service, and poverty.</p>
+      <p>Isolation is in our title, but the numbers pointed somewhere else. On its own, the American Indian and Alaska Native share of a county’s population explains about 79% of the variation in health scores. That uses 35 of the 37, because two are missing data. The counties with larger Native populations are also much poorer.</p>
+      <p>It’s a small sample at one point in time, so it shows a pattern and can’t prove a cause. We also had no direct measure of Indian Health Service funding or of how far people travel for care.</p>
       <figure class="chart">
         <img src="aian-health-figure.png" alt="Scatter plot of 35 counties showing population health z-score rising with AI/AN population share, with a fitted regression line" width="1064" height="605" loading="lazy">
-        <figcaption>Each point is a county (35 of the 37 have complete data). Higher z-scores mean worse health outcomes. The line is the OLS fit with a 95% confidence band; slope 0.040 per percentage point, R² = 0.79.</figcaption>
+        <figcaption>Each point is one of those 35 counties. Higher z-scores mean worse health outcomes. The line is the OLS fit with a 95% confidence band; slope 0.040 per percentage point, R² = 0.79.</figcaption>
       </figure>
       <div class="more"><a href="Christensen_Stenberg_Geography_Healthcare_Barrier.pdf" target="_blank" rel="noopener">Read the paper (PDF) →</a> &nbsp;·&nbsp; <a href="Stenberg_AIAN_Health_Figures.pdf" target="_blank" rel="noopener">Figures and R output (PDF) →</a></div>
     </article>
@@ -156,12 +162,13 @@ footer a{color:var(--muted)}
       <div class="head"><h3 class="title">Pool Crowds and Lifeguard Schedules</h3><span class="when">Winter 2026</span></div>
       <div class="org">Independent project</div>
       <div class="tags">SQL (DuckDB) · Python · scikit-learn</div>
-      <p>Do the city pools in Fredericksburg schedule more lifeguards on busy days? Mostly, no. I turned ten summers of the city’s attendance records and three summers of guard schedules into one dataset covering 151,982 visits. From the quietest days to the busiest, the crowd at Park Pool triples and the crew barely changes.</p>
+      <p class="take"><b>Takeaway:</b> The busiest days at the city pools bring at least three times the crowd of the quietest, with almost the same number of lifeguards.</p>
+      <p>Do the city pools in Fredericksburg schedule more lifeguards on busy days? Mostly, no. I turned ten summers of the city’s attendance records and three summers of guard schedules into one dataset covering 151,982 visits.</p>
       <p>How many people a pool can let in depends on how many guards are working, so I tested other schedules on the last two summers. Seven guards at Park every day, with six at Town on Tuesdays and five on other days, would have been enough for a higher limit on <strong>51 of the 67 days</strong> a pool filled. The real schedule managed it on 36, with almost the same number of shifts. I know the guard limits from working there, and the city hasn’t confirmed them yet.</p>
       <p>I built that schedule into a planner, which also shows the chance that each pool fills. On those same two summers, my day-before forecast missed by 19% less than the usual count for that weekday. You can replay a summer with your own crews, pay and shift lengths, and my predictions for summer 2027 are already posted with the rules for scoring them.</p>
       <figure class="chart">
         <a href="/pools/" style="border:0"><img class="tint" src="pools/crowds-and-guards.png" alt="Two line charts. From the quietest days to the busiest, people a day climb from 82 to 251 at Park and from 41 to 147 at Town, while scheduled guards only go from 6.4 to 6.7 at Park and from 4.6 to 4.8 at Town." width="1600" height="860" loading="lazy"></a>
-        <figcaption>Average crowd and afternoon guards at each pool, 2024 to 2026, with days sorted from quietest to busiest. The crowd at least triples and the crew barely changes.</figcaption>
+        <figcaption>Average crowd and afternoon guards at each pool, 2024 to 2026, with days sorted from quietest to busiest.</figcaption>
       </figure>
       <div class="more"><a href="/pools/">Read the write-up →</a> &nbsp;·&nbsp; <a href="/pools/planner/">Open the planner →</a> &nbsp;·&nbsp; <a href="/pools/replay/">Replay a summer →</a> &nbsp;·&nbsp; <a href="/pools/2027/">See the 2027 predictions →</a></div>
     </article>
@@ -169,7 +176,8 @@ footer a{color:var(--muted)}
       <div class="head"><h3 class="title">Texas Grid Load Analysis</h3><span class="when">Fall 2026</span></div>
       <div class="org">Independent project</div>
       <div class="tags">SQL (DuckDB) · Python · scikit-learn · statsmodels · Plotly</div>
-      <p>What has solar done to the Texas power grid? It cut what other plants have to supply at midday and left a much steeper climb in the evening, when the sun goes down and people come home. That average evening ramp went from 3.1 GW in 2019 to 13.8 GW in 2025, about 4.5 times bigger. Demand also grew 26% at identical weather, so hot summers aren’t the explanation. I worked this out from seven years of hourly data (61,368 hours) in SQL and Python, combining demand, fuel mix, gas prices, and weather from eight Texas cities.</p>
+      <p class="take"><b>Takeaway:</b> Solar cut what other plants supply at midday and made the evening climb about 4.5 times bigger between 2019 and 2025.</p>
+      <p>What has solar done to the Texas power grid? When the sun goes down and people come home, other plants have to ramp up fast. That average evening ramp went from 3.1 GW in 2019 to 13.8 GW in 2025. Demand also grew 26% at identical weather, so hot summers aren’t the explanation. I worked this out from seven years of hourly data (61,368 hours) in SQL and Python, combining demand, fuel mix, gas prices, and weather from eight Texas cities.</p>
       <p>I also built a day-ahead forecast and gave it only what was known at 9:30 am the day before, when ERCOT, the grid operator, posts its own. ERCOT’s is better. Its average error on 2024 to 2025 was 2.38% and mine was 3.05%. Just reusing the same hour from last week gives 8.53%.</p>
       <figure class="chart">
         <a href="/texas-grid/" style="border:0"><img class="tint" src="texas-grid-duck-curve.png" alt="Line chart of average spring-day net load by hour in 2019, 2022 and 2025, showing a deepening midday trough and a higher evening peak in 2025" width="2200" height="1240" loading="lazy"></a>
@@ -181,7 +189,8 @@ footer a{color:var(--muted)}
       <div class="head"><h3 class="title">Medicare Spending Across U.S. Counties</h3><span class="when">Fall 2026</span></div>
       <div class="org">Independent project</div>
       <div class="tags">SQL (DuckDB) · Python · statsmodels · Plotly</div>
-      <p>Why does Medicare spend more per person in some counties than others? You might guess it’s the richer ones, and it isn’t. Poverty predicts spending and income doesn’t: each extra point of poverty goes with about $89 more per person. Rural counties spend about $620 less than similar metro counties. I can’t tell from this data whether people there are healthier or just have a harder time getting care.</p>
+      <p class="take"><b>Takeaway:</b> Medicare spends more per person where poverty is higher, and less in rural counties than in similar metro ones.</p>
+      <p>Why does Medicare spend more per person in some counties than others? You might guess it’s the richer ones, and it isn’t. Income doesn’t predict spending, but each extra point of poverty goes with about $89 more per person. Rural counties spend about $620 less than similar metro counties. I can’t tell from this data whether people there are healthier or just have a harder time getting care.</p>
       <p>I joined Medicare, Census, and USDA records in SQL and Python to cover 3,011 counties from 2014 to 2024, which comes to 32,699 county-years. The model explains about 42% of the differences between them, so more than half is still open. The strangest case is Miller County, Georgia, which spent more than twice the national average in 2024.</p>
       <figure class="chart">
         <a href="/medicare/" style="border:0"><img class="tint" src="county-spending-map-2024.jpg" alt="Map of standardized Medicare spending per beneficiary by U.S. county in 2024, highest in Florida, Oklahoma, and the Gulf South" width="1620" height="830" loading="lazy"></a>
@@ -193,6 +202,7 @@ footer a{color:var(--muted)}
       <div class="head"><h3 class="title">Pioneer Passport</h3><span class="when">Pioneer Weekend 2026</span></div>
       <div class="org">Grinnell College · with Ramy Elagha, Boris Khesin, and Beckett Pilling</div>
       <div class="tags">Pitch competition · Student research · Program design</div>
+      <p class="take"><b>Takeaway:</b> We pitched a tool that shows international students which countries their passport lets them intern in.</p>
       <p>When Grinnell paused Curricular Practical Training (CPT) in August 2026, international students lost the main way they could intern in the US. Our team of four had one weekend to do something about it. We interviewed 25 international students: 23 said the pause hit them directly, and 15 of those had no plan for the summer.</p>
       <p>Grinnell already has alumni in more than 70 countries. What’s missing is a way for a student to see where their passport lets them intern and which alumni there can help. That’s Pioneer Passport. We pitched a Summer 2027 pilot for 15 students at about $26,100. It’s a mock-up for now, not a working tool. I presented the solution and walked the judges through it.</p>
       <figure class="chart">
@@ -276,22 +286,33 @@ footer a{color:var(--muted)}
     </article>
   </section>
 
+  <section id="contact">
+    <h2>Contact</h2>
+    <p class="last">I’m looking for a Summer 2027 internship in economic research, data analysis, or finance.</p>
+    <div class="contact">
+      <a class="email" href="mailto:george@gstenberg.org">george@gstenberg.org</a>
+      <button class="copy" type="button">Copy email</button>
+      <a href="https://www.linkedin.com/in/george-stenberg-654740331" target="_blank" rel="noopener">LinkedIn →</a>
+      <a href="George_Stenberg_Resume.pdf" target="_blank" rel="noopener">Resume (PDF) →</a>
+    </div>
+  </section>
+
   <footer>
-    <span>© 2026 George Stenberg</span>
-    <span><a href="George_Stenberg_Resume.pdf" target="_blank" rel="noopener">Resume</a> · <a href="#top">Back to top ↑</a></span>
+    <span>© 2027 George Stenberg</span>
+    <span><a href="#top">Back to top ↑</a></span>
   </footer>
 </div>
 
 <script>
-document.getElementById('copy-email').addEventListener('click', function () {
-  var btn = this, text = document.getElementById('email').textContent;
+document.querySelectorAll('.copy').forEach(function (btn) {
+  var email = btn.parentNode.querySelector('.email');
   function done(msg){ btn.textContent = msg; setTimeout(function(){ btn.textContent = 'Copy email'; }, 1600); }
-  try {
-    navigator.clipboard.writeText(text).then(function(){ done('Copied'); }, function(){ selectIt(); });
-  } catch (e) { selectIt(); }
-  function selectIt(){ var r = document.createRange(); r.selectNodeContents(document.getElementById('email')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); done('Selected, press Copy'); }
+  function selectIt(){ var r = document.createRange(); r.selectNodeContents(email); var s = getSelection(); s.removeAllRanges(); s.addRange(r); done('Selected, press Copy'); }
+  btn.setAttribute('aria-live', 'polite');
+  btn.addEventListener('click', function () {
+    try { navigator.clipboard.writeText(email.textContent).then(function(){ done('Copied'); }, selectIt); } catch (e) { selectIt(); }
+  });
 });
-
 </script>
 </body>
 </html>
