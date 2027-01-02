@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Replay a Pool Summer | George Stenberg</title>
+<meta name="description" content="Pick lifeguard crews for two city pools and see how many full days they would have covered in 2024, 2025 and 2026.">
+<link rel="canonical" href="https://gstenberg.org/pools/replay/">
+<meta name="theme-color" content="#f6f7f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121519" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gstenberg.org/pools/replay/">
+<meta property="og:site_name" content="George Stenberg">
+<meta property="og:title" content="Replay a pool summer with your own crews">
+<meta property="og:description" content="Pick lifeguard crews for two city pools and see how many full days they would have covered.">
+<meta property="og:image" content="https://gstenberg.org/pools/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Same colors, fonts and column as the write-up. */
+section{margin-top:3rem}
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f6f7f8; --surface:#ffffff; --fg:#1b1f24; --muted:#5b6470; --line:#d9dde2; --accent:#2b4c8c; --park:#3b62b0; --town:#c8601f;
+  --display:"Instrument Serif", Georgia, "Times New Roman", serif;
+  --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121519;--surface:#191d22;--fg:#e7e9ec;--muted:#9aa3ad;--line:#2b3138;--accent:#8fb0ec;--park:#5f8ae0;--town:#d9742f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121519;--surface:#191d22;--fg:#e7e9ec;--muted:#9aa3ad;--line:#2b3138;--accent:#8fb0ec;--park:#5f8ae0;--town:#d9742f;color-scheme:dark}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.65;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wrap{max-width:42rem;margin:0 auto;padding-block:3.5rem 3rem}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--accent) 35%, transparent)}
+a:hover{border-bottom-color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+nav.top{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;font-family:var(--mono);font-size:.8rem;letter-spacing:.02em;margin-bottom:2.5rem}
+nav.top a{color:var(--muted);border:0}
+nav.top a:hover{color:var(--accent)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.4rem, 7.5vw, 3.5rem);line-height:1.04;margin:0 0 1.3rem;letter-spacing:-.01em;text-wrap:balance}
+h2{font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.25;margin:0 0 1.2rem;padding-bottom:.4rem;
+  background:linear-gradient(var(--accent),var(--accent)) left bottom/2.5rem 2px no-repeat, linear-gradient(var(--line),var(--line)) left bottom/100% 1px no-repeat}
+.small{font-size:.88rem;color:var(--muted)}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.pick{display:grid;gap:.9rem;grid-template-columns:repeat(3,minmax(0,1fr));margin:1.8rem 0 1.4rem}
+.pick label{display:grid;gap:.25rem;font-size:.88rem;color:var(--muted)}
+select{width:100%;height:44px;border:1px solid var(--muted);border-radius:4px;background:var(--surface);color:var(--fg);padding:0 .5rem;font-size:16px}
+.board{display:grid;grid-template-columns:minmax(0,19rem) minmax(0,1fr);gap:2.4rem;align-items:start}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-weight:400;text-align:left}
+thead th{font-size:.88rem;color:var(--muted);padding-bottom:.3rem;border-bottom:1px solid var(--line)}
+thead th+th{text-align:center}
+tbody th,tbody td{border-bottom:1px dashed var(--line);padding:0;height:46px}
+td{text-align:center}
+.step{display:inline-grid;grid-template-columns:44px 1.6rem 44px;align-items:center}
+.step button{height:44px;border:0;background:none;color:var(--accent);font-size:1.35rem;line-height:1}
+.step button:disabled{opacity:.3;cursor:default}
+.step b{font-weight:600}
+.na{color:var(--muted);font-size:.88rem}
+.main{font-family:var(--display);font-size:clamp(1.9rem,5vw,2.5rem);line-height:1.1;margin:0 0 .7rem;text-wrap:balance}
+.out{order:2}
+.out p:not(.main){margin-bottom:.7rem}
+.key{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font-size:.88rem;color:var(--muted);margin:0 0 1rem}
+.key span{display:inline-flex;align-items:center;gap:.4rem}
+.key svg{width:16px;height:16px}
+.cals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 2rem}
+.cals h3{font-size:1rem;font-weight:600;margin:0 0 .3rem}
+.cals svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.cals text{font:500 11px var(--body);fill:var(--muted)}
+.yes{fill:var(--accent)}.no{fill:var(--bg);stroke:var(--town);stroke-width:2.5}.calm{fill:var(--muted);opacity:.4}
+.hit{fill:transparent;cursor:pointer}.hit:hover,.hit.on{stroke:var(--fg);stroke-width:1.5}
+#say{min-height:3.3rem;margin:1rem 0 0}
+footer{margin-top:3.4rem;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+footer a{color:var(--muted)}
+ul{margin:0 0 .9rem;padding-left:1.1rem;display:grid;gap:.45rem}
+details{margin-top:.6rem}summary{cursor:pointer;color:var(--accent);padding:.6rem 0}
+@media (max-width:640px){
+  .wrap{padding-block:2.2rem 2.5rem}nav.top{margin-bottom:1.6rem}
+  .pick{grid-template-columns:1fr 1fr}.pick label:last-child{grid-column:1/-1}
+  .board{display:block}.out{display:contents}
+  .main{position:sticky;top:0;z-index:1;background:var(--bg);padding:.5rem 0;margin:0}
+  .cals{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+  <nav class="top" aria-label="Site"><a href="/">George Stenberg</a><a href="../">About this project</a><a href="../planner/">Planner</a></nav>
+  <h1>Replay a summer with your own crews</h1>
+  <p>Pick how many afternoon guards each pool gets on each day of the week. This runs your crews through the days the pools were really open and shows which full days would have had enough guards for the higher limit.</p>
+
+  <div class="pick">
+    <label for="plan">Crews<select id="plan"></select></label>
+    <label for="when">Summers<select id="when"><option value="2025,2026">2025 and 2026</option><option value="2024,2025,2026">All three</option><option>2024</option><option>2025</option><option>2026</option></select></label>
+    <label for="room">Guard limits<select id="room"></select></label>
+  </div>
+
+  <div class="board">
+    <div class="out">
+      <p class="main" id="main" role="status"></p>
+      <p id="cost"></p>
+      <p id="sure"></p>
+      <p id="roomy"></p>
+    </div>
+    <div>
+      <table id="crews"><thead><tr><th scope="col">Guards</th><th scope="col">Town</th><th scope="col">Park</th></tr></thead><tbody></tbody></table>
+      <p class="small" id="why" style="margin-top:.7rem"></p>
+    </div>
+  </div>
+
+  <section>
+    <h2>Day by day</h2>
+    <div class="key"><span><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="yes" cx="8" cy="8" r="6.5"/></svg>Full, and covered</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="no" cx="8" cy="8" r="5.2"/></svg>Full, not covered</span><span><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="calm" cx="8" cy="8" r="2.5"/></svg>Open, didn’t fill</span></div>
+    <div class="cals" id="cals"></div>
+    <p id="say" role="status" class="small">Tap a day to see the real crew and yours.</p>
+    <details><summary>List the full days these crews missed</summary><ul id="missed"></ul></details>
+  </section>
+
+  <section>
+    <h2>What this can and can’t show</h2>
+    <ul>
+      <li>Covered means enough guards for the higher limit: 6 at Town or 7 at Park. It doesn’t mean fewer people would have been turned away.</li>
+      <li>The limits are from my memory of working there. I’m certain that 4 and 5 guards at Town both allowed 75 people. The city hasn’t confirmed any of them, so the menu above lets you try others.</li>
+      <li>The range shows how much luck is in which weeks came up. It draws whole weeks again 10,000 times. It gets too narrow if you keep changing crews until the score looks good, because then you are fitting these summers.</li>
+      <li>Guards are counted from the afternoon schedule, not from hours worked. Park’s morning-only Tuesdays are left out.</li>
+      <li>The planner settings only run on 2025 and 2026, because those are the summers I tested the chance to fill on.</li>
+    </ul>
+  </section>
+  <footer><p>This is my own project, not an official city page. Source: City of Fredericksburg pool records. <a href="/">gstenberg.org</a></p></footer>
+</div>
+<script>{
+const D={"days":[["2024-05-25",1,1,5,null],["2024-05-25",0,1,4,null],["2024-05-26",1,1,6,null],["2024-05-26",0,1,5,null],["2024-05-27",1,1,6,null],["2024-05-28",0,1,5,null],["2024-05-29",1,1,6,null],["2024-05-29",0,0,5,null],["2024-05-30",1,0,5,null],["2024-05-30",0,0,4,null],["2024-05-31",1,0,6,null],["2024-05-31",0,0,4,null],["2024-06-01",1,1,5,null],["2024-06-01",0,0,4,null],["2024-06-02",1,1,6,null],["2024-06-02",0,0,4,null],["2024-06-03",1,0,6,null],["2024-06-04",0,1,5,null],["2024-06-05",1,0,5,null],["2024-06-05",0,0,4,null],["2024-06-06",1,1,5,null],["2024-06-06",0,0,4,null],["2024-06-07",1,0,5,null],["2024-06-07",0,0,4,null],["2024-06-08",1,1,6,null],["2024-06-08",0,0,4,null],["2024-06-09",1,0,6,null],["2024-06-09",0,0,5,null],["2024-06-10",1,0,6,null],["2024-06-11",0,1,5,null],["2024-06-12",1,0,6,null],["2024-06-12",0,0,5,null],["2024-06-13",1,1,5,null],["2024-06-13",0,0,5,null],["2024-06-14",1,1,5,null],["2024-06-14",0,0,5,null],["2024-06-15",1,1,6,null],["2024-06-15",0,0,4,null],["2024-06-16",1,0,6,null],["2024-06-16",0,0,4,null],["2024-06-17",1,0,6,null],["2024-06-18",0,0,5,null],["2024-06-19",1,0,5,null],["2024-06-19",0,0,5,null],["2024-06-20",1,0,5,null],["2024-06-20",0,0,4,null],["2024-06-21",1,0,5,null],["2024-06-21",0,0,4,null],["2024-06-22",1,1,6,null],["2024-06-22",0,0,4,null],["2024-06-23",1,1,6,null],["2024-06-23",0,0,4,null],["2024-06-24",1,0,6,null],["2024-06-25",0,1,4,null],["2024-06-26",1,1,6,null],["2024-06-26",0,0,4,null],["2024-06-27",1,0,6,null],["2024-06-27",0,0,5,null],["2024-06-28",1,0,6,null],["2024-06-28",0,0,5,null],["2024-06-29",1,0,6,null],["2024-06-29",0,0,4,null],["2024-06-30",1,0,7,null],["2024-06-30",0,0,5,null],["2024-07-01",1,0,6,null],["2024-07-02",0,0,5,null],["2024-07-03",1,1,6,null],["2024-07-03",0,1,5,null],["2024-07-04",1,1,6,null],["2024-07-04",0,0,5,null],["2024-07-05",1,1,5,null],["2024-07-05",0,0,4,null],["2024-07-06",1,0,6,null],["2024-07-06",0,0,4,null],["2024-07-07",0,1,4,null],["2024-07-08",1,0,6,null],["2024-07-09",0,0,5,null],["2024-07-10",1,0,6,null],["2024-07-10",0,0,5,null],["2024-07-11",1,0,6,null],["2024-07-11",0,0,5,null],["2024-07-12",1,0,5,null],["2024-07-12",0,0,4,null],["2024-07-13",1,0,5,null],["2024-07-13",0,0,4,null],["2024-07-14",1,0,5,null],["2024-07-14",0,1,4,null],["2024-07-15",1,1,6,null],["2024-07-16",0,0,5,null],["2024-07-17",1,1,6,null],["2024-07-17",0,1,3,null],["2024-07-18",1,0,5,null],["2024-07-18",0,0,4,null],["2024-07-19",1,1,5,null],["2024-07-19",0,0,4,null],["2024-07-20",1,0,6,null],["2024-07-20",0,0,4,null],["2024-07-21",1,0,5,null],["2024-07-21",0,0,4,null],["2024-07-22",1,0,5,null],["2024-07-24",1,0,5,null],["2024-07-24",0,0,4,null],["2024-07-25",1,0,6,null],["2024-07-25",0,0,4,null],["2024-07-26",1,0,6,null],["2024-07-26",0,0,5,null],["2024-07-27",1,0,6,null],["2024-07-27",0,0,4,null],["2024-07-28",1,0,5,null],["2024-07-28",0,0,4,null],["2024-07-29",1,0,6,null],["2024-07-30",0,0,5,null],["2024-07-31",1,0,5,null],["2024-07-31",0,0,5,null],["2024-08-01",1,0,5,null],["2024-08-01",0,0,4,null],["2024-08-02",1,0,5,null],["2024-08-02",0,0,4,null],["2024-08-03",1,0,4,null],["2024-08-03",0,0,4,null],["2024-08-04",1,1,5,null],["2024-08-04",0,0,4,null],["2024-08-05",1,0,6,null],["2024-08-06",0,0,5,null],["2024-08-07",1,0,4,null],["2024-08-07",0,0,5,null],["2024-08-08",1,0,5,null],["2024-08-08",0,0,4,null],["2024-08-09",1,0,6,null],["2024-08-09",0,0,3,null],["2024-08-17",0,0,5,null],["2024-08-18",0,0,5,null],["2024-08-24",0,0,4,null],["2024-08-31",0,0,4,null],["2025-05-24",1,1,7,0.5354521],["2025-05-24",0,0,5,0.4397926],["2025-05-25",1,1,8,0.4562229],["2025-05-25",0,1,4,0.4166427],["2025-05-26",1,0,8,0.3445811],["2025-05-27",0,0,5,0.3173756],["2025-05-28",1,1,6,0.3350115],["2025-05-28",0,0,5,0.1222113],["2025-05-29",1,0,6,0.3133726],["2025-05-29",0,0,5,0.0959228],["2025-05-30",1,0,6,0.3490271],["2025-05-30",0,0,5,0.1239839],["2025-05-31",1,0,8,0.4405316],["2025-05-31",0,0,5,0.1651649],["2025-06-01",1,1,7,0.3639125],["2025-06-01",0,1,5,0.1524147],["2025-06-02",1,0,7,0.339099],["2025-06-03",0,0,5,0.3018179],["2025-06-04",1,1,6,0.3299682],["2025-06-04",0,0,5,0.11452],["2025-06-05",1,1,6,0.3081174],["2025-06-05",0,0,4,0.089641],["2025-06-06",1,1,8,0.3430644],["2025-06-06",0,0,5,0.1160051],["2025-06-07",1,0,8,0.4336027],["2025-06-07",0,0,5,0.1548832],["2025-06-08",1,1,6,0.3628515],["2025-06-08",0,1,5,0.1375119],["2025-06-09",1,0,6,0.3462754],["2025-06-10",0,0,5,0.2992893],["2025-06-11",0,0,3,0.1011804],["2025-06-12",1,1,2,0.3182244],["2025-06-12",0,0,6,0.0776169],["2025-06-13",1,1,7,0.352572],["2025-06-13",0,0,5,0.1001846],["2025-06-14",1,0,8,0.4373381],["2025-06-14",0,0,4,0.134931],["2025-06-15",1,0,7,0.3627123],["2025-06-15",0,0,5,0.1249934],["2025-06-16",1,0,7,0.3254618],["2025-06-17",0,0,5,0.2672862],["2025-06-18",1,0,6,0.3246341],["2025-06-18",0,0,5,0.0989992],["2025-06-19",1,0,7,0.3146883],["2025-06-19",0,0,5,0.0840932],["2025-06-20",1,1,7,0.3323815],["2025-06-20",0,0,5,0.0921607],["2025-06-21",1,0,8,0.4445803],["2025-06-21",0,0,5,0.1281817],["2025-06-22",1,0,7,0.3785758],["2025-06-22",0,0,5,0.1263659],["2025-06-23",1,0,8,0.3344401],["2025-06-24",0,1,5,0.2426051],["2025-06-25",1,0,7,0.3281263],["2025-06-25",0,0,5,0.0875125],["2025-06-26",1,1,7,0.3150855],["2025-06-26",0,0,4,0.0731129],["2025-06-27",1,1,6,0.3422395],["2025-06-27",0,1,4,0.0881471],["2025-06-28",1,1,8,0.4370622],["2025-06-28",0,0,5,0.1225384],["2025-06-29",1,1,8,0.3788525],["2025-06-29",0,0,4,0.1223711],["2025-06-30",1,0,8,0.3264835],["2025-07-01",0,0,5,0.2058715],["2025-07-02",1,0,8,0.3110224],["2025-07-02",0,0,5,0.073661],["2025-07-03",1,0,7,0.2905214],["2025-07-03",0,0,4,0.0610181],["2025-07-06",1,0,8,0.3316048],["2025-07-06",0,0,5,0.1011129],["2025-07-07",1,0,8,0.2944213],["2025-07-08",0,1,5,0.1809828],["2025-07-09",1,0,8,0.2768885],["2025-07-09",0,0,5,0.0661255],["2025-07-10",1,0,7,0.2586113],["2025-07-10",0,0,5,0.0556172],["2025-07-11",1,0,8,0.2877233],["2025-07-11",0,0,5,0.0742783],["2025-07-12",1,0,8,0.3747382],["2025-07-12",0,0,5,0.1036713],["2025-07-14",1,0,6,0.2988993],["2025-07-15",0,0,5,0.185874],["2025-07-16",1,0,7,0.2696914],["2025-07-16",0,0,5,0.0665536],["2025-07-17",1,1,6,0.263017],["2025-07-17",0,0,4,0.0547233],["2025-07-18",1,0,8,0.2746535],["2025-07-18",0,1,5,0.0749252],["2025-07-19",1,0,8,0.3542614],["2025-07-19",0,0,5,0.0862657],["2025-07-20",1,0,6,0.2998357],["2025-07-20",0,0,4,0.0862342],["2025-07-21",1,1,7,0.2622282],["2025-07-22",0,0,5,0.1598109],["2025-07-23",1,0,8,0.2264778],["2025-07-23",0,0,4,0.0570738],["2025-07-24",1,0,7,0.2164902],["2025-07-24",0,0,5,0.0455747],["2025-07-25",1,1,7,0.2379503],["2025-07-25",0,1,5,0.0662792],["2025-07-26",1,0,8,0.310495],["2025-07-26",0,0,5,0.0749067],["2025-07-27",1,0,7,0.2418178],["2025-07-27",0,0,5,0.0697558],["2025-07-28",1,0,7,0.2166777],["2025-07-29",0,1,5,0.1500807],["2025-07-30",1,1,6,0.1892955],["2025-07-30",0,0,5,0.0439969],["2025-07-31",1,1,8,0.1819412],["2025-07-31",0,0,5,0.0366258],["2025-08-01",1,0,6,0.2099043],["2025-08-01",0,0,4,0.054423],["2025-08-03",1,0,6,0.2222292],["2025-08-03",0,0,5,0.06748],["2025-08-04",1,0,6,0.189503],["2025-08-05",0,0,5,0.1353968],["2025-08-06",1,0,7,0.1803994],["2025-08-06",0,0,5,0.0436928],["2025-08-07",1,0,7,0.1794441],["2025-08-07",0,0,3,0.0402423],["2025-08-08",1,1,7,0.1941625],["2025-08-08",0,0,4,0.051043],["2025-08-09",1,1,8,0.3371253],["2025-08-09",0,0,5,0.0683738],["2025-08-10",1,1,8,0.2720391],["2025-08-10",0,0,5,0.0639917],["2025-08-16",0,0,6,0.1741846],["2025-08-17",0,0,6,0.1704901],["2025-08-23",0,0,6,0.1581028],["2025-08-24",0,0,6,0.155266],["2025-08-30",0,0,6,0.1847079],["2025-08-31",0,0,6,0.1614574],["2026-05-30",1,1,7,0.4586784],["2026-05-30",0,1,5,0.1418868],["2026-05-31",1,1,7,0.4020741],["2026-05-31",0,1,5,0.1418111],["2026-06-01",1,1,7,0.3558412],["2026-06-02",0,1,5,0.2556535],["2026-06-03",1,0,7,0.3492361],["2026-06-03",0,0,5,0.1025453],["2026-06-04",1,0,6,0.34957],["2026-06-04",0,0,5,0.105986],["2026-06-05",1,0,7,0.3790591],["2026-06-05",0,0,5,0.1259435],["2026-06-06",1,1,7,0.4487584],["2026-06-06",0,1,5,0.136094],["2026-06-07",1,0,6,0.3923393],["2026-06-07",0,1,5,0.1359404],["2026-06-08",1,1,7,0.3464331],["2026-06-09",0,1,5,0.2461688],["2026-06-10",1,1,7,0.3396256],["2026-06-10",0,0,5,0.0979325],["2026-06-11",1,1,7,0.3398126],["2026-06-11",0,1,4,0.1011735],["2026-06-12",1,1,8,0.3687976],["2026-06-12",0,1,5,0.1202742],["2026-06-13",1,1,8,0.4377845],["2026-06-13",0,1,4,0.1299583],["2026-06-14",1,1,8,0.386454],["2026-06-14",0,0,5,0.1368582],["2026-06-15",1,0,8,0.3462796],["2026-06-16",0,0,5,0.2588296],["2026-06-17",1,1,8,0.3446011],["2026-06-17",0,0,4,0.1055943],["2026-06-18",1,0,7,0.3409259],["2026-06-18",0,0,5,0.1082102],["2026-06-19",1,0,7,0.3682085],["2026-06-19",0,0,5,0.1507574],["2026-06-20",1,0,7,0.4337007],["2026-06-20",0,0,5,0.1414773],["2026-06-21",1,0,7,0.3863263],["2026-06-21",0,0,5,0.1480816],["2026-06-22",1,0,8,0.3388714],["2026-06-23",0,0,5,0.2815541],["2026-06-24",1,0,7,0.3203129],["2026-06-24",0,0,5,0.1052398],["2026-06-25",1,0,7,0.3249656],["2026-06-25",0,0,5,0.1066954],["2026-06-26",1,1,8,0.3557629],["2026-06-26",0,0,5,0.1338906],["2026-06-27",1,0,8,0.441674],["2026-06-27",0,0,5,0.1656569],["2026-06-28",1,1,8,0.3984405],["2026-06-28",0,0,5,0.1680657],["2026-06-29",1,1,8,0.3476505],["2026-06-30",0,1,5,0.2999146],["2026-07-01",1,0,8,0.3332843],["2026-07-01",0,0,5,0.1144745],["2026-07-02",1,0,8,0.3313594],["2026-07-02",0,0,5,0.1112953],["2026-07-03",1,1,7,0.3594661],["2026-07-03",0,1,5,0.1535054],["2026-07-04",1,1,8,0.6268556],["2026-07-04",0,0,5,0.1534653],["2026-07-05",1,0,8,0.3866802],["2026-07-05",0,0,4,0.1528141],["2026-07-06",1,0,8,0.3153308],["2026-07-07",0,0,5,0.2775192],["2026-07-08",1,0,8,0.3242667],["2026-07-08",0,0,5,0.1052461],["2026-07-09",1,0,7,0.3060563],["2026-07-09",0,1,5,0.1006597],["2026-07-10",1,1,7,0.3188257],["2026-07-10",0,0,5,0.1144201],["2026-07-11",1,0,8,0.4134332],["2026-07-11",0,0,5,0.1407661],["2026-07-12",1,0,8,0.3593278],["2026-07-12",0,0,5,0.1343938],["2026-07-13",1,0,7,0.3020274],["2026-07-14",0,0,5,0.2503325],["2026-07-17",1,0,8,0.3120098],["2026-07-17",0,0,4,0.1031659],["2026-07-18",1,0,7,0.4054401],["2026-07-18",0,0,5,0.1342942],["2026-07-19",1,1,8,0.3572457],["2026-07-19",0,0,5,0.1261465],["2026-07-20",1,0,8,0.2910045],["2026-07-21",0,0,4,0.2499837],["2026-07-22",1,1,9,0.3040131],["2026-07-22",0,0,5,0.0864813],["2026-07-23",1,0,7,0.2810399],["2026-07-23",0,0,5,0.0854246],["2026-07-24",1,0,7,0.3087928],["2026-07-24",0,0,5,0.1071755],["2026-07-25",1,0,8,0.3887612],["2026-07-26",1,0,7,0.3309497],["2026-07-26",0,0,5,0.117132],["2026-07-27",1,0,8,0.264041],["2026-07-28",0,0,5,0.2297415],["2026-07-29",1,1,7,0.2846348],["2026-07-29",0,0,5,0.080038],["2026-07-30",1,0,7,0.2657269],["2026-07-30",0,0,5,0.0812811],["2026-07-31",1,0,7,0.2905882],["2026-07-31",0,0,5,0.0958615],["2026-08-01",1,1,6,0.3437768],["2026-08-01",0,0,5,0.1061552],["2026-08-02",1,0,8,0.3007835],["2026-08-02",0,0,5,0.1013875],["2026-08-03",1,0,8,0.2419627],["2026-08-04",0,0,5,0.193793],["2026-08-05",1,0,7,0.2664675],["2026-08-05",0,0,5,0.0691266],["2026-08-06",1,0,8,0.25358],["2026-08-06",0,0,4,0.0706298],["2026-08-07",1,1,8,0.268927],["2026-08-07",0,0,5,0.079234],["2026-08-08",1,0,7,0.3313363],["2026-08-08",0,0,5,0.0905209],["2026-08-09",1,0,7,0.2948183],["2026-08-09",0,0,5,0.0886415],["2026-08-15",0,0,6,0.143673],["2026-08-16",0,0,6,0.1433101],["2026-08-22",0,0,4,0.1236045],["2026-08-23",0,1,5,0.1250903],["2026-08-29",0,0,5,0.1115796],["2026-08-30",0,0,5,0.113923]],"weekday_rules":[{"style":"tuesday","label":"Tuesday rule","town_usual":4,"town_bigger":6,"bigger_days":"Tuesday","park_all":7},{"style":"tuesday_sunday","label":"Tuesdays and Sundays","town_usual":4,"town_bigger":6,"bigger_days":"Tuesday Sunday","park_all":7},{"style":"town_weekdays","label":"Tuesday to Friday","town_usual":4,"town_bigger":6,"bigger_days":"Tuesday Wednesday Thursday Friday","park_all":7}],"balance":[{"style":"lean","label":"Save guards","town_low":4,"town_high":6,"park_low":6,"park_high":7,"chance_cut":0.25},{"style":"middle","label":"Balanced","town_low":4,"town_high":6,"park_low":6,"park_high":7,"chance_cut":0.14285714285714285},{"style":"careful","label":"Extra cover","town_low":4,"town_high":6,"park_low":6,"park_high":7,"chance_cut":0.1}],"cases":[{"place":1,"label":"As I remember them","limits":{"Town":{"3":50,"4":75,"5":75,"6":100,"7":125,"8":125},"Park":{"3":50,"4":75,"5":75,"6":100,"7":125,"8":125}}},{"place":5,"label":"4 at Town only allow 50","limits":{"Town":{"3":50,"4":50,"5":75,"6":100,"7":125,"8":125},"Park":{"3":50,"4":75,"5":75,"6":100,"7":125,"8":125}}},{"place":6,"label":"6 at Town only allow 85","limits":{"Town":{"3":50,"4":75,"5":75,"6":85,"7":125,"8":125},"Park":{"3":50,"4":75,"5":75,"6":100,"7":125,"8":125}}},{"place":7,"label":"7 or 8 at Park only allow 100","limits":{"Town":{"3":50,"4":75,"5":75,"6":100,"7":125,"8":125},"Park":{"3":50,"4":75,"5":75,"6":100,"7":100,"8":100}}},{"place":8,"label":"6 at Park really allow 125","limits":{"Town":{"3":50,"4":75,"5":75,"6":100,"7":125,"8":125},"Park":{"3":50,"4":75,"5":75,"6":125,"7":125,"8":125}}}],"pay":110};
+const W=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],P=['Town','Park'],NEED={Town:6,Park:7},LEAST={Town:3,Park:5},MOST=8,$=id=>document.getElementById(id);
+const big=n=>Math.round(n).toLocaleString('en-US'),DAY=864e5;
+const days=D.days.map(([d,park,full,guards,chance])=>{const t=new Date(d+'T00:00:00Z'),n=t/DAY;return{d,t,n,w:t.getUTCDay(),year:+d.slice(0,4),week:Math.floor((n+4)/7),p:park?'Park':'Town',full,guards,chance}});
+// Every ready-made plan gives the crew for one day. Yours is a table of weekdays.
+const mine={Town:Array(7).fill(4),Park:Array(7).fill(7)};
+const plans=[...D.weekday_rules.map(r=>({id:r.style,name:r.label,group:'By weekday',crew:(p,w)=>p==='Park'?r.park_all:r.bigger_days.split(' ').includes(W[w])?r.town_bigger:r.town_usual})),
+  {id:'same',name:'4 at Town, 7 at Park',group:'By weekday',crew:p=>p==='Park'?7:4},{id:'mine',name:'Your own crews',group:'By weekday',crew:(p,w)=>mine[p][w]},
+  ...D.balance.map(b=>({id:b.style,name:b.label,group:'Planner settings',cut:b.chance_cut,day:x=>b[`${x.p.toLowerCase()}_${x.chance>=b.chance_cut?'high':'low'}`]}))];
+let now=plans[0],cases=D.cases,room=cases[0];
+const limit=(p,n)=>room.limits[p][Math.max(3,Math.min(8,n))];
+const crewOf=x=>now.day?now.day(x):now.crew(x.p,x.w);
+// A 95% range: draw whole weeks again, both pools together, and take the middle of the answers. Same method as src/crew_ranges.py.
+const range=rows=>{const by={};rows.forEach(x=>by[x.week]=(by[x.week]||0)+x.gain);const g=Object.values(by),out=[];let s=67;const rand=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  for(let k=0;k<10000;k++){let a=0;for(let i=0;i<g.length;i++)a+=g[Math.floor(rand()*g.length)];out.push(a)}out.sort((a,b)=>a-b);const q=f=>{const i=f*9999,l=Math.floor(i);return out[l]+(out[Math.min(9999,l+1)]-out[l])*(i-l)};return[q(.025),q(.975)]};
+const score=()=>{const ys=$('when').value.split(',').map(Number),rows=days.filter(x=>ys.includes(x.year)).map(x=>{const crew=crewOf(x),ok=crew>=NEED[x.p],was=x.guards>=NEED[x.p];return{...x,crew,ok,was,gain:x.full?ok-was:0,more:limit(x.p,crew)-limit(x.p,x.guards)}}),full=rows.filter(x=>x.full),n=f=>full.filter(f).length,sum=k=>rows.reduce((a,x)=>a+x[k],0);
+  return{rows,ys,full:full.length,covered:n(x=>x.ok),real:n(x=>x.was),shifts:sum('crew'),realShifts:sum('guards'),up:n(x=>x.more>0),down:n(x=>x.more<0),range:range(rows)}};
+window.replayTest=(id,years,place=1)=>{now=plans.find(p=>p.id===id);room=cases.find(c=>c.place===place);$('when').value=years;const r=score();return{...r,rows:undefined}};
+const say=x=>`<strong>${W[x.w]}, ${x.t.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'})}, ${x.p}.</strong> ${x.full?'It filled.':'It didn’t fill.'} ${x.guards} guards were scheduled, and your crew is ${x.crew}. Limit on paper: ${limit(x.p,x.guards)} people then, ${limit(x.p,x.crew)} with yours.`;
+// Weeks run left to right and weekdays top to bottom.
+const calendar=(p,y,rows)=>{const own=rows.filter(x=>x.p===p&&x.year===y),first=Math.min(...rows.filter(x=>x.year===y).map(x=>x.week)),last=Math.max(...rows.filter(x=>x.year===y).map(x=>x.week)),c=20,at=x=>[40+(x.week-first)*c,26+x.w*c],months=[];
+  for(let n=(first*7-4),m=-1;n<(last+1)*7-4;n+=7){const t=new Date(n*DAY+6*DAY),k=t.getUTCMonth();if(k!==m){months.push([(n+4)/7-first,t.toLocaleDateString('en-US',{month:'short',timeZone:'UTC'})]);m=k}}
+  return`<div><h3>${p}, ${y}</h3><svg viewBox="0 0 ${40+(last-first+1)*c} 158" role="img" aria-label="${p} in ${y}: ${own.filter(x=>x.full&&x.ok).length} of ${own.filter(x=>x.full).length} full days covered">${months.filter((m,i)=>!months[i+1]||months[i+1][0]-m[0]>1).map(([i,t])=>`<text x="${32+i*c}" y="11">${t}</text>`).join('')}${[0,2,4,6].map(w=>`<text x="0" y="${30+w*c}">${W[w].slice(0,3)}</text>`).join('')}${own.map(x=>{const [a,b]=at(x);return`<circle class="${x.full?x.ok?'yes':'no':'calm'}" cx="${a}" cy="${b}" r="${x.full?x.ok?6.5:5.2:2.2}"/>`}).join('')}${own.map(x=>{const [a,b]=at(x);return`<rect class="hit" data-k="${x.d} ${p}" x="${a-c/2}" y="${b-c/2}" width="${c}" height="${c}" rx="4"/>`}).join('')}</svg></div>`};
+let shown=null,picked=null;
+const draw=()=>{const planner=!!now.day,w=$('when');for(const o of w.options)o.disabled=planner&&o.value.includes('2024');if(planner&&w.value.includes('2024'))w.value='2025,2026';
+  const r=shown=score(),d=r.covered-r.real,s=r.shifts-r.realShifts,many=(n,t)=>`${n} ${t}${n===1?'':'s'}`;
+  $('plan').value=now.id;
+  $('crews').tBodies[0].innerHTML=[1,2,3,4,5,6,0].map(w=>`<tr><th scope="row">${W[w]}</th>${P.map(p=>{if(p==='Town'&&w===1)return'<td class="na">closed</td>';if(p==='Park'&&w===2)return'<td class="na">mornings</td>';if(planner){const a=[...new Set(r.rows.filter(x=>x.p===p&&x.w===w).map(x=>x.crew))].sort();return`<td>${a.join(' or ')}</td>`}const n=now.crew(p,w);return`<td><span class="step"><button data-p="${p}" data-w="${w}" data-c="-1" aria-label="One fewer at ${p} on ${W[w]}" ${n<=LEAST[p]?'disabled':''}>&minus;</button><b>${n}</b><button data-p="${p}" data-w="${w}" data-c="1" aria-label="One more at ${p} on ${W[w]}" ${n>=MOST?'disabled':''}>+</button></span></td>`}).join('')}</tr>`).join('');
+  $('why').textContent=planner?`This setting looks at each day’s chance to fill, worked out two weeks before, and adds guards at ${Math.round(100*now.cut)}% or more. So the crew changes from week to week. Pick a weekday plan to edit it.`:'The smallest crews allowed are 3 at Town and 5 at Park.';
+  $('main').textContent=`${r.covered} of ${r.full} full days covered`;
+  const money=Math.abs(s)*D.pay,dollars=big(money>=1000?Math.round(money/100)*100:money);
+  $('cost').innerHTML=`The real schedule covered ${r.real}. Your crews use <strong>${big(r.shifts)} guard shifts</strong>, ${s?`${big(Math.abs(s))} ${s<0?'fewer':'more'}. At about $${D.pay} a shift, that is $${dollars} ${s<0?'less':'more'}.`:'the same number as the real schedule.'}`;
+  const [lo,hi]=r.range.map(Math.round),f=v=>v<0?`${-v} fewer`:v>0?`${v} more`:'no change',span=lo>=0?`${lo} to ${hi} more`:hi<=0?`${-hi} to ${-lo} fewer`:`${f(lo)} to ${f(hi)}`;
+  $('sure').textContent=lo===0&&hi===0?'No full day changes either way.':`${d?`That is ${many(Math.abs(d),d<0?'fewer day':'more day')}.`:'That is the same number of days.'} With other weeks it could have been ${span}${lo<=0&&hi>=0?', so this could be luck':''}.`;
+  $('roomy').textContent=`With these limits, your crews allow more people in than the real crew did on ${many(r.up,'full day')}, and fewer on ${r.down||'none'}.`;
+  $('cals').innerHTML=r.ys.flatMap(y=>P.map(p=>calendar(p,y,r.rows))).join('');
+  const miss=r.rows.filter(x=>x.full&&!x.ok);$('missed').innerHTML=miss.length?miss.map(x=>`<li>${say(x)}</li>`).join(''):'<li>None. Every full day was covered.</li>';
+  const x=picked&&r.rows.find(x=>`${x.d} ${x.p}`===picked);$('say').innerHTML=x?say(x):'Tap a day to see the real crew and yours.';if(x)document.querySelector(`[data-k="${picked}"]`).classList.add('on')};
+$('plan').innerHTML=['By weekday','Planner settings'].map(g=>`<optgroup label="${g}">${plans.filter(p=>p.group===g).map(p=>`<option value="${p.id}">${p.name}</option>`).join('')}</optgroup>`).join('');
+$('room').innerHTML=cases.map(c=>`<option value="${c.place}">${c.label}</option>`).join('');
+$('plan').onchange=e=>{const to=plans.find(p=>p.id===e.target.value);if(to.id==='mine'&&!now.day&&now.id!=='mine')P.forEach(p=>mine[p]=W.map((_,w)=>now.crew(p,w)));now=to;draw()};
+$('when').onchange=draw;$('room').onchange=e=>{room=cases.find(c=>c.place===+e.target.value);draw()};
+$('crews').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(now.id!=='mine'){const was=now;P.forEach(p=>mine[p]=W.map((_,w)=>was.crew(p,w)));now=plans.find(p=>p.id==='mine')}
+  const {p,w,c}=b.dataset;mine[p][w]=Math.max(LEAST[p],Math.min(MOST,mine[p][w]+ +c));draw();const q=`[data-p="${p}"][data-w="${w}"]`;(document.querySelector(`${q}[data-c="${c}"]:not(:disabled)`)||document.querySelector(`${q}:not(:disabled)`)).focus({preventScroll:true})});
+$('cals').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;picked=k;document.querySelectorAll('.hit.on').forEach(x=>x.classList.remove('on'));e.target.classList.add('on');$('say').innerHTML=say(shown.rows.find(x=>`${x.d} ${x.p}`===k))});
+draw();
+}</script>
+</body>
+</html>
