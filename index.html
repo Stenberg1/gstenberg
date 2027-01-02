@@ -157,12 +157,13 @@ footer a{color:var(--muted)}
       <div class="org">Independent project</div>
       <div class="tags">SQL (DuckDB) · Python · scikit-learn</div>
       <p>Do the city pools in Fredericksburg schedule more lifeguards on busy days? Mostly, no. I turned ten summers of the city’s attendance records and three summers of guard schedules into one dataset covering 151,982 visits. From the quietest days to the busiest, the crowd at Park Pool triples and the crew barely changes.</p>
-      <p>Then I built a planner that suggests a crew for each pool, day by day, with the chance that the pool fills. My day-before forecast misses by 19% less than the usual count for that weekday, tested on two summers using only what was known at the time. Two weeks out, before there’s a weather forecast, it’s about as accurate as that usual count.</p>
+      <p>How many people a pool can let in depends on how many guards are working, so I tested other schedules on the last two summers. Seven guards at Park every day, with six at Town on Tuesdays and five on other days, would have been enough for a higher limit on <strong>51 of the 67 days</strong> a pool filled. The real schedule managed it on 36, with almost the same number of shifts. I know the guard limits from working there, and the city hasn’t confirmed them yet.</p>
+      <p>I built that schedule into a planner, which also shows the chance that each pool fills. On those same two summers, my day-before forecast missed by 19% less than the usual count for that weekday. You can replay a summer with your own crews, pay and shift lengths, and my predictions for summer 2027 are already posted with the rules for scoring them.</p>
       <figure class="chart">
         <a href="/pools/" style="border:0"><img class="tint" src="pools/crowds-and-guards.png" alt="Two line charts. From the quietest days to the busiest, people a day climb from 82 to 251 at Park and from 41 to 147 at Town, while scheduled guards only go from 6.4 to 6.7 at Park and from 4.6 to 4.8 at Town." width="1600" height="860" loading="lazy"></a>
         <figcaption>Average crowd and afternoon guards at each pool, 2024 to 2026, with days sorted from quietest to busiest. The crowd at least triples and the crew barely changes.</figcaption>
       </figure>
-      <div class="more"><a href="/pools/">Read the write-up →</a> &nbsp;·&nbsp; <a href="/pools/planner/">Open the planner →</a></div>
+      <div class="more"><a href="/pools/">Read the write-up →</a> &nbsp;·&nbsp; <a href="/pools/planner/">Open the planner →</a> &nbsp;·&nbsp; <a href="/pools/replay/">Replay a summer →</a> &nbsp;·&nbsp; <a href="/pools/2027/">See the 2027 predictions →</a></div>
     </article>
     <article class="entry">
       <div class="head"><h3 class="title">Texas Grid Load Analysis</h3><span class="when">Fall 2026</span></div>
